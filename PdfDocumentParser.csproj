@@ -10,7 +10,7 @@
 		<!-- Optional: Keeps legacy default font (Microsoft Sans Serif 8.25pt) instead of Segoe UI 9pt -->
 		<!--ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont-->
 
-		<Version>8.1.0
+		<Version>8.1.1
 .$([MSBuild]::Divide($([MSBuild]::Subtract($([System.DateTimeOffset]::UtcNow.ToUnixTimeSeconds()), 1787830000)), 600))</Version>
 		<Authors>Sergiy Stoyan</Authors>
 		<Company>CliverSoft</Company>
