@@ -38,15 +38,26 @@ namespace Cliver.PdfDocumentParser
 
             if (pages.ActiveTemplate == null)
                 pages.ActiveTemplate = GetTemplateFromUI(false);
-            scaledCurrentPageBitmap?.Dispose();
+
+            lock (picture)
+            {
+                scaledCurrentPageBitmap?.Dispose();
+                scaledCurrentPageBitmap = null;
+            }
 
             await Task.Run(() =>
             {
                 var b = pages[currentPageI].ActiveTemplateBitmap;
-                scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Constants.Pdf2ImageResolutionRatio);
+                lock (picture)
+                {
+                    scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Constants.Pdf2ImageResolutionRatio);
+                }
             });
-            picture.Image?.Dispose();
-            picture.Image = new Bitmap(scaledCurrentPageBitmap);
+            lock (picture)
+            {
+                picture.Image?.Dispose();
+                picture.Image = new Bitmap(scaledCurrentPageBitmap);
+            }
 
             picture.Cursor = Cursors.Default;
         }
@@ -302,10 +313,13 @@ namespace Cliver.PdfDocumentParser
 
         void clearImageFromBoxes()
         {
-            picture.Image?.Dispose();
-            picture.Image = scaledCurrentPageBitmap != null ? new Bitmap(scaledCurrentPageBitmap) : null;
-            drawnAnchorIds.Clear();
-            owners2resizebleBox.Clear();
+            lock (picture)
+            {
+                picture.Image?.Dispose();
+                picture.Image = scaledCurrentPageBitmap != null ? new Bitmap(scaledCurrentPageBitmap) : null;
+                drawnAnchorIds.Clear();
+                owners2resizebleBox.Clear();
+            }
         }
         readonly HashSet<int> drawnAnchorIds = new HashSet<int>();
 
@@ -314,7 +328,11 @@ namespace Cliver.PdfDocumentParser
             if (pages == null)
                 return;
 
-            Bitmap bm = new Bitmap(picture.Image);
+            Bitmap bm;
+            lock (picture)
+            {
+                bm = new Bitmap(picture.Image);
+            }
             using (Graphics gr = Graphics.FromImage(bm))
             {
                 float factor = (float)pictureScale.Value;
@@ -340,8 +358,11 @@ namespace Cliver.PdfDocumentParser
                     gr.DrawRectangle(p, r_);
                 }
             }
-            picture.Image?.Dispose();
-            picture.Image = bm;
+            lock (picture)
+            {
+                picture.Image?.Dispose();
+                picture.Image = bm;
+            }
         }
 
         async Task showPageAsync(int pageI)

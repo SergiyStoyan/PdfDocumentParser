@@ -33,10 +33,13 @@ namespace Cliver.PdfDocumentParser
 
         void dispose(bool formClosed)
         {
-            picture.Image?.Dispose();
-            picture.Image = null;
-            scaledCurrentPageBitmap?.Dispose();
-            scaledCurrentPageBitmap = null;
+            lock (picture)
+            {
+                picture.Image?.Dispose();
+                picture.Image = null;
+                scaledCurrentPageBitmap?.Dispose();
+                scaledCurrentPageBitmap = null;
+            }
             pages?.Dispose();
             pages = null;
             if (formClosed)
@@ -396,10 +399,10 @@ namespace Cliver.PdfDocumentParser
                 }
             };
 
-            pictureScale.ValueChanged += async delegate
+            pictureScale.ValueChanged += delegate
             {
                 if (!loadingTemplate)
-                    await setScaledImageAsync();
+                    setScaledImageAsync();
             };
 
             Load += delegate
