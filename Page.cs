@@ -307,7 +307,10 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_size == Size.Empty)
-                    _size = Pdf.GetPageSize(PageCollection.PdfDocument, Number);
+                {
+                    var r = PageCollection.PdfDocument.GetPage(Number);
+                    _size = new System.Drawing.Size((int)r.Width, (int)r.Height);
+                }
                 return _size;
             }
         }

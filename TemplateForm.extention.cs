@@ -148,6 +148,7 @@ namespace Cliver.PdfDocumentParser
                 ExtractFieldsAutomaticallyWhenPageChanged.Checked = t.Editor.ExtractFieldsAutomaticallyWhenPageChanged;
                 ShowFieldTextLineSeparators.Checked = t.Editor.ShowFieldTextLineSeparators;
                 CheckConditionsAutomaticallyWhenPageChanged.Checked = t.Editor.CheckConditionsAutomaticallyWhenPageChanged;
+                ShowFieldCharBoxes.Checked = t.Editor.ShowFieldCharBoxes;
 
                 //if (t.Editor.TestFile != null && File.Exists(t.Editor.TestFile))
                 //    testFile.Text = t.Editor.TestFile;
@@ -424,6 +425,7 @@ namespace Cliver.PdfDocumentParser
                     ExtractFieldsAutomaticallyWhenPageChanged = ExtractFieldsAutomaticallyWhenPageChanged.Checked,
                     ShowFieldTextLineSeparators = ShowFieldTextLineSeparators.Checked,
                     CheckConditionsAutomaticallyWhenPageChanged = CheckConditionsAutomaticallyWhenPageChanged.Checked,
+                    ShowFieldCharBoxes = ShowFieldCharBoxes.Checked
                 };
             }
 

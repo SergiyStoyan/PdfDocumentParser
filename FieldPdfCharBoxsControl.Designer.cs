@@ -28,170 +28,174 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.Value = new System.Windows.Forms.RichTextBox();
-            this.SpecialTextAutoInsertSpace = new System.Windows.Forms.CheckBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.ColumnOfTable = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textAutoInsertSpaceIgnoreSourceSpaces = new System.Windows.Forms.CheckBox();
-            this.textAutoInsertSpaceRepresentative = new System.Windows.Forms.TextBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.textAutoInsertSpace_Threshold = new System.Windows.Forms.NumericUpDown();
-            this.label12 = new System.Windows.Forms.Label();
-            this.gSpacing = new System.Windows.Forms.GroupBox();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.textAutoInsertSpace_Threshold)).BeginInit();
-            this.gSpacing.SuspendLayout();
-            this.SuspendLayout();
+            Value = new RichTextBox();
+            SpecialTextAutoInsertSpace = new CheckBox();
+            panel1 = new Panel();
+            ColumnOfTable = new ComboBox();
+            label1 = new Label();
+            label4 = new Label();
+            textAutoInsertSpaceIgnoreSourceSpaces = new CheckBox();
+            textAutoInsertSpaceRepresentative = new TextBox();
+            label15 = new Label();
+            textAutoInsertSpace_Threshold = new NumericUpDown();
+            label12 = new Label();
+            gSpacing = new GroupBox();
+            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).BeginInit();
+            gSpacing.SuspendLayout();
+            SuspendLayout();
             // 
             // Value
             // 
-            this.Value.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Value.Location = new System.Drawing.Point(0, 91);
-            this.Value.Name = "Value";
-            this.Value.Size = new System.Drawing.Size(247, 190);
-            this.Value.TabIndex = 2;
-            this.Value.Text = "";
-            this.Value.Visible = false;
+            Value.Dock = DockStyle.Fill;
+            Value.Location = new Point(0, 105);
+            Value.Margin = new Padding(4, 3, 4, 3);
+            Value.Name = "Value";
+            Value.Size = new Size(288, 219);
+            Value.TabIndex = 2;
+            Value.Text = "";
             // 
             // SpecialTextAutoInsertSpace
             // 
-            this.SpecialTextAutoInsertSpace.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SpecialTextAutoInsertSpace.Appearance = System.Windows.Forms.Appearance.Button;
-            this.SpecialTextAutoInsertSpace.AutoSize = true;
-            this.SpecialTextAutoInsertSpace.Location = new System.Drawing.Point(188, 1);
-            this.SpecialTextAutoInsertSpace.Name = "SpecialTextAutoInsertSpace";
-            this.SpecialTextAutoInsertSpace.Size = new System.Drawing.Size(56, 23);
-            this.SpecialTextAutoInsertSpace.TabIndex = 6;
-            this.SpecialTextAutoInsertSpace.Text = "Spacing";
-            this.SpecialTextAutoInsertSpace.UseVisualStyleBackColor = true;
+            SpecialTextAutoInsertSpace.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            SpecialTextAutoInsertSpace.Appearance = Appearance.Button;
+            SpecialTextAutoInsertSpace.AutoSize = true;
+            SpecialTextAutoInsertSpace.Location = new Point(226, 1);
+            SpecialTextAutoInsertSpace.Margin = new Padding(4, 3, 4, 3);
+            SpecialTextAutoInsertSpace.Name = "SpecialTextAutoInsertSpace";
+            SpecialTextAutoInsertSpace.Size = new Size(59, 25);
+            SpecialTextAutoInsertSpace.TabIndex = 6;
+            SpecialTextAutoInsertSpace.Text = "Spacing";
+            SpecialTextAutoInsertSpace.UseVisualStyleBackColor = true;
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.ColumnOfTable);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.SpecialTextAutoInsertSpace);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(247, 29);
-            this.panel1.TabIndex = 8;
+            panel1.Controls.Add(ColumnOfTable);
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(SpecialTextAutoInsertSpace);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(4, 3, 4, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(288, 33);
+            panel1.TabIndex = 8;
             // 
             // ColumnOfTable
             // 
-            this.ColumnOfTable.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.ColumnOfTable.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.ColumnOfTable.FormattingEnabled = true;
-            this.ColumnOfTable.Location = new System.Drawing.Point(90, 2);
-            this.ColumnOfTable.MinimumSize = new System.Drawing.Size(30, 0);
-            this.ColumnOfTable.Name = "ColumnOfTable";
-            this.ColumnOfTable.Size = new System.Drawing.Size(92, 21);
-            this.ColumnOfTable.TabIndex = 72;
+            ColumnOfTable.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            ColumnOfTable.DropDownStyle = ComboBoxStyle.DropDownList;
+            ColumnOfTable.FormattingEnabled = true;
+            ColumnOfTable.Location = new Point(105, 2);
+            ColumnOfTable.Margin = new Padding(4, 3, 4, 3);
+            ColumnOfTable.MinimumSize = new Size(34, 0);
+            ColumnOfTable.Name = "ColumnOfTable";
+            ColumnOfTable.Size = new Size(107, 23);
+            ColumnOfTable.TabIndex = 72;
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(3, 7);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(84, 13);
-            this.label1.TabIndex = 73;
-            this.label1.Text = "Column Of Field:";
+            label1.AutoSize = true;
+            label1.Location = new Point(4, 8);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(97, 15);
+            label1.TabIndex = 73;
+            label1.Text = "Column Of Field:";
             // 
             // label4
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(80, 19);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(116, 13);
-            this.label4.TabIndex = 74;
-            this.label4.Text = "Ignore Source Spaces:";
+            label4.AutoSize = true;
+            label4.Location = new Point(93, 22);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(122, 15);
+            label4.TabIndex = 74;
+            label4.Text = "Ignore Source Spaces:";
             // 
             // textAutoInsertSpaceIgnoreSourceSpaces
             // 
-            this.textAutoInsertSpaceIgnoreSourceSpaces.AutoSize = true;
-            this.textAutoInsertSpaceIgnoreSourceSpaces.Location = new System.Drawing.Point(202, 18);
-            this.textAutoInsertSpaceIgnoreSourceSpaces.Name = "textAutoInsertSpaceIgnoreSourceSpaces";
-            this.textAutoInsertSpaceIgnoreSourceSpaces.Size = new System.Drawing.Size(15, 14);
-            this.textAutoInsertSpaceIgnoreSourceSpaces.TabIndex = 73;
-            this.textAutoInsertSpaceIgnoreSourceSpaces.UseVisualStyleBackColor = true;
+            textAutoInsertSpaceIgnoreSourceSpaces.AutoSize = true;
+            textAutoInsertSpaceIgnoreSourceSpaces.Location = new Point(236, 21);
+            textAutoInsertSpaceIgnoreSourceSpaces.Margin = new Padding(4, 3, 4, 3);
+            textAutoInsertSpaceIgnoreSourceSpaces.Name = "textAutoInsertSpaceIgnoreSourceSpaces";
+            textAutoInsertSpaceIgnoreSourceSpaces.Size = new Size(15, 14);
+            textAutoInsertSpaceIgnoreSourceSpaces.TabIndex = 73;
+            textAutoInsertSpaceIgnoreSourceSpaces.UseVisualStyleBackColor = true;
             // 
             // textAutoInsertSpaceRepresentative
             // 
-            this.textAutoInsertSpaceRepresentative.Location = new System.Drawing.Point(165, 37);
-            this.textAutoInsertSpaceRepresentative.Name = "textAutoInsertSpaceRepresentative";
-            this.textAutoInsertSpaceRepresentative.Size = new System.Drawing.Size(52, 20);
-            this.textAutoInsertSpaceRepresentative.TabIndex = 71;
+            textAutoInsertSpaceRepresentative.Location = new Point(192, 43);
+            textAutoInsertSpaceRepresentative.Margin = new Padding(4, 3, 4, 3);
+            textAutoInsertSpaceRepresentative.Name = "textAutoInsertSpaceRepresentative";
+            textAutoInsertSpaceRepresentative.Size = new Size(60, 23);
+            textAutoInsertSpaceRepresentative.TabIndex = 71;
             // 
             // label15
             // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(80, 41);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(57, 13);
-            this.label15.TabIndex = 70;
-            this.label15.Text = "Substitute:";
+            label15.AutoSize = true;
+            label15.Location = new Point(93, 47);
+            label15.Margin = new Padding(4, 0, 4, 0);
+            label15.Name = "label15";
+            label15.Size = new Size(63, 15);
+            label15.TabIndex = 70;
+            label15.Text = "Substitute:";
             // 
             // textAutoInsertSpace_Threshold
             // 
-            this.textAutoInsertSpace_Threshold.DecimalPlaces = 1;
-            this.textAutoInsertSpace_Threshold.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.textAutoInsertSpace_Threshold.Location = new System.Drawing.Point(14, 37);
-            this.textAutoInsertSpace_Threshold.Name = "textAutoInsertSpace_Threshold";
-            this.textAutoInsertSpace_Threshold.Size = new System.Drawing.Size(52, 20);
-            this.textAutoInsertSpace_Threshold.TabIndex = 68;
-            this.textAutoInsertSpace_Threshold.Value = new decimal(new int[] {
-            6,
-            0,
-            0,
-            0});
+            textAutoInsertSpace_Threshold.DecimalPlaces = 1;
+            textAutoInsertSpace_Threshold.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
+            textAutoInsertSpace_Threshold.Location = new Point(16, 43);
+            textAutoInsertSpace_Threshold.Margin = new Padding(4, 3, 4, 3);
+            textAutoInsertSpace_Threshold.Name = "textAutoInsertSpace_Threshold";
+            textAutoInsertSpace_Threshold.Size = new Size(61, 23);
+            textAutoInsertSpace_Threshold.TabIndex = 68;
+            textAutoInsertSpace_Threshold.Value = new decimal(new int[] { 6, 0, 0, 0 });
             // 
             // label12
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(11, 19);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(57, 13);
-            this.label12.TabIndex = 69;
-            this.label12.Text = "Threshold:";
+            label12.AutoSize = true;
+            label12.Location = new Point(13, 22);
+            label12.Margin = new Padding(4, 0, 4, 0);
+            label12.Name = "label12";
+            label12.Size = new Size(63, 15);
+            label12.TabIndex = 69;
+            label12.Text = "Threshold:";
             // 
             // gSpacing
             // 
-            this.gSpacing.Controls.Add(this.textAutoInsertSpace_Threshold);
-            this.gSpacing.Controls.Add(this.label4);
-            this.gSpacing.Controls.Add(this.label12);
-            this.gSpacing.Controls.Add(this.textAutoInsertSpaceIgnoreSourceSpaces);
-            this.gSpacing.Controls.Add(this.label15);
-            this.gSpacing.Controls.Add(this.textAutoInsertSpaceRepresentative);
-            this.gSpacing.Dock = System.Windows.Forms.DockStyle.Top;
-            this.gSpacing.Location = new System.Drawing.Point(0, 29);
-            this.gSpacing.Name = "gSpacing";
-            this.gSpacing.Size = new System.Drawing.Size(247, 62);
-            this.gSpacing.TabIndex = 75;
-            this.gSpacing.TabStop = false;
-            this.gSpacing.Text = "Auto-Insert Space";
+            gSpacing.Controls.Add(textAutoInsertSpace_Threshold);
+            gSpacing.Controls.Add(label4);
+            gSpacing.Controls.Add(label12);
+            gSpacing.Controls.Add(textAutoInsertSpaceIgnoreSourceSpaces);
+            gSpacing.Controls.Add(label15);
+            gSpacing.Controls.Add(textAutoInsertSpaceRepresentative);
+            gSpacing.Dock = DockStyle.Top;
+            gSpacing.Location = new Point(0, 33);
+            gSpacing.Margin = new Padding(4, 3, 4, 3);
+            gSpacing.Name = "gSpacing";
+            gSpacing.Padding = new Padding(4, 3, 4, 3);
+            gSpacing.Size = new Size(288, 72);
+            gSpacing.TabIndex = 75;
+            gSpacing.TabStop = false;
+            gSpacing.Text = "Auto-Insert Space";
             // 
             // FieldPdfCharBoxsControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.Value);
-            this.Controls.Add(this.gSpacing);
-            this.Controls.Add(this.panel1);
-            this.MinimumSize = new System.Drawing.Size(200, 100);
-            this.Name = "FieldPdfCharBoxsControl";
-            this.Size = new System.Drawing.Size(247, 281);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.textAutoInsertSpace_Threshold)).EndInit();
-            this.gSpacing.ResumeLayout(false);
-            this.gSpacing.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(Value);
+            Controls.Add(gSpacing);
+            Controls.Add(panel1);
+            Margin = new Padding(5, 3, 5, 3);
+            MinimumSize = new Size(233, 115);
+            Name = "FieldPdfCharBoxsControl";
+            Size = new Size(288, 324);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).EndInit();
+            gSpacing.ResumeLayout(false);
+            gSpacing.PerformLayout();
+            ResumeLayout(false);
 
         }
 

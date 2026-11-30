@@ -47,7 +47,7 @@ namespace Cliver.PdfDocumentParser
         {
             try
             {
-                AppearanceSettings appearance = Settings.Appearance.CreateClone();
+                AppearanceSettings appearance = Settings.Appearance.__CreateClone();
                 appearance.AnchorBoxColor = AnchorBoxColor.ForeColor;
                 appearance.AscendantAnchorBoxColor = AscendantAnchorBoxColor.ForeColor;
                 appearance.SelectionBoxColor = SelectionBoxColor.ForeColor;
@@ -57,7 +57,7 @@ namespace Cliver.PdfDocumentParser
                 appearance.AscendantAnchorBoxBorderWidth = (float)AscendantAnchorBoxBorderWidth.Value;
                 appearance.TableBoxBorderWidth = (float)TableBoxBorderWidth.Value;
 
-                ConstantsSettings constants = Settings.Constants.CreateClone();
+                ConstantsSettings constants = Settings.Constants.__CreateClone();
                 constants.PdfPageImageResolution = (int)PdfPageImageResolution.Value;
                 constants.CoordinateDeviationMargin = (float)CoordinateDeviationMargin.Value;
                 //constants.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);

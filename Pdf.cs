@@ -13,6 +13,7 @@ using UglyToad.PdfPig;
 using UglyToad.PdfPig.Content;
 using PDFtoImage;
 using SkiaSharp;
+using UglyToad.PdfPig.Core;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -21,12 +22,6 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public static partial class Pdf
     {
-        public static System.Drawing.Size GetPageSize(PdfDocument pdfDocument, int pageI)
-        {
-            var r = pdfDocument.GetPage(pageI);
-            return new System.Drawing.Size((int)r.Width, (int)r.Height);
-        }
-
         static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution, bool byFile = false)
         {
             var options = new RenderOptions(Dpi: resolution)
@@ -45,21 +40,27 @@ namespace Cliver.PdfDocumentParser
 
         static public List<CharBox> GetCharBoxsFromPage(PdfDocument pdfDocument, int pageI, bool removeDuplicates)
         {
-            var p = GetPageSize(pdfDocument, pageI);
             List<CharBox> cbs = new List<CharBox>();
-            var page = pdfDocument.GetPage(pageI);
-            foreach (Letter c in page.Letters)
+            var p = pdfDocument.GetPage(pageI);
+            var s = new System.Drawing.Size((int)p.Width, (int)p.Height);
+            foreach (Letter c in p.Letters)
             {
-                var r = c.BoundingBox;
+                //(AI:)When a PDF's embedded font has broken or missing glyph outline metrics (FontBBox fallback),
+                //letter.BoundingBox expands to the entire font's global maximum width, making letter.BoundingBox.Width > letter.GlyphRectangleLoose.Width.
+                //In that scenario, GlyphRectangleLoose reflects the actual horizontal space allocated to that specific character on the line.
+                var b = c.BoundingBox;//(!)despite the name, it is often a very oversized surrounding box
+                var b2 = c.GlyphRectangleLoose;//(!)despite the name, it is often much more correct than the BoundingBox.  
+                if (b.Width > b2.Width)
+                    b = new PdfRectangle(new PdfPoint(b2.Left, Math.Max(b.Bottom, b2.Bottom)), new PdfPoint(b2.Right, Math.Min(b.Top, b2.Top)));
                 cbs.Add(new CharBox
                 {
                     Char = c.Value,
                     R = new System.Drawing.RectangleF
                     {
-                        X = (float)r.Left,
-                        Y = (float)(p.Height - r.Top),
-                        Width = (float)r.Width,
-                        Height = (float)r.Height,
+                        X = (float)b.Left,
+                        Y = (float)(p.Height - b.Top),
+                        Width = (float)b.Width,
+                        Height = (float)b.Height,
                     },
                     Letter = c
                 });

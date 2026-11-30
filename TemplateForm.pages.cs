@@ -202,7 +202,10 @@ namespace Cliver.PdfDocumentParser
                         {
                             if (ShowFieldTextLineSeparators.Checked)
                             {
-                                List<Page.Line<Pdf.CharBox>> lines = Page.GetLines(Pdf.GetCharBoxsSurroundedByRectangle(pages[currentPageI].PdfCharBoxs, r), null, null).ToList();
+                                var cbs = Pdf.GetCharBoxsSurroundedByRectangle(pages[currentPageI].PdfCharBoxs, r);
+                                if (ShowFieldCharBoxes.Checked)
+                                    drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, cbs.Select(a => a.R));
+                                List<Page.Line<Pdf.CharBox>> lines = Page.GetLines(cbs, null, null).ToList();
                                 List<RectangleF> lineBoxes = new List<RectangleF>();
                                 for (int i = 1; i < lines.Count; i++)
                                     lineBoxes.Add(new RectangleF { X = r.X, Y = lines[i].Top, Width = r.Width, Height = 0 });
@@ -277,6 +280,8 @@ namespace Cliver.PdfDocumentParser
                                     cbs = Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r);
                                 if (cbs != null)
                                 {
+                                    if (ShowFieldCharBoxes.Checked)
+                                        drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, cbs.Select(a => a.R));
                                     List<Page.Line<Ocr.CharBox>> ols = Page.GetLines(cbs, null, field.CharFilter ?? pages.ActiveTemplate.CharFilter);
                                     if (of.AdjustLineBorders ?? pages.ActiveTemplate.AdjustLineBorders)
                                         Page.AdjustBorders(ols, r);

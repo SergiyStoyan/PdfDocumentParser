@@ -17,6 +17,7 @@ namespace Cliver.PdfDocumentParser
         {
             public bool ExtractFieldsAutomaticallyWhenPageChanged = true;
             public bool ShowFieldTextLineSeparators = true;
+            public bool ShowFieldCharBoxes = false;
             public bool CheckConditionsAutomaticallyWhenPageChanged = true;
             public decimal TestPictureScale = 1.2m;
         }
