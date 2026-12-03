@@ -45,13 +45,21 @@ namespace Cliver.PdfDocumentParser
             var s = new System.Drawing.Size((int)p.Width, (int)p.Height);
             foreach (Letter c in p.Letters)
             {
-                //(AI:)When a PDF's embedded font has broken or missing glyph outline metrics (FontBBox fallback),
-                //letter.BoundingBox expands to the entire font's global maximum width, making letter.BoundingBox.Width > letter.GlyphRectangleLoose.Width.
-                //In that scenario, GlyphRectangleLoose reflects the actual horizontal space allocated to that specific character on the line.
-                var b = c.BoundingBox;//(!)despite the name, it is often a very oversized surrounding box
-                var b2 = c.GlyphRectangleLoose;//(!)despite the name, it is often much more correct than the BoundingBox.  
-                if (b.Width > b2.Width)
-                    b = new PdfRectangle(new PdfPoint(b2.Left, Math.Max(b.Bottom, b2.Bottom)), new PdfPoint(b2.Right, Math.Min(b.Top, b2.Top)));
+                PdfRectangle b;
+                var b1 = c.BoundingBox;//(!)it is often has oversized width or 0 height. (AI:)It happens when a PDF's embedded font has broken or missing glyph outline metrics.
+                var b2 = c.GlyphRectangleLoose;//(!)it is often much more correct than the BoundingBox.  
+                if (b1.Width > b2.Width)
+                {
+                    if (b1.Height == 0)
+                        b = new PdfRectangle(b2.Left, Math.Max(b1.Bottom, b2.Bottom), b2.Right, b2.Top);
+                    else
+                        b = new PdfRectangle(b2.Left, Math.Max(b1.Bottom, b2.Bottom) + Math.Abs(b1.Bottom - b2.Bottom)/*???why it works?*/, b2.Right, Math.Min(b1.Top, b2.Top));
+                }
+                else
+                    if (b1.Height == 0)
+                        b = new PdfRectangle(b1.Left, Math.Max(b1.Bottom, b2.Bottom), b1.Right, b2.Top);
+                    else
+                        b = b1;
                 cbs.Add(new CharBox
                 {
                     Char = c.Value,

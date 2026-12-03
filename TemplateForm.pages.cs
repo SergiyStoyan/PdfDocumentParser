@@ -365,7 +365,7 @@ namespace Cliver.PdfDocumentParser
             try
             {
                 UseWaitCursor = true;
-                Cursor.Current = Cursors.WaitCursor;
+                //Cursor.Current = Cursors.WaitCursor;
 
                 currentAnchorControl = null;
                 currentFieldControl = null;
@@ -446,7 +446,7 @@ namespace Cliver.PdfDocumentParser
             finally
             {
                 UseWaitCursor = false;
-                Cursor.Current = Cursors.Default;
+                //Cursor.Current = Cursors.Default;
             }
         }
         int currentPageI;

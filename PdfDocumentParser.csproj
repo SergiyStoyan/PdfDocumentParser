@@ -43,7 +43,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CliverRoutines" Version="7.3.0" />
+		<PackageReference Include="CliverRoutines" Version="7.3.1" />
 		<PackageReference Include="CliverWinRoutines" Version="3.0.1.594" />
 		<PackageReference Include="Emgu.CV" Version="4.12.0.5764" />
 		<PackageReference Include="Emgu.CV.Bitmap" Version="4.12.0.5764" />
