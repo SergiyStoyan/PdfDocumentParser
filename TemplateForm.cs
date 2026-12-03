@@ -365,7 +365,7 @@ namespace Cliver.PdfDocumentParser
                 }
             }, true);
 
-            testFile.TextChanged += async delegate
+            testFile.TextChanged += delegate
             {
                 try
                 {
@@ -390,7 +390,7 @@ namespace Cliver.PdfDocumentParser
                     pages = new PageCollection(testFile.Text, true);
                     totalPageNumber = pages.TotalCount;
                     lTotalPages.Text = " / " + totalPageNumber;
-                    await showPageAsync(1);
+                    showPage(1);
                 }
                 catch (Exception ex)
                 {
@@ -402,7 +402,7 @@ namespace Cliver.PdfDocumentParser
             pictureScale.ValueChanged += delegate
             {
                 if (!loadingTemplate)
-                    setScaledImageAsync();
+                    setScaledImage();
             };
 
             Load += delegate
@@ -424,33 +424,33 @@ namespace Cliver.PdfDocumentParser
             About.LinkClicked += About_LinkClicked;
 
             bTestFile.Click += delegate (object sender, EventArgs e)
-         {
-             OpenFileDialog d = new OpenFileDialog();
-             if (!string.IsNullOrWhiteSpace(testFile.Text))
-                 d.InitialDirectory = PathRoutines.GetFileDir(testFile.Text);
-             else
-                 if (!string.IsNullOrWhiteSpace(templateManager.TestFileDefaultFolder))
-                     d.InitialDirectory = templateManager.TestFileDefaultFolder;
+            {
+                OpenFileDialog d = new OpenFileDialog();
+                if (!string.IsNullOrWhiteSpace(testFile.Text))
+                    d.InitialDirectory = PathRoutines.GetFileDir(testFile.Text);
+                else
+                    if (!string.IsNullOrWhiteSpace(templateManager.TestFileDefaultFolder))
+                        d.InitialDirectory = templateManager.TestFileDefaultFolder;
 
-             d.Filter = "PDF|*.pdf|"
+                d.Filter = "PDF|*.pdf|"
                 + "All files (*.*)|*.*";
-             if (d.ShowDialog() != System.Windows.Forms.DialogResult.OK)
-                 return;
-             testFile.Text = d.FileName;
-         };
+                if (d.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+                    return;
+                testFile.Text = d.FileName;
+            };
 
             ShowPdfText.LinkClicked += ShowPdfText_LinkClicked;
             ShowOcrText.LinkClicked += ShowOcrText_LinkClicked;
             ShowAsJson.LinkClicked += showAsJson_LinkClicked;
 
-            tCurrentPage.Leave += async delegate
+            tCurrentPage.Leave += delegate
             {
-                await changeCurrentPageAsync();
+                changeCurrentPage();
             };
-            tCurrentPage.KeyDown += async delegate (object sender, KeyEventArgs e)
+            tCurrentPage.KeyDown += delegate (object sender, KeyEventArgs e)
             {
                 if (e.KeyCode == Keys.Enter)
-                    await changeCurrentPageAsync();
+                    changeCurrentPage();
             };
         }
         TemplateManager templateManager;

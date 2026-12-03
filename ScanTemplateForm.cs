@@ -182,7 +182,7 @@ namespace Cliver.PdfDocumentParser
                 }
         }
 
-        private async Task<bool> applyTemplateAsync()
+        private bool applyTemplate()
         {
             try
             {
@@ -190,7 +190,7 @@ namespace Cliver.PdfDocumentParser
                 {
                     validate();
                     changed = false;
-                    await templateForm.ReloadPageActiveTemplateBitmapAsync();
+                    templateForm.ReloadPageActiveTemplateBitmap();
                 }
                 return true;
             }
@@ -206,9 +206,9 @@ namespace Cliver.PdfDocumentParser
             Close();
         }
 
-        private async void bApply_Click(object sender, EventArgs e)
+        private void bApply_Click(object sender, EventArgs e)
         {
-            if (await applyTemplateAsync())
+            if (applyTemplate())
                 Close();
         }
 
