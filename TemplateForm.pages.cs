@@ -19,22 +19,20 @@ namespace Cliver.PdfDocumentParser
     {
         PageCollection pages = null;
 
-        internal async Task ReloadPageActiveTemplateBitmapAsync()
+        internal void ReloadPageActiveTemplateBitmap()
         {
             if (pages == null)
                 return;
             //pages.Clear();
             pages.ActiveTemplate = GetTemplateFromUI(false);
             highlightScanSettings(pages.ActiveTemplate);
-            await showPageAsync(currentPageI);
+            showPage(currentPageI);
         }
 
-        async Task setScaledImageAsync()
+        void setScaledImage()
         {
             if (pages == null)
                 return;
-
-            picture.Cursor = Cursors.WaitCursor;
 
             if (pages.ActiveTemplate == null)
                 pages.ActiveTemplate = GetTemplateFromUI(false);
@@ -45,21 +43,13 @@ namespace Cliver.PdfDocumentParser
                 scaledCurrentPageBitmap = null;
             }
 
-            await Task.Run(() =>
-            {
-                var b = pages[currentPageI].ActiveTemplateBitmap;
-                lock (picture)
-                {
-                    scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Constants.Pdf2ImageResolutionRatio);
-                }
-            });
+            var b = pages[currentPageI].ActiveTemplateBitmap;
             lock (picture)
             {
+                scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Constants.Pdf2ImageResolutionRatio);
                 picture.Image?.Dispose();
                 picture.Image = new Bitmap(scaledCurrentPageBitmap);
             }
-
-            picture.Cursor = Cursors.Default;
         }
         Bitmap scaledCurrentPageBitmap;
 
@@ -370,11 +360,11 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        async Task showPageAsync(int pageI)
+        void showPage(int pageI)
         {
             try
             {
-                //UseWaitCursor = true;
+                UseWaitCursor = true;
                 //Cursor.Current = Cursors.WaitCursor;
 
                 currentAnchorControl = null;
@@ -392,7 +382,7 @@ namespace Cliver.PdfDocumentParser
                 currentPageI = pageI;
                 tCurrentPage.Text = currentPageI.ToString();
 
-                await setScaledImageAsync();
+                setScaledImage();
                 enableNavigationButtons();
 
                 if (pages[pageI].DetectedImageScale < 0)
@@ -455,21 +445,21 @@ namespace Cliver.PdfDocumentParser
             }
             finally
             {
-                //UseWaitCursor = false;
+                UseWaitCursor = false;
                 //Cursor.Current = Cursors.Default;
             }
         }
         int currentPageI;
         int totalPageNumber;
 
-        private async void bPrevPage_Click(object sender, EventArgs e)
+        private void bPrevPage_Click(object sender, EventArgs e)
         {
-            await showPageAsync(currentPageI - 1);
+            showPage(currentPageI - 1);
         }
 
-        private async void bNextPage_Click(object sender, EventArgs e)
+        private void bNextPage_Click(object sender, EventArgs e)
         {
-            await showPageAsync(currentPageI + 1);
+            showPage(currentPageI + 1);
         }
 
         void enableNavigationButtons()
@@ -478,12 +468,12 @@ namespace Cliver.PdfDocumentParser
             bNextPage.Enabled = currentPageI < totalPageNumber;
         }
 
-        private async Task changeCurrentPageAsync()
+        private void changeCurrentPage()
         {
             if (int.TryParse(tCurrentPage.Text, out int i))
             {
                 if (i != currentPageI)
-                    await showPageAsync(i);
+                    showPage(i);
             }
             else
             {
@@ -492,10 +482,10 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        private async Task tCurrentPage_KeyDown(object sender, KeyEventArgs e)
+        private void tCurrentPage_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
-                await changeCurrentPageAsync();
+                changeCurrentPage();
         }
     }
 }

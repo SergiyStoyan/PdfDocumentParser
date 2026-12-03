@@ -5,8 +5,7 @@
 //********************************************************************************************
 
 using System.Reflection.Metadata;
-using UglyToad.PdfPig;
-using UglyToad.PdfPig.Content;
+using iTextSharp.text.pdf;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -20,8 +19,9 @@ namespace Cliver.PdfDocumentParser
             PdfFile = pdfFile;
             CacheDisposableFieldValues = cacheDisposableFieldValues;
 
-            PdfDocument = PdfDocument.Open(pdfFile);
-            TotalCount = PdfDocument.NumberOfPages;
+            PdfReader.unethicalreading = true;
+            PdfReader = new PdfReader(pdfFile);
+            TotalCount = PdfReader.NumberOfPages;
             getValue = (int pageI) => { return new Page(this, pageI); };
         }
 
@@ -31,14 +31,14 @@ namespace Cliver.PdfDocumentParser
         /// </summary>
         public readonly bool CacheDisposableFieldValues = false;
         public readonly string PdfFile;
-        public readonly PdfDocument PdfDocument;
+        public readonly PdfReader PdfReader;
         public readonly int TotalCount;
 
         public override void Dispose()
         {
             lock (this)
             {
-                PdfDocument?.Dispose();
+                PdfReader?.Dispose();
                 base.Dispose();
             }
         }

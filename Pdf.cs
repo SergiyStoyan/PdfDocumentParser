@@ -8,12 +8,12 @@ using System.Linq;
 using System.Text;
 using System.Collections.Generic;
 using System.IO;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using iTextSharp.text.pdf.parser;
 using System.Diagnostics;
-using UglyToad.PdfPig;
-using UglyToad.PdfPig.Content;
 using PDFtoImage;
 using SkiaSharp;
-using UglyToad.PdfPig.Core;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -38,36 +38,59 @@ namespace Cliver.PdfDocumentParser
             return new Bitmap(tempBitmap);
         }
 
-        static public List<CharBox> GetCharBoxsFromPage(PdfDocument pdfDocument, int pageI, bool removeDuplicates)
+        //public static System.Drawing.Size GetPageSize(PdfReader pdfReader, int pageI)
+        //{
+        //    iTextSharp.text.Rectangle r = pdfReader.GetPageSize(pageI);
+        //    return new System.Drawing.Size((int)r.Width, (int)r.Height);
+        //}
+     
+        static public List<CharBox> GetCharBoxsFromPage(PdfReader pdfReader, int pageI, bool removeDuplicates)
         {
-            List<CharBox> cbs = new List<CharBox>();
-            var p = pdfDocument.GetPage(pageI);
-            var s = new System.Drawing.Size((int)p.Width, (int)p.Height);
-            foreach (Letter c in p.Letters)
-            {
-                //(AI:)When a PDF's embedded font has broken or missing glyph outline metrics (FontBBox fallback),
-                //letter.BoundingBox expands to the entire font's global maximum width, making letter.BoundingBox.Width > letter.GlyphRectangleLoose.Width.
-                //In that scenario, GlyphRectangleLoose reflects the actual horizontal space allocated to that specific character on the line.
-                var b = c.BoundingBox;//(!)despite the name, it is often a very oversized surrounding box
-                var b2 = c.GlyphRectangleLoose;//(!)despite the name, it is often much more correct than the BoundingBox.  
-                if (b.Width > b2.Width)
-                    b = new PdfRectangle(new PdfPoint(b2.Left, Math.Max(b.Bottom, b2.Bottom)), new PdfPoint(b2.Right, Math.Min(b.Top, b2.Top)));
-                cbs.Add(new CharBox
-                {
-                    Char = c.Value,
-                    R = new System.Drawing.RectangleF
-                    {
-                        X = (float)b.Left,
-                        Y = (float)(p.Height - b.Top),
-                        Width = (float)b.Width,
-                        Height = (float)b.Height,
-                    },
-                    Letter = c
-                });
-            }
+            var r = pdfReader.GetPageSize(pageI);
+            CharBoxExtractionStrategy s = new CharBoxExtractionStrategy(new System.Drawing.RectangleF(r.Left, r.Bottom, r.Width, r.Height));
+            PdfTextExtractor.GetTextFromPage(pdfReader, pageI, s);
             if (removeDuplicates)
-                cbs = RemoveDuplicates(cbs);
-            return cbs;
+                s.CharBoxs = RemoveDuplicates(s.CharBoxs);
+            return s.CharBoxs;
+        }
+        public class CharBoxExtractionStrategy : LocationTextExtractionStrategy
+        {
+            public CharBoxExtractionStrategy(System.Drawing.RectangleF pageSize) : base()
+            {
+                this.pageSize = pageSize;
+            }
+            System.Drawing.RectangleF pageSize;
+
+            public List<CharBox> CharBoxs = new List<CharBox>();
+
+            public override void RenderText(TextRenderInfo renderInfo)
+            {
+                base.RenderText(renderInfo);
+
+                //CharBoxs.Add(newCharBox(renderInfo));
+                IList<TextRenderInfo> cris = renderInfo.GetCharacterRenderInfos();
+                foreach (TextRenderInfo cri in cris)
+                    CharBoxs.Add(newCharBox(cri));
+                CharBox newCharBox(TextRenderInfo cri)
+                {
+                    Vector baseLeft = cri.GetBaseline().GetStartPoint();
+                    Vector topRight = cri.GetAscentLine().GetEndPoint();
+                    float x = baseLeft[Vector.I1];
+                    float y = topRight[Vector.I2];
+                    return new CharBox
+                    {
+                        Char = cri.GetText(),
+                        R = new System.Drawing.RectangleF
+                        {
+                            X = x - pageSize.X,
+                            Y = pageSize.Height + pageSize.Y - y,//(!)basic positioning point is char's baseLine, not ascentLine
+                            Width = topRight[Vector.I1] - x,
+                            Height = y - baseLeft[Vector.I2],
+                        },
+                        Font = cri.GetFont()
+                    };
+                }
+            }
         }
 
         public static List<string> GetTextLinesSurroundedByRectangle(IEnumerable<CharBox> cbs, System.Drawing.RectangleF r, TextAutoInsertSpace textAutoInsertSpace)
@@ -110,7 +133,9 @@ namespace Cliver.PdfDocumentParser
 
         public class CharBox : Page.CharBox
         {
-            public Letter Letter;
+            //public bool AutoInserted = false;
+            //public string FontName;
+            public DocumentFont Font;
         }
     }
 }

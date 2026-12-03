@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 
 /*
 TBD: 
@@ -80,6 +81,8 @@ namespace Cliver.PdfDocumentParser
         /// <param name="ocrConfig"></param>
         public static void Initialize(Ocr.Config ocrConfig, string helpFile)//trigger Program()
         {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);//required by iTextSharp when parsing some PDFs. When migrating probably can be dropped.
+
             if (ocrConfig == null)
                 throw new Exception($"{nameof(ocrConfig)} is not set!");
 

@@ -38,6 +38,7 @@
             ShowFieldTextLineSeparators = new CheckBox();
             label14 = new Label();
             flowLayoutPanel2 = new FlowLayoutPanel();
+            ShowFieldCharBoxes = new CheckBox();
             bNextPage = new Button();
             picture = new PictureBox();
             ShowPdfText = new LinkLabel();
@@ -113,7 +114,6 @@
             bSave = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
             splitContainer1 = new SplitContainer();
-            ShowFieldCharBoxes = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).BeginInit();
             flowLayoutPanel5.SuspendLayout();
             flowLayoutPanel7.SuspendLayout();
@@ -169,7 +169,7 @@
             TesseractPageSegMode.DropDownStyle = ComboBoxStyle.DropDownList;
             TesseractPageSegMode.DropDownWidth = 120;
             TesseractPageSegMode.FormattingEnabled = true;
-            TesseractPageSegMode.Location = new Point(566, 69);
+            TesseractPageSegMode.Location = new Point(569, 69);
             TesseractPageSegMode.Margin = new Padding(4, 3, 4, 3);
             TesseractPageSegMode.Name = "TesseractPageSegMode";
             TesseractPageSegMode.Size = new Size(111, 23);
@@ -179,7 +179,7 @@
             // 
             label19.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label19.AutoSize = true;
-            label19.Location = new Point(461, 73);
+            label19.Location = new Point(464, 73);
             label19.Margin = new Padding(4, 0, 4, 0);
             label19.Name = "label19";
             label19.Size = new Size(92, 15);
@@ -216,7 +216,7 @@
             flowLayoutPanel5.Location = new Point(0, 0);
             flowLayoutPanel5.Margin = new Padding(4, 3, 4, 3);
             flowLayoutPanel5.Name = "flowLayoutPanel5";
-            flowLayoutPanel5.Size = new Size(271, 21);
+            flowLayoutPanel5.Size = new Size(273, 21);
             flowLayoutPanel5.TabIndex = 59;
             flowLayoutPanel5.WrapContents = false;
             // 
@@ -226,7 +226,7 @@
             bScannedDocumentSettings.Location = new Point(12, 67);
             bScannedDocumentSettings.Margin = new Padding(4, 3, 4, 3);
             bScannedDocumentSettings.Name = "bScannedDocumentSettings";
-            bScannedDocumentSettings.Size = new Size(276, 27);
+            bScannedDocumentSettings.Size = new Size(279, 27);
             bScannedDocumentSettings.TabIndex = 139;
             bScannedDocumentSettings.Text = "Scanned Document Settings";
             bScannedDocumentSettings.UseVisualStyleBackColor = true;
@@ -242,7 +242,7 @@
             flowLayoutPanel7.Location = new Point(0, 21);
             flowLayoutPanel7.Margin = new Padding(4, 3, 4, 3);
             flowLayoutPanel7.Name = "flowLayoutPanel7";
-            flowLayoutPanel7.Size = new Size(271, 18);
+            flowLayoutPanel7.Size = new Size(273, 18);
             flowLayoutPanel7.TabIndex = 54;
             // 
             // newCondition
@@ -316,7 +316,7 @@
             conditions.Name = "conditions";
             conditions.RowHeadersWidth = 30;
             conditions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            conditions.Size = new Size(271, 136);
+            conditions.Size = new Size(273, 136);
             conditions.TabIndex = 0;
             // 
             // Value2
@@ -345,7 +345,7 @@
             // splitContainer4.Panel2
             // 
             splitContainer4.Panel2.Controls.Add(settingsControlHeader);
-            splitContainer4.Size = new Size(271, 669);
+            splitContainer4.Size = new Size(273, 669);
             splitContainer4.SplitterDistance = 175;
             splitContainer4.SplitterWidth = 5;
             splitContainer4.TabIndex = 33;
@@ -357,7 +357,7 @@
             settingsControlHeader.Location = new Point(0, 0);
             settingsControlHeader.Margin = new Padding(0, 0, 4, 0);
             settingsControlHeader.Name = "settingsControlHeader";
-            settingsControlHeader.Size = new Size(271, 15);
+            settingsControlHeader.Size = new Size(273, 15);
             settingsControlHeader.TabIndex = 50;
             settingsControlHeader.Text = "...";
             // 
@@ -415,14 +415,25 @@
             flowLayoutPanel2.Margin = new Padding(1);
             flowLayoutPanel2.Name = "flowLayoutPanel2";
             flowLayoutPanel2.Padding = new Padding(0, 3, 0, 0);
-            flowLayoutPanel2.Size = new Size(391, 23);
+            flowLayoutPanel2.Size = new Size(392, 23);
             flowLayoutPanel2.TabIndex = 0;
             flowLayoutPanel2.WrapContents = false;
+            // 
+            // ShowFieldCharBoxes
+            // 
+            ShowFieldCharBoxes.AutoSize = true;
+            ShowFieldCharBoxes.Location = new Point(308, 3);
+            ShowFieldCharBoxes.Margin = new Padding(0);
+            ShowFieldCharBoxes.Name = "ShowFieldCharBoxes";
+            ShowFieldCharBoxes.Size = new Size(116, 19);
+            ShowFieldCharBoxes.TabIndex = 70;
+            ShowFieldCharBoxes.Text = "Show Char Boxes";
+            ShowFieldCharBoxes.UseVisualStyleBackColor = true;
             // 
             // bNextPage
             // 
             bNextPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            bNextPage.Location = new Point(612, 5);
+            bNextPage.Location = new Point(615, 5);
             bNextPage.Margin = new Padding(4, 3, 4, 3);
             bNextPage.Name = "bNextPage";
             bNextPage.Size = new Size(66, 27);
@@ -481,7 +492,7 @@
             // 
             label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label9.AutoSize = true;
-            label9.Location = new Point(294, 73);
+            label9.Location = new Point(297, 73);
             label9.Margin = new Padding(23, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(87, 15);
@@ -492,7 +503,7 @@
             // 
             detectedImageScale.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             detectedImageScale.BackColor = SystemColors.Window;
-            detectedImageScale.Location = new Point(392, 70);
+            detectedImageScale.Location = new Point(395, 70);
             detectedImageScale.Margin = new Padding(0);
             detectedImageScale.Name = "detectedImageScale";
             detectedImageScale.ReadOnly = true;
@@ -503,7 +514,7 @@
             // 
             label4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label4.AutoSize = true;
-            label4.Location = new Point(500, 42);
+            label4.Location = new Point(503, 42);
             label4.Margin = new Padding(23, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(45, 15);
@@ -514,7 +525,7 @@
             // 
             lTotalPages.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lTotalPages.AutoSize = true;
-            lTotalPages.Location = new Point(493, 12);
+            lTotalPages.Location = new Point(496, 12);
             lTotalPages.Margin = new Padding(4, 0, 4, 0);
             lTotalPages.Name = "lTotalPages";
             lTotalPages.Size = new Size(21, 15);
@@ -524,7 +535,7 @@
             // bPrevPage
             // 
             bPrevPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            bPrevPage.Location = new Point(540, 5);
+            bPrevPage.Location = new Point(543, 5);
             bPrevPage.Margin = new Padding(4, 3, 4, 3);
             bPrevPage.Name = "bPrevPage";
             bPrevPage.Size = new Size(66, 27);
@@ -539,14 +550,14 @@
             name.Location = new Point(74, 8);
             name.Margin = new Padding(4, 3, 4, 3);
             name.Name = "name";
-            name.Size = new Size(214, 23);
+            name.Size = new Size(217, 23);
             name.TabIndex = 132;
             // 
             // label8
             // 
             label8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label8.AutoSize = true;
-            label8.Location = new Point(418, 12);
+            label8.Location = new Point(421, 12);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(36, 15);
@@ -566,7 +577,7 @@
             // tCurrentPage
             // 
             tCurrentPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            tCurrentPage.Location = new Point(462, 8);
+            tCurrentPage.Location = new Point(465, 8);
             tCurrentPage.Margin = new Padding(4, 3, 4, 3);
             tCurrentPage.Name = "tCurrentPage";
             tCurrentPage.Size = new Size(30, 23);
@@ -578,14 +589,14 @@
             testFile.Location = new Point(74, 38);
             testFile.Margin = new Padding(4, 3, 4, 3);
             testFile.Name = "testFile";
-            testFile.Size = new Size(353, 23);
+            testFile.Size = new Size(356, 23);
             testFile.TabIndex = 127;
             testFile.TextAlign = HorizontalAlignment.Right;
             // 
             // bTestFile
             // 
             bTestFile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            bTestFile.Location = new Point(427, 36);
+            bTestFile.Location = new Point(430, 36);
             bTestFile.Margin = new Padding(4, 3, 4, 3);
             bTestFile.Name = "bTestFile";
             bTestFile.Size = new Size(66, 27);
@@ -608,7 +619,7 @@
             pictureScale.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pictureScale.DecimalPlaces = 1;
             pictureScale.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-            pictureScale.Location = new Point(345, 8);
+            pictureScale.Location = new Point(348, 8);
             pictureScale.Margin = new Padding(4, 3, 4, 3);
             pictureScale.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             pictureScale.Minimum = new decimal(new int[] { 1, 0, 0, 65536 });
@@ -621,7 +632,7 @@
             // 
             label7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label7.AutoSize = true;
-            label7.Location = new Point(299, 12);
+            label7.Location = new Point(302, 12);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(37, 15);
@@ -632,7 +643,7 @@
             // 
             selectionCoordinates.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             selectionCoordinates.AutoSize = true;
-            selectionCoordinates.Location = new Point(545, 42);
+            selectionCoordinates.Location = new Point(548, 42);
             selectionCoordinates.Margin = new Padding(0, 0, 4, 0);
             selectionCoordinates.Name = "selectionCoordinates";
             selectionCoordinates.Size = new Size(30, 15);
@@ -660,7 +671,7 @@
             anchors.Name = "anchors";
             anchors.RowHeadersWidth = 30;
             anchors.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            anchors.Size = new Size(391, 279);
+            anchors.Size = new Size(392, 279);
             anchors.TabIndex = 50;
             // 
             // Id3
@@ -759,7 +770,7 @@
             splitContainer3.Panel2.Controls.Add(fOcr);
             splitContainer3.Panel2.Controls.Add(flowLayoutPanel9);
             splitContainer3.Panel2.Controls.Add(flowLayoutPanel2);
-            splitContainer3.Size = new Size(391, 669);
+            splitContainer3.Size = new Size(392, 669);
             splitContainer3.SplitterDistance = 294;
             splitContainer3.SplitterWidth = 5;
             splitContainer3.TabIndex = 32;
@@ -771,7 +782,7 @@
             label10.Location = new Point(0, 0);
             label10.Margin = new Padding(0, 0, 4, 0);
             label10.Name = "label10";
-            label10.Size = new Size(391, 15);
+            label10.Size = new Size(392, 15);
             label10.TabIndex = 49;
             label10.Text = "Anchors:";
             // 
@@ -788,7 +799,7 @@
             fields.Name = "fields";
             fields.RowHeadersWidth = 30;
             fields.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            fields.Size = new Size(391, 235);
+            fields.Size = new Size(392, 235);
             fields.TabIndex = 57;
             // 
             // Name_
@@ -877,7 +888,7 @@
             flowLayoutPanel6.Location = new Point(0, 117);
             flowLayoutPanel6.Margin = new Padding(4, 3, 4, 3);
             flowLayoutPanel6.Name = "flowLayoutPanel6";
-            flowLayoutPanel6.Size = new Size(391, 18);
+            flowLayoutPanel6.Size = new Size(392, 18);
             flowLayoutPanel6.TabIndex = 53;
             // 
             // newField
@@ -977,7 +988,7 @@
             fOcr.Location = new Point(0, 46);
             fOcr.Margin = new Padding(4, 3, 4, 3);
             fOcr.Name = "fOcr";
-            fOcr.Size = new Size(391, 71);
+            fOcr.Size = new Size(392, 71);
             fOcr.TabIndex = 55;
             // 
             // cOcr
@@ -1163,7 +1174,7 @@
             flowLayoutPanel9.Location = new Point(0, 23);
             flowLayoutPanel9.Margin = new Padding(4, 3, 4, 3);
             flowLayoutPanel9.Name = "flowLayoutPanel9";
-            flowLayoutPanel9.Size = new Size(391, 23);
+            flowLayoutPanel9.Size = new Size(392, 23);
             flowLayoutPanel9.TabIndex = 56;
             flowLayoutPanel9.WrapContents = false;
             // 
@@ -1192,8 +1203,8 @@
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(splitContainer4);
-            splitContainer2.Size = new Size(667, 669);
-            splitContainer2.SplitterDistance = 391;
+            splitContainer2.Size = new Size(670, 669);
+            splitContainer2.SplitterDistance = 392;
             splitContainer2.SplitterWidth = 5;
             splitContainer2.TabIndex = 142;
             // 
@@ -1211,7 +1222,7 @@
             flowLayoutPanel3.Margin = new Padding(0);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
             flowLayoutPanel3.Padding = new Padding(0, 6, 0, 6);
-            flowLayoutPanel3.Size = new Size(426, 33);
+            flowLayoutPanel3.Size = new Size(399, 33);
             flowLayoutPanel3.TabIndex = 143;
             // 
             // About
@@ -1229,7 +1240,7 @@
             // bCancel
             // 
             bCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            bCancel.Location = new Point(184, 3);
+            bCancel.Location = new Point(189, 3);
             bCancel.Margin = new Padding(4, 3, 4, 3);
             bCancel.Name = "bCancel";
             bCancel.Size = new Size(83, 27);
@@ -1240,7 +1251,7 @@
             // bOK
             // 
             bOK.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            bOK.Location = new Point(93, 3);
+            bOK.Location = new Point(98, 3);
             bOK.Margin = new Padding(4, 3, 4, 3);
             bOK.Name = "bOK";
             bOK.Size = new Size(83, 27);
@@ -1251,7 +1262,7 @@
             // bSave
             // 
             bSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            bSave.Location = new Point(184, 36);
+            bSave.Location = new Point(7, 3);
             bSave.Margin = new Padding(4, 3, 4, 3);
             bSave.Name = "bSave";
             bSave.Size = new Size(83, 27);
@@ -1266,10 +1277,10 @@
             flowLayoutPanel1.Controls.Add(bOK);
             flowLayoutPanel1.Controls.Add(bSave);
             flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
-            flowLayoutPanel1.Location = new Point(408, 772);
+            flowLayoutPanel1.Location = new Point(406, 772);
             flowLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(271, 36);
+            flowLayoutPanel1.Size = new Size(276, 36);
             flowLayoutPanel1.TabIndex = 144;
             // 
             // splitContainer1
@@ -1309,20 +1320,9 @@
             splitContainer1.Panel2.AutoScroll = true;
             splitContainer1.Panel2.Controls.Add(picture);
             splitContainer1.Size = new Size(1311, 808);
-            splitContainer1.SplitterDistance = 681;
+            splitContainer1.SplitterDistance = 684;
             splitContainer1.SplitterWidth = 5;
             splitContainer1.TabIndex = 1;
-            // 
-            // ShowFieldCharBoxes
-            // 
-            ShowFieldCharBoxes.AutoSize = true;
-            ShowFieldCharBoxes.Location = new Point(308, 3);
-            ShowFieldCharBoxes.Margin = new Padding(0);
-            ShowFieldCharBoxes.Name = "ShowFieldCharBoxes";
-            ShowFieldCharBoxes.Size = new Size(116, 19);
-            ShowFieldCharBoxes.TabIndex = 70;
-            ShowFieldCharBoxes.Text = "Show Char Boxes";
-            ShowFieldCharBoxes.UseVisualStyleBackColor = true;
             // 
             // TemplateForm
             // 

@@ -294,7 +294,7 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_pdfCharBoxs == null)
-                    _pdfCharBoxs = Pdf.GetCharBoxsFromPage(PageCollection.PdfDocument, Number, true);
+                    _pdfCharBoxs = Pdf.GetCharBoxsFromPage(PageCollection.PdfReader, Number, true);
                 return _pdfCharBoxs;
             }
         }
@@ -308,7 +308,7 @@ namespace Cliver.PdfDocumentParser
             {
                 if (_size == Size.Empty)
                 {
-                    var r = PageCollection.PdfDocument.GetPage(Number);
+                    var r = PageCollection.PdfReader.GetPageSize(Number);
                     _size = new System.Drawing.Size((int)r.Width, (int)r.Height);
                 }
                 return _size;
