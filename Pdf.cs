@@ -53,10 +53,10 @@ namespace Cliver.PdfDocumentParser
                     if (b1.Height == 0)
                         b = new PdfRectangle(b2.Left, Math.Max(b1.Bottom, b2.Bottom), b2.Right, b2.Top);
                     else
-                        b = new PdfRectangle(b2.Left, Math.Max(b1.Bottom, b2.Bottom) + Math.Abs(b1.Bottom - b2.Bottom)/*???why it works?*/, b2.Right, Math.Min(b1.Top, b2.Top));
+                        b = new PdfRectangle(b2.Left, Math.Max(b1.Bottom, b2.Bottom) + Math.Abs(b1.Bottom - b2.Bottom)/*?Heuristic! Why it works?*/, b2.Right, Math.Min(b1.Top, b2.Top));
                 }
                 else
-                    if (b1.Height == 0)
+                    if (b1.Height == 0 && c.Value != " ")
                         b = new PdfRectangle(b1.Left, Math.Max(b1.Bottom, b2.Bottom), b1.Right, b2.Top);
                     else
                         b = b1;
