@@ -10,7 +10,7 @@
 		<!-- Optional: Keeps legacy default font (Microsoft Sans Serif 8.25pt) instead of Segoe UI 9pt -->
 		<!--ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont-->
 
-		<Version>8.3.0
+		<Version>8.3.1
 .$([MSBuild]::Divide($([MSBuild]::Subtract($([System.DateTimeOffset]::UtcNow.ToUnixTimeSeconds()), 1787830000)), 600))</Version>
 		<Authors>Sergiy Stoyan</Authors>
 		<Company>CliverSoft</Company>
@@ -43,7 +43,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CliverRoutines" Version="7.5.0" />
+		<PackageReference Include="CliverRoutines" Version="7.6.0" />
 		<PackageReference Include="CliverWinRoutines" Version="3.0.1.594" />
 		<PackageReference Include="Emgu.CV" Version="4.12.0.5764" />
 		<PackageReference Include="Emgu.CV.Bitmap" Version="4.12.0.5764" />

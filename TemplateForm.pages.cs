@@ -362,10 +362,11 @@ namespace Cliver.PdfDocumentParser
 
         void showPage(int pageI)
         {
+            Cursor cursor0 = Cursor;
             try
             {
                 UseWaitCursor = true;
-                //Cursor.Current = Cursors.WaitCursor;
+                //Cursor = Cursors.WaitCursor;
 
                 currentAnchorControl = null;
                 currentFieldControl = null;
@@ -446,7 +447,7 @@ namespace Cliver.PdfDocumentParser
             finally
             {
                 UseWaitCursor = false;
-                //Cursor.Current = Cursors.Default;
+                Cursor = cursor0;//it is needed because of WinForms bug 
             }
         }
         int currentPageI;

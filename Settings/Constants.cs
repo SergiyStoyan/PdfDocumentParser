@@ -18,7 +18,7 @@ namespace Cliver.PdfDocumentParser
         [Newtonsoft.Json.JsonIgnore]
         public string HelpFile = @"docs\index.html";//set by the host
 
-        public int PdfPageImageResolution = 300;//tesseract requires at least 300
+        public int PdfPageImageResolution = 300;//OCR requires at least 300
         public float CoordinateDeviationMargin = 1f;
         public const int PdfResolution = 72;//It is the basic resolution. All template parameters that depend on bitmap are scaled to it!
 
@@ -33,7 +33,7 @@ namespace Cliver.PdfDocumentParser
         //[Newtonsoft.Json.JsonIgnore]
         //public float Image2PdfResolutionRatio { get; private set; }
 
-        protected override void __Loaded()
+        protected override void __Created()
         {
             Pdf2ImageResolutionRatio = (float)PdfResolution / PdfPageImageResolution;
             //Image2PdfResolutionRatio = (float)PdfPageImageResolution / PdfResolution;
