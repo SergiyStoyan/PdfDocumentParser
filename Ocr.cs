@@ -10,21 +10,23 @@ using System.Text;
 using System.Drawing;
 using TesseractOCR;
 using System.Drawing.Imaging;
-using PaddleOCRSharp;
+using RapidOcrNet;
+using SkiaSharp;
+using System.Runtime.InteropServices;
 
 namespace Cliver.PdfDocumentParser
 {
     /// <summary>
     /// OCR routines
     /// </summary>
-    public class Ocr : IDisposable
+    public partial class Ocr : IDisposable
     {
         public static Ocr This
         {
             get
             {
                 if (_This == null)
-                    _This = new Ocr(Settings.Constants.OcrConfig);
+                    _This = new Ocr(Settings.Config.OcrConfig);
                 return _This;
             }
         }
@@ -36,21 +38,12 @@ namespace Cliver.PdfDocumentParser
             _This = null;
         }
 
-        //public static Ocr Get(Config config)
-        //{
-        //    if (!ocrConfigKeys2ocr.TryGetValue(config.Key, out Ocr ocr))
-        //    {
-        //        ocr = new Ocr(config);
-        //        ocrConfigKeys2ocr[config.Key] = ocr;
-        //    }
-        //    return ocr;
-        //}
-        //static HandyDictionary<string, Ocr> ocrConfigKeys2ocr = new HandyDictionary<string, Ocr>();
-
         Ocr(Config config)
         {
             if (config == null)
                 throw new Exception($"{nameof(Config)} is not set!");
+
+            this.config = config;
 
             engine = new Engine(@"./tessdata", config.Language, config.EngineMode);
             if (config.VariableNames2value != null)
@@ -81,40 +74,30 @@ namespace Cliver.PdfDocumentParser
                         throw new Exception(m1 + v.ToString() + " Not supported type.");
             }
 
-            //!!! Paddle.Runtime.win_x64 nuget may be needed
-            engine2 = new PaddleOCREngine(config.OCRModelConfig, config.OCRParameter);
+            engine2 = new RapidOcr();
+            engine2.InitModels();
         }
+        Config config;
         public class Config
         {
             public TesseractOCR.Enums.Language Language = TesseractOCR.Enums.Language.English;
             public TesseractOCR.Enums.EngineMode EngineMode = TesseractOCR.Enums.EngineMode.Default;
             public Dictionary<string, object> VariableNames2value = null;
-
-            //internal string Key
-            //{
-            //    get
-            //    {
-            //        if (key == null)
-            //            key = this.ToStringByJson(false);
-            //        return key;
-            //    }
-            //}
-            //string key = null;
-
-            public OCRModelConfig OCRModelConfig = null; // Uses default embedded models
-            public OCRParameter OCRParameter = new OCRParameter
+            public RapidOcrOptions RapidOcrOptions = RapidOcrOptions.Default with
             {
-                cls = true,            // Runs the classifier during inference
-                enable_mkldnn = true,
-                //det = false,           // Skip text detection; treat the entire crop as one text line
-                rec = true,            // Run recognition directly
-                //use_angle_cls = true,  // Enables text-line orientation classification (0°/180°)
-                use_angle_cls = false  // Skip angle classification if orientation is already known
+                // 1. Prevent downscaling of 300 DPI pages (default 1024 shrinks A4/Letter pages by >50%)
+                ImgResize = 2560, // Or set to 0 to disable long-side downscaling completely
+
+                // 2. Slightly expand the detected text box so the right-hand tail of '&' isn't clipped
+                UnClipRatio = 1.8f, // Default is 1.6f; wider box preserves character ascenders/tails
+
+                // 3. Preserve aspect ratio during orientation check so glyphs aren't squished horizontally
+                ClsPreserveAspectRatio = true
             };
         }
 
         TesseractOCR.Engine engine = null;
-        PaddleOCRSharp.PaddleOCREngine engine2 = null;
+        RapidOcrNet.RapidOcr engine2 = null;
 
         ~Ocr()
         {
@@ -149,93 +132,16 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        public OCRResult GetOCRResultSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
-        {
-            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
-            if (r.Width <= 0 || r.Height <= 0)
-                return new OCRResult();
-
-            var rr = new Rectangle((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height);
-            using var paddedCrop = new Bitmap(rr.Width + padding * 2, rr.Height + padding * 2);
-            using (var g = Graphics.FromImage(paddedCrop))
-            {
-                g.Clear(Color.White);
-                g.DrawImage(b, destRect: new Rectangle(padding, padding, rr.Width, rr.Height), srcRect: r, srcUnit: GraphicsUnit.Pixel);
-            }
-
-            OCRResult result = engine2.DetectText(paddedCrop);
-            // 4. Translate detected BoxPoints back to full-page coordinates
-            if (result?.TextBlocks != null)
-            {
-                int offsetX = rr.X - padding;
-                int offsetY = rr.Y - padding;
-
-                foreach (var block in result.TextBlocks)
-                {
-                    if (block.BoxPoints == null) continue;
-                    for (int i = 0; i < block.BoxPoints.Count; i++)
-                    {
-                        var pt = block.BoxPoints[i];
-                        block.BoxPoints[i] = new OCRPoint(pt.X + offsetX, pt.Y + offsetY);
-                    }
-                }
-            }
-            return result;
-        }
-
-        public string GetTextSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
-        {
-            if (!getScaled(b, ref r))
-                return null;
-            var or = GetOCRResultSurroundedByRectangle2(b, r, padding);
-            return or.Text;
-        }
-        bool getScaled(Bitmap b, ref RectangleF r)
-        {
-            r = new RectangleF(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio);
-            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
-            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
-                return false;
-            return true;
-        }
-
-        public List<string> GetTextLinesSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
-        {
-            if (!getScaled(b, ref r))
-                return null;
-            var or = GetOCRResultSurroundedByRectangle2(b, r, padding);
-            return or.TextBlocks.Select(a => a.Text).ToList();
-        }
-
-        //!!!abandoned for GetCharBoxsSurroundedByRectangle() because:
-        //- it does not give good end lines;
-        //- it does not accept expilicitly TextAutoInsertSpace
-        //public string GetTextSurroundedByRectangle(Bitmap b, RectangleF r, PageSegMode pageSegMode)
-        //{
-        //    if (!getScaled(b, ref r))
-        //        return string.Empty;
-        //    using (Tesseract.Page page = engine.Process(b, new Rect((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height), pageSegMode))
-        //    {
-        //        return page.GetText();
-        //    }
-        //}
-
         public List<CharBox> GetCharBoxsSurroundedByRectangle(TesseractOCR.Pix.Image b, RectangleF r, TesseractOCR.Enums.PageSegMode pageSegMode)
         {
-            if (!getScaled(b, ref r))
+            r = new RectangleF(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio);
+            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
+            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
                 return null;
             using (TesseractOCR.Page page = engine.Process(b, new Rect((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height), pageSegMode))
             {
                 return getCharBoxs(page);
             }
-        }
-        bool getScaled(TesseractOCR.Pix.Image b, ref RectangleF r)
-        {
-            r = new RectangleF(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio);
-            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
-            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
-                return false;
-            return true;
         }
 
         public List<CharBox> GetCharBoxs(TesseractOCR.Pix.Image b, TesseractOCR.Enums.PageSegMode pageSegMode)
@@ -265,7 +171,7 @@ namespace Cliver.PdfDocumentParser
                                     cbs.Add(new CharBox
                                     {
                                         Char = symbol.Text,
-                                        R = new RectangleF(r.X1 * Settings.Constants.Pdf2ImageResolutionRatio, r.Y1 * Settings.Constants.Pdf2ImageResolutionRatio, r.Width * Settings.Constants.Pdf2ImageResolutionRatio, r.Height * Settings.Constants.Pdf2ImageResolutionRatio)
+                                        R = new RectangleF(r.X1 * Settings.Config.Pdf2ImageResolutionRatio, r.Y1 * Settings.Config.Pdf2ImageResolutionRatio, r.Width * Settings.Config.Pdf2ImageResolutionRatio, r.Height * Settings.Config.Pdf2ImageResolutionRatio)
                                     });
                                 }
                             }

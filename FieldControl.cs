@@ -48,7 +48,16 @@ namespace Cliver.PdfDocumentParser
 
         virtual public void SetTagFromControl()
         {
-            Row.Tag = getObject();
+            for (; ; )
+                try
+                {
+                    Row.Tag = getObject();
+                    break;
+                }
+                catch (Exception e)
+                {
+                    this.Error2(e);
+                }
             onLeft?.Invoke(Row);
         }
     }

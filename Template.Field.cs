@@ -257,7 +257,7 @@ namespace Cliver.PdfDocumentParser
             /// </summary>
             abstract public class Ocr2 : Field
             {
-                public int? CropPadding = null;
+                public RapidOcrNet.RapidOcrOptions RapidOcrOptions = null;
                 public OcrModes? Mode = null;
 
                 internal bool? AdjustLineBorders

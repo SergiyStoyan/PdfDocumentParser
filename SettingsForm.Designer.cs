@@ -28,534 +28,491 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.PdfPageImageResolution = new System.Windows.Forms.NumericUpDown();
-            this.label8 = new System.Windows.Forms.Label();
-            this.bReset = new System.Windows.Forms.Button();
-            this.bSave = new System.Windows.Forms.Button();
-            this.bCancel = new System.Windows.Forms.Button();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.About = new System.Windows.Forms.Button();
-            this.TextLineSeparatorWidth = new System.Windows.Forms.NumericUpDown();
-            this.label9 = new System.Windows.Forms.Label();
-            this.TableBoxBorderWidth = new System.Windows.Forms.NumericUpDown();
-            this.label6 = new System.Windows.Forms.Label();
-            this.AscendantAnchorBoxBorderWidth = new System.Windows.Forms.NumericUpDown();
-            this.AnchorBoxBorderWidth = new System.Windows.Forms.NumericUpDown();
-            this.SelectionBoxBorderWidth = new System.Windows.Forms.NumericUpDown();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.TableBoxColor = new System.Windows.Forms.Button();
-            this.AscendantAnchorBoxColor = new System.Windows.Forms.Button();
-            this.SelectionBoxColor = new System.Windows.Forms.Button();
-            this.AnchorBoxColor = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.CoordinateDeviationMargin = new System.Windows.Forms.NumericUpDown();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.OcrConfig = new System.Windows.Forms.RichTextBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.InitialSearchRectangleMargin = new System.Windows.Forms.NumericUpDown();
-            this.label10 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.PdfPageImageResolution)).BeginInit();
-            this.flowLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.TextLineSeparatorWidth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.TableBoxBorderWidth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AscendantAnchorBoxBorderWidth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AnchorBoxBorderWidth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SelectionBoxBorderWidth)).BeginInit();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.CoordinateDeviationMargin)).BeginInit();
-            this.tabControl1.SuspendLayout();
-            this.tabPage1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
-            this.tabPage3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.InitialSearchRectangleMargin)).BeginInit();
-            this.SuspendLayout();
+            PdfPageImageResolution = new NumericUpDown();
+            label8 = new Label();
+            bReset = new Button();
+            bSave = new Button();
+            bCancel = new Button();
+            flowLayoutPanel1 = new FlowLayoutPanel();
+            About = new Button();
+            TextLineSeparatorWidth = new NumericUpDown();
+            label9 = new Label();
+            TableBoxBorderWidth = new NumericUpDown();
+            label6 = new Label();
+            AscendantAnchorBoxBorderWidth = new NumericUpDown();
+            AnchorBoxBorderWidth = new NumericUpDown();
+            SelectionBoxBorderWidth = new NumericUpDown();
+            label5 = new Label();
+            label7 = new Label();
+            label4 = new Label();
+            panel2 = new Panel();
+            TableBoxColor = new Button();
+            AscendantAnchorBoxColor = new Button();
+            SelectionBoxColor = new Button();
+            AnchorBoxColor = new Button();
+            label1 = new Label();
+            label3 = new Label();
+            label2 = new Label();
+            CoordinateDeviationMargin = new NumericUpDown();
+            tabControl1 = new TabControl();
+            tabPage1 = new TabPage();
+            tabPage2 = new TabPage();
+            label11 = new Label();
+            tabPage3 = new TabPage();
+            InitialSearchRectangleMargin = new NumericUpDown();
+            label10 = new Label();
+            OcrConfig = new RichTextBox();
+            ((System.ComponentModel.ISupportInitialize)PdfPageImageResolution).BeginInit();
+            flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)TextLineSeparatorWidth).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)TableBoxBorderWidth).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)AscendantAnchorBoxBorderWidth).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)AnchorBoxBorderWidth).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)SelectionBoxBorderWidth).BeginInit();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)CoordinateDeviationMargin).BeginInit();
+            tabControl1.SuspendLayout();
+            tabPage1.SuspendLayout();
+            tabPage2.SuspendLayout();
+            tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)InitialSearchRectangleMargin).BeginInit();
+            SuspendLayout();
             // 
             // PdfPageImageResolution
             // 
-            this.PdfPageImageResolution.Location = new System.Drawing.Point(242, 25);
-            this.PdfPageImageResolution.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.PdfPageImageResolution.Minimum = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
-            this.PdfPageImageResolution.Name = "PdfPageImageResolution";
-            this.PdfPageImageResolution.Size = new System.Drawing.Size(69, 20);
-            this.PdfPageImageResolution.TabIndex = 47;
-            this.PdfPageImageResolution.Value = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
+            PdfPageImageResolution.Location = new Point(245, 22);
+            PdfPageImageResolution.Margin = new Padding(4, 3, 4, 3);
+            PdfPageImageResolution.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            PdfPageImageResolution.Minimum = new decimal(new int[] { 72, 0, 0, 0 });
+            PdfPageImageResolution.Name = "PdfPageImageResolution";
+            PdfPageImageResolution.Size = new Size(80, 23);
+            PdfPageImageResolution.TabIndex = 47;
+            PdfPageImageResolution.Value = new decimal(new int[] { 72, 0, 0, 0 });
             // 
             // label8
             // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(24, 27);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(197, 13);
-            this.label8.TabIndex = 46;
-            this.label8.Text = "Image Resolution (OCR requires >=300):";
+            label8.AutoSize = true;
+            label8.Location = new Point(9, 24);
+            label8.Margin = new Padding(4, 0, 4, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(219, 15);
+            label8.TabIndex = 46;
+            label8.Text = "Image Resolution (OCR requires >=300):";
             // 
             // bReset
             // 
-            this.bReset.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bReset.Location = new System.Drawing.Point(133, 3);
-            this.bReset.Name = "bReset";
-            this.bReset.Size = new System.Drawing.Size(75, 23);
-            this.bReset.TabIndex = 48;
-            this.bReset.Text = "Reset";
-            this.bReset.UseVisualStyleBackColor = true;
-            this.bReset.Click += new System.EventHandler(this.bReset_Click);
+            bReset.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bReset.Location = new Point(214, 3);
+            bReset.Margin = new Padding(4, 3, 4, 3);
+            bReset.Name = "bReset";
+            bReset.Size = new Size(88, 27);
+            bReset.TabIndex = 48;
+            bReset.Text = "Reset";
+            bReset.UseVisualStyleBackColor = true;
+            bReset.Click += bReset_Click;
             // 
             // bSave
             // 
-            this.bSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bSave.Location = new System.Drawing.Point(214, 3);
-            this.bSave.Name = "bSave";
-            this.bSave.Size = new System.Drawing.Size(75, 23);
-            this.bSave.TabIndex = 49;
-            this.bSave.Text = "Save";
-            this.bSave.UseVisualStyleBackColor = true;
-            this.bSave.Click += new System.EventHandler(this.bSave_Click);
+            bSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bSave.Location = new Point(310, 3);
+            bSave.Margin = new Padding(4, 3, 4, 3);
+            bSave.Name = "bSave";
+            bSave.Size = new Size(88, 27);
+            bSave.TabIndex = 49;
+            bSave.Text = "Save";
+            bSave.UseVisualStyleBackColor = true;
+            bSave.Click += bSave_Click;
             // 
             // bCancel
             // 
-            this.bCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bCancel.Location = new System.Drawing.Point(295, 3);
-            this.bCancel.Name = "bCancel";
-            this.bCancel.Size = new System.Drawing.Size(75, 23);
-            this.bCancel.TabIndex = 50;
-            this.bCancel.Text = "Cancel";
-            this.bCancel.UseVisualStyleBackColor = true;
-            this.bCancel.Click += new System.EventHandler(this.bCancel_Click);
+            bCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bCancel.Location = new Point(406, 3);
+            bCancel.Margin = new Padding(4, 3, 4, 3);
+            bCancel.Name = "bCancel";
+            bCancel.Size = new Size(88, 27);
+            bCancel.TabIndex = 50;
+            bCancel.Text = "Cancel";
+            bCancel.UseVisualStyleBackColor = true;
+            bCancel.Click += bCancel_Click;
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.Controls.Add(this.bCancel);
-            this.flowLayoutPanel1.Controls.Add(this.bSave);
-            this.flowLayoutPanel1.Controls.Add(this.bReset);
-            this.flowLayoutPanel1.Controls.Add(this.About);
-            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 304);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(373, 31);
-            this.flowLayoutPanel1.TabIndex = 51;
+            flowLayoutPanel1.Controls.Add(bCancel);
+            flowLayoutPanel1.Controls.Add(bSave);
+            flowLayoutPanel1.Controls.Add(bReset);
+            flowLayoutPanel1.Controls.Add(About);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
+            flowLayoutPanel1.Location = new Point(0, 421);
+            flowLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(498, 36);
+            flowLayoutPanel1.TabIndex = 51;
             // 
             // About
             // 
-            this.About.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.About.Location = new System.Drawing.Point(52, 3);
-            this.About.Name = "About";
-            this.About.Size = new System.Drawing.Size(75, 23);
-            this.About.TabIndex = 51;
-            this.About.Text = "About";
-            this.About.UseVisualStyleBackColor = true;
-            this.About.Click += new System.EventHandler(this.About_Click);
+            About.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            About.Location = new Point(118, 3);
+            About.Margin = new Padding(4, 3, 4, 3);
+            About.Name = "About";
+            About.Size = new Size(88, 27);
+            About.TabIndex = 51;
+            About.Text = "About";
+            About.UseVisualStyleBackColor = true;
+            About.Click += About_Click;
             // 
             // TextLineSeparatorWidth
             // 
-            this.TextLineSeparatorWidth.Location = new System.Drawing.Point(242, 204);
-            this.TextLineSeparatorWidth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.TextLineSeparatorWidth.Name = "TextLineSeparatorWidth";
-            this.TextLineSeparatorWidth.Size = new System.Drawing.Size(42, 20);
-            this.TextLineSeparatorWidth.TabIndex = 65;
-            this.TextLineSeparatorWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            TextLineSeparatorWidth.Location = new Point(282, 235);
+            TextLineSeparatorWidth.Margin = new Padding(4, 3, 4, 3);
+            TextLineSeparatorWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            TextLineSeparatorWidth.Name = "TextLineSeparatorWidth";
+            TextLineSeparatorWidth.Size = new Size(49, 23);
+            TextLineSeparatorWidth.TabIndex = 65;
+            TextLineSeparatorWidth.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label9
             // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Location = new System.Drawing.Point(23, 206);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(134, 13);
-            this.label9.TabIndex = 64;
-            this.label9.Text = "Text Line Separator Width:";
+            label9.AutoSize = true;
+            label9.BackColor = Color.Transparent;
+            label9.Location = new Point(27, 238);
+            label9.Margin = new Padding(4, 0, 4, 0);
+            label9.Name = "label9";
+            label9.Size = new Size(144, 15);
+            label9.TabIndex = 64;
+            label9.Text = "Text Line Separator Width:";
             // 
             // TableBoxBorderWidth
             // 
-            this.TableBoxBorderWidth.Location = new System.Drawing.Point(242, 139);
-            this.TableBoxBorderWidth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.TableBoxBorderWidth.Name = "TableBoxBorderWidth";
-            this.TableBoxBorderWidth.Size = new System.Drawing.Size(42, 20);
-            this.TableBoxBorderWidth.TabIndex = 63;
-            this.TableBoxBorderWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            TableBoxBorderWidth.Location = new Point(282, 160);
+            TableBoxBorderWidth.Margin = new Padding(4, 3, 4, 3);
+            TableBoxBorderWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            TableBoxBorderWidth.Name = "TableBoxBorderWidth";
+            TableBoxBorderWidth.Size = new Size(49, 23);
+            TableBoxBorderWidth.TabIndex = 63;
+            TableBoxBorderWidth.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label6
             // 
-            this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Location = new System.Drawing.Point(23, 141);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(58, 13);
-            this.label6.TabIndex = 62;
-            this.label6.Text = "Table Box:";
+            label6.AutoSize = true;
+            label6.BackColor = Color.Transparent;
+            label6.Location = new Point(27, 163);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(60, 15);
+            label6.TabIndex = 62;
+            label6.Text = "Table Box:";
             // 
             // AscendantAnchorBoxBorderWidth
             // 
-            this.AscendantAnchorBoxBorderWidth.Location = new System.Drawing.Point(242, 111);
-            this.AscendantAnchorBoxBorderWidth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.AscendantAnchorBoxBorderWidth.Name = "AscendantAnchorBoxBorderWidth";
-            this.AscendantAnchorBoxBorderWidth.Size = new System.Drawing.Size(42, 20);
-            this.AscendantAnchorBoxBorderWidth.TabIndex = 61;
-            this.AscendantAnchorBoxBorderWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            AscendantAnchorBoxBorderWidth.Location = new Point(282, 128);
+            AscendantAnchorBoxBorderWidth.Margin = new Padding(4, 3, 4, 3);
+            AscendantAnchorBoxBorderWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            AscendantAnchorBoxBorderWidth.Name = "AscendantAnchorBoxBorderWidth";
+            AscendantAnchorBoxBorderWidth.Size = new Size(49, 23);
+            AscendantAnchorBoxBorderWidth.TabIndex = 61;
+            AscendantAnchorBoxBorderWidth.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // AnchorBoxBorderWidth
             // 
-            this.AnchorBoxBorderWidth.Location = new System.Drawing.Point(242, 83);
-            this.AnchorBoxBorderWidth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.AnchorBoxBorderWidth.Name = "AnchorBoxBorderWidth";
-            this.AnchorBoxBorderWidth.Size = new System.Drawing.Size(42, 20);
-            this.AnchorBoxBorderWidth.TabIndex = 60;
-            this.AnchorBoxBorderWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            AnchorBoxBorderWidth.Location = new Point(282, 96);
+            AnchorBoxBorderWidth.Margin = new Padding(4, 3, 4, 3);
+            AnchorBoxBorderWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            AnchorBoxBorderWidth.Name = "AnchorBoxBorderWidth";
+            AnchorBoxBorderWidth.Size = new Size(49, 23);
+            AnchorBoxBorderWidth.TabIndex = 60;
+            AnchorBoxBorderWidth.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // SelectionBoxBorderWidth
             // 
-            this.SelectionBoxBorderWidth.Location = new System.Drawing.Point(242, 55);
-            this.SelectionBoxBorderWidth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.SelectionBoxBorderWidth.Name = "SelectionBoxBorderWidth";
-            this.SelectionBoxBorderWidth.Size = new System.Drawing.Size(42, 20);
-            this.SelectionBoxBorderWidth.TabIndex = 59;
-            this.SelectionBoxBorderWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            SelectionBoxBorderWidth.Location = new Point(282, 63);
+            SelectionBoxBorderWidth.Margin = new Padding(4, 3, 4, 3);
+            SelectionBoxBorderWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            SelectionBoxBorderWidth.Name = "SelectionBoxBorderWidth";
+            SelectionBoxBorderWidth.Size = new Size(49, 23);
+            SelectionBoxBorderWidth.TabIndex = 59;
+            SelectionBoxBorderWidth.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label5
             // 
-            this.label5.AutoSize = true;
-            this.label5.BackColor = System.Drawing.Color.Transparent;
-            this.label5.Location = new System.Drawing.Point(240, 22);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(72, 13);
-            this.label5.TabIndex = 58;
-            this.label5.Text = "Border Width:";
+            label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
+            label5.Location = new Point(280, 25);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(80, 15);
+            label5.TabIndex = 58;
+            label5.Text = "Border Width:";
             // 
             // label7
             // 
-            this.label7.AutoSize = true;
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Location = new System.Drawing.Point(146, 22);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(34, 13);
-            this.label7.TabIndex = 57;
-            this.label7.Text = "Color:";
+            label7.AutoSize = true;
+            label7.BackColor = Color.Transparent;
+            label7.Location = new Point(170, 25);
+            label7.Margin = new Padding(4, 0, 4, 0);
+            label7.Name = "label7";
+            label7.Size = new Size(39, 15);
+            label7.TabIndex = 57;
+            label7.Text = "Color:";
             // 
             // label4
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Location = new System.Drawing.Point(23, 113);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(119, 13);
-            this.label4.TabIndex = 56;
-            this.label4.Text = "Ascendant Anchor Box:";
+            label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.Location = new Point(27, 130);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(130, 15);
+            label4.TabIndex = 56;
+            label4.Text = "Ascendant Anchor Box:";
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.TableBoxColor);
-            this.panel2.Controls.Add(this.AscendantAnchorBoxColor);
-            this.panel2.Controls.Add(this.SelectionBoxColor);
-            this.panel2.Controls.Add(this.AnchorBoxColor);
-            this.panel2.Location = new System.Drawing.Point(149, 44);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(63, 123);
-            this.panel2.TabIndex = 54;
+            panel2.BackColor = Color.White;
+            panel2.Controls.Add(TableBoxColor);
+            panel2.Controls.Add(AscendantAnchorBoxColor);
+            panel2.Controls.Add(SelectionBoxColor);
+            panel2.Controls.Add(AnchorBoxColor);
+            panel2.Location = new Point(174, 51);
+            panel2.Margin = new Padding(4, 3, 4, 3);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(74, 142);
+            panel2.TabIndex = 54;
             // 
             // TableBoxColor
             // 
-            this.TableBoxColor.BackColor = System.Drawing.Color.White;
-            this.TableBoxColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.TableBoxColor.ForeColor = System.Drawing.Color.Maroon;
-            this.TableBoxColor.Location = new System.Drawing.Point(6, 92);
-            this.TableBoxColor.Name = "TableBoxColor";
-            this.TableBoxColor.Size = new System.Drawing.Size(49, 22);
-            this.TableBoxColor.TabIndex = 58;
-            this.TableBoxColor.Text = "...";
-            this.TableBoxColor.UseVisualStyleBackColor = false;
-            this.TableBoxColor.Click += new System.EventHandler(this.TableBoxColor_Click);
+            TableBoxColor.BackColor = Color.White;
+            TableBoxColor.FlatStyle = FlatStyle.Flat;
+            TableBoxColor.ForeColor = Color.Maroon;
+            TableBoxColor.Location = new Point(7, 106);
+            TableBoxColor.Margin = new Padding(4, 3, 4, 3);
+            TableBoxColor.Name = "TableBoxColor";
+            TableBoxColor.Size = new Size(57, 25);
+            TableBoxColor.TabIndex = 58;
+            TableBoxColor.Text = "...";
+            TableBoxColor.UseVisualStyleBackColor = false;
+            TableBoxColor.Click += TableBoxColor_Click;
             // 
             // AscendantAnchorBoxColor
             // 
-            this.AscendantAnchorBoxColor.BackColor = System.Drawing.Color.White;
-            this.AscendantAnchorBoxColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.AscendantAnchorBoxColor.ForeColor = System.Drawing.Color.Maroon;
-            this.AscendantAnchorBoxColor.Location = new System.Drawing.Point(6, 63);
-            this.AscendantAnchorBoxColor.Name = "AscendantAnchorBoxColor";
-            this.AscendantAnchorBoxColor.Size = new System.Drawing.Size(49, 22);
-            this.AscendantAnchorBoxColor.TabIndex = 57;
-            this.AscendantAnchorBoxColor.Text = "...";
-            this.AscendantAnchorBoxColor.UseVisualStyleBackColor = false;
-            this.AscendantAnchorBoxColor.Click += new System.EventHandler(this.AnchorSecondaryBoxColor_Click);
+            AscendantAnchorBoxColor.BackColor = Color.White;
+            AscendantAnchorBoxColor.FlatStyle = FlatStyle.Flat;
+            AscendantAnchorBoxColor.ForeColor = Color.Maroon;
+            AscendantAnchorBoxColor.Location = new Point(7, 73);
+            AscendantAnchorBoxColor.Margin = new Padding(4, 3, 4, 3);
+            AscendantAnchorBoxColor.Name = "AscendantAnchorBoxColor";
+            AscendantAnchorBoxColor.Size = new Size(57, 25);
+            AscendantAnchorBoxColor.TabIndex = 57;
+            AscendantAnchorBoxColor.Text = "...";
+            AscendantAnchorBoxColor.UseVisualStyleBackColor = false;
+            AscendantAnchorBoxColor.Click += AnchorSecondaryBoxColor_Click;
             // 
             // SelectionBoxColor
             // 
-            this.SelectionBoxColor.BackColor = System.Drawing.Color.White;
-            this.SelectionBoxColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.SelectionBoxColor.ForeColor = System.Drawing.Color.Maroon;
-            this.SelectionBoxColor.Location = new System.Drawing.Point(6, 8);
-            this.SelectionBoxColor.Name = "SelectionBoxColor";
-            this.SelectionBoxColor.Size = new System.Drawing.Size(49, 22);
-            this.SelectionBoxColor.TabIndex = 56;
-            this.SelectionBoxColor.Text = "...";
-            this.SelectionBoxColor.UseVisualStyleBackColor = false;
-            this.SelectionBoxColor.Click += new System.EventHandler(this.SelectionBoxColor_Click);
+            SelectionBoxColor.BackColor = Color.White;
+            SelectionBoxColor.FlatStyle = FlatStyle.Flat;
+            SelectionBoxColor.ForeColor = Color.Maroon;
+            SelectionBoxColor.Location = new Point(7, 9);
+            SelectionBoxColor.Margin = new Padding(4, 3, 4, 3);
+            SelectionBoxColor.Name = "SelectionBoxColor";
+            SelectionBoxColor.Size = new Size(57, 25);
+            SelectionBoxColor.TabIndex = 56;
+            SelectionBoxColor.Text = "...";
+            SelectionBoxColor.UseVisualStyleBackColor = false;
+            SelectionBoxColor.Click += SelectionBoxColor_Click;
             // 
             // AnchorBoxColor
             // 
-            this.AnchorBoxColor.BackColor = System.Drawing.Color.White;
-            this.AnchorBoxColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.AnchorBoxColor.ForeColor = System.Drawing.Color.Maroon;
-            this.AnchorBoxColor.Location = new System.Drawing.Point(6, 35);
-            this.AnchorBoxColor.Name = "AnchorBoxColor";
-            this.AnchorBoxColor.Size = new System.Drawing.Size(49, 22);
-            this.AnchorBoxColor.TabIndex = 55;
-            this.AnchorBoxColor.Text = "...";
-            this.AnchorBoxColor.UseVisualStyleBackColor = false;
-            this.AnchorBoxColor.Click += new System.EventHandler(this.AnchorMasterBoxColor_Click);
+            AnchorBoxColor.BackColor = Color.White;
+            AnchorBoxColor.FlatStyle = FlatStyle.Flat;
+            AnchorBoxColor.ForeColor = Color.Maroon;
+            AnchorBoxColor.Location = new Point(7, 40);
+            AnchorBoxColor.Margin = new Padding(4, 3, 4, 3);
+            AnchorBoxColor.Name = "AnchorBoxColor";
+            AnchorBoxColor.Size = new Size(57, 25);
+            AnchorBoxColor.TabIndex = 55;
+            AnchorBoxColor.Text = "...";
+            AnchorBoxColor.UseVisualStyleBackColor = false;
+            AnchorBoxColor.Click += AnchorMasterBoxColor_Click;
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Location = new System.Drawing.Point(24, 85);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(100, 13);
-            this.label1.TabIndex = 52;
-            this.label1.Text = "Master Anchor Box:";
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Location = new Point(28, 98);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(110, 15);
+            label1.TabIndex = 52;
+            label1.Text = "Master Anchor Box:";
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Location = new System.Drawing.Point(24, 57);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(75, 13);
-            this.label3.TabIndex = 51;
-            this.label3.Text = "Selection Box:";
+            label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.Location = new Point(28, 66);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(80, 15);
+            label3.TabIndex = 51;
+            label3.Text = "Selection Box:";
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(24, 55);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(164, 13);
-            this.label2.TabIndex = 55;
-            this.label2.Text = "Coordinate Deviation Margin (px):";
+            label2.AutoSize = true;
+            label2.Location = new Point(9, 56);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(186, 15);
+            label2.TabIndex = 55;
+            label2.Text = "Coordinate Deviation Margin (px):";
             // 
             // CoordinateDeviationMargin
             // 
-            this.CoordinateDeviationMargin.DecimalPlaces = 3;
-            this.CoordinateDeviationMargin.Location = new System.Drawing.Point(242, 53);
-            this.CoordinateDeviationMargin.Maximum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.CoordinateDeviationMargin.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            262144});
-            this.CoordinateDeviationMargin.Name = "CoordinateDeviationMargin";
-            this.CoordinateDeviationMargin.Size = new System.Drawing.Size(69, 20);
-            this.CoordinateDeviationMargin.TabIndex = 56;
-            this.CoordinateDeviationMargin.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            196608});
+            CoordinateDeviationMargin.DecimalPlaces = 3;
+            CoordinateDeviationMargin.Location = new Point(245, 54);
+            CoordinateDeviationMargin.Margin = new Padding(4, 3, 4, 3);
+            CoordinateDeviationMargin.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
+            CoordinateDeviationMargin.Minimum = new decimal(new int[] { 1, 0, 0, 262144 });
+            CoordinateDeviationMargin.Name = "CoordinateDeviationMargin";
+            CoordinateDeviationMargin.Size = new Size(80, 23);
+            CoordinateDeviationMargin.TabIndex = 56;
+            CoordinateDeviationMargin.Value = new decimal(new int[] { 1, 0, 0, 196608 });
             // 
             // tabControl1
             // 
-            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Location = new System.Drawing.Point(12, 12);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(349, 286);
-            this.tabControl1.TabIndex = 61;
+            tabControl1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tabControl1.Controls.Add(tabPage1);
+            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
+            tabControl1.Location = new Point(14, 14);
+            tabControl1.Margin = new Padding(4, 3, 4, 3);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(470, 400);
+            tabControl1.TabIndex = 61;
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.TextLineSeparatorWidth);
-            this.tabPage1.Controls.Add(this.panel2);
-            this.tabPage1.Controls.Add(this.label9);
-            this.tabPage1.Controls.Add(this.label3);
-            this.tabPage1.Controls.Add(this.TableBoxBorderWidth);
-            this.tabPage1.Controls.Add(this.label1);
-            this.tabPage1.Controls.Add(this.label6);
-            this.tabPage1.Controls.Add(this.label4);
-            this.tabPage1.Controls.Add(this.AscendantAnchorBoxBorderWidth);
-            this.tabPage1.Controls.Add(this.label7);
-            this.tabPage1.Controls.Add(this.AnchorBoxBorderWidth);
-            this.tabPage1.Controls.Add(this.label5);
-            this.tabPage1.Controls.Add(this.SelectionBoxBorderWidth);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(341, 260);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Appearance";
-            this.tabPage1.UseVisualStyleBackColor = true;
+            tabPage1.Controls.Add(TextLineSeparatorWidth);
+            tabPage1.Controls.Add(panel2);
+            tabPage1.Controls.Add(label9);
+            tabPage1.Controls.Add(label3);
+            tabPage1.Controls.Add(TableBoxBorderWidth);
+            tabPage1.Controls.Add(label1);
+            tabPage1.Controls.Add(label6);
+            tabPage1.Controls.Add(label4);
+            tabPage1.Controls.Add(AscendantAnchorBoxBorderWidth);
+            tabPage1.Controls.Add(label7);
+            tabPage1.Controls.Add(AnchorBoxBorderWidth);
+            tabPage1.Controls.Add(label5);
+            tabPage1.Controls.Add(SelectionBoxBorderWidth);
+            tabPage1.Location = new Point(4, 24);
+            tabPage1.Margin = new Padding(4, 3, 4, 3);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(4, 3, 4, 3);
+            tabPage1.Size = new Size(399, 302);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Appearance";
+            tabPage1.UseVisualStyleBackColor = true;
             // 
             // tabPage2
             // 
-            this.tabPage2.Controls.Add(this.OcrConfig);
-            this.tabPage2.Controls.Add(this.label11);
-            this.tabPage2.Controls.Add(this.label2);
-            this.tabPage2.Controls.Add(this.CoordinateDeviationMargin);
-            this.tabPage2.Controls.Add(this.PdfPageImageResolution);
-            this.tabPage2.Controls.Add(this.label8);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(341, 260);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Image Processing";
-            this.tabPage2.UseVisualStyleBackColor = true;
-            // 
-            // OcrConfig
-            // 
-            this.OcrConfig.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.OcrConfig.Location = new System.Drawing.Point(27, 100);
-            this.OcrConfig.Name = "OcrConfig";
-            this.OcrConfig.ReadOnly = true;
-            this.OcrConfig.Size = new System.Drawing.Size(287, 139);
-            this.OcrConfig.TabIndex = 58;
-            this.OcrConfig.Text = "";
+            tabPage2.Controls.Add(OcrConfig);
+            tabPage2.Controls.Add(label11);
+            tabPage2.Controls.Add(label2);
+            tabPage2.Controls.Add(CoordinateDeviationMargin);
+            tabPage2.Controls.Add(PdfPageImageResolution);
+            tabPage2.Controls.Add(label8);
+            tabPage2.Location = new Point(4, 24);
+            tabPage2.Margin = new Padding(4, 3, 4, 3);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(4, 3, 4, 3);
+            tabPage2.Size = new Size(462, 372);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Image Processing";
+            tabPage2.UseVisualStyleBackColor = true;
             // 
             // label11
             // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(24, 82);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(149, 13);
-            this.label11.TabIndex = 57;
-            this.label11.Text = "Tesseract Config Set By Host:";
+            label11.AutoSize = true;
+            label11.Location = new Point(9, 88);
+            label11.Margin = new Padding(4, 0, 4, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(199, 15);
+            label11.TabIndex = 57;
+            label11.Text = "OCR Config (edited in the host app):";
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.InitialSearchRectangleMargin);
-            this.tabPage3.Controls.Add(this.label10);
-            this.tabPage3.Location = new System.Drawing.Point(4, 22);
-            this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage3.Size = new System.Drawing.Size(341, 260);
-            this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "Anchors";
-            this.tabPage3.UseVisualStyleBackColor = true;
+            tabPage3.Controls.Add(InitialSearchRectangleMargin);
+            tabPage3.Controls.Add(label10);
+            tabPage3.Location = new Point(4, 24);
+            tabPage3.Margin = new Padding(4, 3, 4, 3);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(4, 3, 4, 3);
+            tabPage3.Size = new Size(399, 302);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Anchors";
+            tabPage3.UseVisualStyleBackColor = true;
             // 
             // InitialSearchRectangleMargin
             // 
-            this.InitialSearchRectangleMargin.Location = new System.Drawing.Point(207, 38);
-            this.InitialSearchRectangleMargin.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.InitialSearchRectangleMargin.Name = "InitialSearchRectangleMargin";
-            this.InitialSearchRectangleMargin.Size = new System.Drawing.Size(69, 20);
-            this.InitialSearchRectangleMargin.TabIndex = 60;
-            this.InitialSearchRectangleMargin.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            196608});
+            InitialSearchRectangleMargin.Location = new Point(241, 44);
+            InitialSearchRectangleMargin.Margin = new Padding(4, 3, 4, 3);
+            InitialSearchRectangleMargin.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            InitialSearchRectangleMargin.Name = "InitialSearchRectangleMargin";
+            InitialSearchRectangleMargin.Size = new Size(80, 23);
+            InitialSearchRectangleMargin.TabIndex = 60;
+            InitialSearchRectangleMargin.Value = new decimal(new int[] { 1, 0, 0, 196608 });
             // 
             // label10
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(27, 40);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(158, 13);
-            this.label10.TabIndex = 59;
-            this.label10.Text = "Initial Search Rectangle Margin:";
+            label10.AutoSize = true;
+            label10.Location = new Point(31, 46);
+            label10.Margin = new Padding(4, 0, 4, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(173, 15);
+            label10.TabIndex = 59;
+            label10.Text = "Initial Search Rectangle Margin:";
+            // 
+            // OcrConfig
+            // 
+            OcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            OcrConfig.Location = new Point(9, 106);
+            OcrConfig.Name = "OcrConfig";
+            OcrConfig.Size = new Size(446, 260);
+            OcrConfig.TabIndex = 59;
+            OcrConfig.Text = "";
             // 
             // SettingsForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(373, 335);
-            this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.flowLayoutPanel1);
-            this.Name = "SettingsForm";
-            this.Text = "SettingsForm";
-            ((System.ComponentModel.ISupportInitialize)(this.PdfPageImageResolution)).EndInit();
-            this.flowLayoutPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.TextLineSeparatorWidth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.TableBoxBorderWidth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AscendantAnchorBoxBorderWidth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AnchorBoxBorderWidth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SelectionBoxBorderWidth)).EndInit();
-            this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.CoordinateDeviationMargin)).EndInit();
-            this.tabControl1.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage1.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
-            this.tabPage3.ResumeLayout(false);
-            this.tabPage3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.InitialSearchRectangleMargin)).EndInit();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(498, 457);
+            Controls.Add(tabControl1);
+            Controls.Add(flowLayoutPanel1);
+            Margin = new Padding(4, 3, 4, 3);
+            Name = "SettingsForm";
+            Text = "SettingsForm";
+            ((System.ComponentModel.ISupportInitialize)PdfPageImageResolution).EndInit();
+            flowLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)TextLineSeparatorWidth).EndInit();
+            ((System.ComponentModel.ISupportInitialize)TableBoxBorderWidth).EndInit();
+            ((System.ComponentModel.ISupportInitialize)AscendantAnchorBoxBorderWidth).EndInit();
+            ((System.ComponentModel.ISupportInitialize)AnchorBoxBorderWidth).EndInit();
+            ((System.ComponentModel.ISupportInitialize)SelectionBoxBorderWidth).EndInit();
+            panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)CoordinateDeviationMargin).EndInit();
+            tabControl1.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            tabPage1.PerformLayout();
+            tabPage2.ResumeLayout(false);
+            tabPage2.PerformLayout();
+            tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)InitialSearchRectangleMargin).EndInit();
+            ResumeLayout(false);
 
         }
 
@@ -591,9 +548,9 @@
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage3;
-        private System.Windows.Forms.RichTextBox OcrConfig;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.NumericUpDown InitialSearchRectangleMargin;
         private System.Windows.Forms.Label label10;
+        private RichTextBox OcrConfig;
     }
 }

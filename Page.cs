@@ -33,39 +33,17 @@ namespace Cliver.PdfDocumentParser
         {
             lock (this)
             {
-                if (_bitmap != null)
-                {
-                    _bitmap.Dispose();
-                    _bitmap = null;
-                }
-                if (_activeTemplateBitmap != null)
-                {
-                    _activeTemplateBitmap.Dispose();
-                    _activeTemplateBitmap = null;
-                }
-                if (ActiveTemplateImage != null)
-                {
-                    ActiveTemplateImage?.Dispose();
-                    ActiveTemplateImage = null;
-                }
-                if (_activeTemplateCvImage != null)
-                {
-                    _activeTemplateCvImage.Dispose();
-                    _activeTemplateCvImage = null;
-                }
-                if (_activeTemplateImageData != null)
-                {
-                    //_activeTemplateImageData.Dispose();
-                    _activeTemplateImageData = null;
-                }
-                if (_pdfCharBoxs != null)
-                {
-                    _pdfCharBoxs = null;
-                }
-                if (_activeTemplateOcrCharBoxs != null)
-                {
-                    _activeTemplateOcrCharBoxs = null;
-                }
+                _bitmap?.Dispose();
+                _bitmap = null;
+                _activeTemplateBitmap?.Dispose();
+                _activeTemplateBitmap = null;
+                _activeTemplateImage?.Dispose();
+                _activeTemplateImage = null;
+                _activeTemplateCvImage?.Dispose();
+                _activeTemplateCvImage = null;
+                _activeTemplateImageData = null;
+                _pdfCharBoxs = null;
+                _activeTemplateOcrCharBoxs = null;
                 fieldNames2fieldActualInfos.Clear();
             }
         }
@@ -87,7 +65,7 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_bitmap == null)
-                    _bitmap = Pdf.RenderBitmap(PageCollection.PdfFile, Number, Settings.Constants.PdfPageImageResolution);
+                    _bitmap = Pdf.RenderBitmap(PageCollection.PdfFile, Number, Settings.Config.PdfPageImageResolution);
                 return _bitmap;
             }
         }
@@ -109,8 +87,8 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateImageData = null;
                 _activeTemplateBitmap?.Dispose();
                 _activeTemplateBitmap = null;
-                ActiveTemplateImage?.Dispose();
-                ActiveTemplateImage = null;
+                _activeTemplateImage?.Dispose();
+                _activeTemplateImage = null;
                 _activeTemplateOcrCharBoxs = null;
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
@@ -231,8 +209,8 @@ namespace Cliver.PdfDocumentParser
                     //            if (m == null)
                     //                continue;
                     //            Rectangle r = m.Rectangle;
-                    //            for (int x = (int)(r.X / Settings.Constants.Pdf2ImageResolutionRatio); x < r.Right / Settings.Constants.Pdf2ImageResolutionRatio; x++)
-                    //                for (int y = (int)(r.Y / Settings.Constants.Pdf2ImageResolutionRatio); y < r.Bottom / Settings.Constants.Pdf2ImageResolutionRatio; y++)
+                    //            for (int x = (int)(r.X / Settings.Config.Pdf2ImageResolutionRatio); x < r.Right / Settings.Config.Pdf2ImageResolutionRatio; x++)
+                    //                for (int y = (int)(r.Y / Settings.Config.Pdf2ImageResolutionRatio); y < r.Bottom / Settings.Config.Pdf2ImageResolutionRatio; y++)
                     //                    b.SetPixel(x, y, Color.White);
                     //        }
                     //    }
@@ -255,15 +233,22 @@ namespace Cliver.PdfDocumentParser
                     }
                     else
                         DetectedImageScale = -1;
-
-                    ActiveTemplateImage = Ocr.GetTesseractImage(_activeTemplateBitmap);
                 }
                 return _activeTemplateBitmap;
             }
         }
         Bitmap _activeTemplateBitmap = null;
 
-        internal TesseractOCR.Pix.Image ActiveTemplateImage { get; private set; } = null;
+        internal TesseractOCR.Pix.Image ActiveTemplateImage
+        {
+            get
+            {
+                if (_activeTemplateImage == null)
+                    _activeTemplateImage = Ocr.GetTesseractImage(ActiveTemplateBitmap);
+                return _activeTemplateImage;
+            }
+        }
+        TesseractOCR.Pix.Image _activeTemplateImage;
 
         public float DetectedImageScale { get; private set; } = -1;
 
@@ -336,7 +321,7 @@ namespace Cliver.PdfDocumentParser
             if (sda.SearchRectangleMargin >= 0)
             {
                 RectangleF sr = getSearchRectangle(sda.Rectangle(), sda.SearchRectangleMargin);
-                using (Bitmap b = GetRectangleFromActiveTemplateBitmap(sr.X / Settings.Constants.Pdf2ImageResolutionRatio, sr.Y / Settings.Constants.Pdf2ImageResolutionRatio, sr.Width / Settings.Constants.Pdf2ImageResolutionRatio, sr.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                using (Bitmap b = GetRectangleFromActiveTemplateBitmap(sr.X / Settings.Config.Pdf2ImageResolutionRatio, sr.Y / Settings.Config.Pdf2ImageResolutionRatio, sr.Width / Settings.Config.Pdf2ImageResolutionRatio, sr.Height / Settings.Config.Pdf2ImageResolutionRatio))
                 {
                     if (b == null)
                         throw new Exception("The scaling anchor's rectangle is null.");
@@ -353,7 +338,7 @@ namespace Cliver.PdfDocumentParser
 
         public Color GetColor(float x, float y)
         {
-            return ActiveTemplateBitmap.GetPixel((int)Math.Round(x / Settings.Constants.Pdf2ImageResolutionRatio), (int)Math.Round(y / Settings.Constants.Pdf2ImageResolutionRatio));
+            return ActiveTemplateBitmap.GetPixel((int)Math.Round(x / Settings.Config.Pdf2ImageResolutionRatio), (int)Math.Round(y / Settings.Config.Pdf2ImageResolutionRatio));
         }
     }
 }

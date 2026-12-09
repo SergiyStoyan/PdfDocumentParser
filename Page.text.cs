@@ -40,7 +40,7 @@ namespace Cliver.PdfDocumentParser
                 cbs = cbs.Where(a => a.Char != " ");
             if (charFilter != null)//to filter out wrong OCR chars like borders etc which brakes lines
             {
-                //SizeF s=new SizeF(ignoreCharsBiggerThan.Width*Settings.Constants.Pdf2ImageResolutionRatio)
+                //SizeF s=new SizeF(ignoreCharsBiggerThan.Width*Settings.Config.Pdf2ImageResolutionRatio)
                 float maxWidth = charFilter.MaxWidth <= 0 ? float.MaxValue : charFilter.MaxWidth;
                 float maxHeight = charFilter.MaxHeight <= 0 ? float.MaxValue : charFilter.MaxHeight;
                 cbs = cbs.Where(a => a.R.Width >= charFilter.MinWidth && a.R.Width <= maxWidth && a.R.Height >= charFilter.MinHeight && a.R.Height <= maxHeight);
@@ -218,6 +218,12 @@ namespace Cliver.PdfDocumentParser
                 Top = CharBoxs.Min(a => a.R.Top) - linePaddingY;
                 Bottom = CharBoxs.Max(a => a.R.Bottom) + linePaddingY;
                 //Height = Bottom - Top;
+            }
+
+            internal void SetTopBottomFromCharBoxs()
+            {
+                Top = CharBoxs.Min(a => a.R.Top);
+                Bottom = CharBoxs.Max(a => a.R.Bottom);
             }
 
             /// <summary>

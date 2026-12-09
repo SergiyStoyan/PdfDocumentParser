@@ -248,7 +248,7 @@ namespace Cliver.PdfDocumentParser
                                                     selectedOcrCharBoxs.AddRange(Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r.GetSystemRectangleF()));
                                                 else
                                                 {
-                                                    using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                                                    using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
                                                     {
                                                         if (b == null)
                                                             throw new Exception("Selected image is empty.");
@@ -272,7 +272,7 @@ namespace Cliver.PdfDocumentParser
                                         case Template.Anchor.Types.ImageData:
                                             {
                                                 Template.Anchor.ImageData id = (Template.Anchor.ImageData)a;
-                                                using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                                                using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
                                                 {
                                                     if (b == null)
                                                         throw new Exception("Selected image is empty.");
@@ -283,7 +283,7 @@ namespace Cliver.PdfDocumentParser
                                         case Template.Anchor.Types.CvImage:
                                             {
                                                 Template.Anchor.CvImage ci = (Template.Anchor.CvImage)a;
-                                                using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                                                using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
                                                 {
                                                     if (b == null)
                                                         throw new Exception("Selected image is empty.");

@@ -34,11 +34,9 @@
             SpecialOcrSettings = new CheckBox();
             panel1 = new Panel();
             gOcr = new GroupBox();
-            label19 = new Label();
-            CropPadding = new NumericUpDown();
+            Options = new RichTextBox();
             panel1.SuspendLayout();
             gOcr.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)CropPadding).BeginInit();
             SuspendLayout();
             // 
             // ColumnOfTable
@@ -56,10 +54,10 @@
             // Value
             // 
             Value.Dock = DockStyle.Fill;
-            Value.Location = new Point(0, 79);
+            Value.Location = new Point(0, 113);
             Value.Margin = new Padding(4, 3, 4, 3);
             Value.Name = "Value";
-            Value.Size = new Size(312, 245);
+            Value.Size = new Size(312, 211);
             Value.TabIndex = 2;
             Value.Text = "";
             Value.WordWrap = false;
@@ -101,35 +99,24 @@
             // 
             // gOcr
             // 
-            gOcr.Controls.Add(CropPadding);
-            gOcr.Controls.Add(label19);
+            gOcr.Controls.Add(Options);
             gOcr.Dock = DockStyle.Top;
             gOcr.Location = new Point(0, 33);
             gOcr.Margin = new Padding(4, 3, 4, 3);
             gOcr.Name = "gOcr";
             gOcr.Padding = new Padding(4, 3, 4, 3);
-            gOcr.Size = new Size(312, 46);
+            gOcr.Size = new Size(312, 80);
             gOcr.TabIndex = 11;
             gOcr.TabStop = false;
             gOcr.Text = "OCR";
             // 
-            // label19
+            // Options
             // 
-            label19.AutoSize = true;
-            label19.Location = new Point(4, 20);
-            label19.Margin = new Padding(4, 0, 4, 0);
-            label19.Name = "label19";
-            label19.Size = new Size(83, 15);
-            label19.TabIndex = 108;
-            label19.Text = "Crop Padding:";
-            // 
-            // CropPadding
-            // 
-            CropPadding.Location = new Point(94, 18);
-            CropPadding.Name = "CropPadding";
-            CropPadding.Size = new Size(46, 23);
-            CropPadding.TabIndex = 109;
-            CropPadding.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            Options.Location = new Point(7, 15);
+            Options.Name = "Options";
+            Options.Size = new Size(298, 59);
+            Options.TabIndex = 109;
+            Options.Text = "";
             // 
             // FieldOcrTextControl2
             // 
@@ -145,8 +132,6 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             gOcr.ResumeLayout(false);
-            gOcr.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)CropPadding).EndInit();
             ResumeLayout(false);
 
         }
@@ -159,7 +144,6 @@
         private System.Windows.Forms.CheckBox SpecialOcrSettings;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox gOcr;
-        private System.Windows.Forms.Label label19;
-        private NumericUpDown CropPadding;
+        private RichTextBox Options;
     }
 }

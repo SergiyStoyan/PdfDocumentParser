@@ -37,13 +37,9 @@ namespace Cliver.PdfDocumentParser
                 field = new Template.Field.OcrText2();
             field.ColumnOfTable = (string)ColumnOfTable.SelectedItem;
             if (SpecialOcrSettings.Checked)
-            {
-                field.CropPadding = (int)CropPadding.Value;
-            }
+                field.RapidOcrOptions = Serialization.Json.Deserialize<RapidOcrNet.RapidOcrOptions>(Options.Text);
             else
-            {
-                field.CropPadding = null;
-            }
+                field.RapidOcrOptions = null;
             return field;
         }
 
@@ -60,8 +56,8 @@ namespace Cliver.PdfDocumentParser
 
             ColumnOfTable.SelectedItem = field.ColumnOfTable;
 
-            SpecialOcrSettings.Checked = field.CropPadding != null;
-            CropPadding.Value = field.CropPadding ?? template.CropPadding;
+            SpecialOcrSettings.Checked = field.RapidOcrOptions != null;
+            Options.Text = (field.RapidOcrOptions ?? template.RapidOcrOptions ?? Settings.Config.OcrConfig.RapidOcrOptions).ToStringByJson();
 
             if (value != null)
                 Value.Text = Page.NormalizeText((string)value);

@@ -69,26 +69,21 @@ namespace Cliver.PdfDocumentParser
             Version = a.GetVersion();
             FullName = Name + " " + Version.ToString(3);
 
-            //Log.Initialize(Log.Mode.ONLY_LOG, Log.CompanyCommonDataDir, true);//must be called from the entry projects
-            //Log.ShowDeleteOldLogsDialog = false;//must be called from the entry projects
-            //Config.Reload();//must be called from the entry projects
+            //Log.Initialize(Log.Mode.ONLY_LOG, Log.CompanyCommonDataDir, true);!!!must be called from the entry projects
+            //Config.Reload();!!!must be called from the entry projects
+
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);//required by iTextSharp when parsing some PDFs. When migrating probably can be dropped.
         }
 
         /// <summary>
-        /// First it must be called before using the PdfDocumentParser. 
+        /// (!)First it must be called before using the PdfDocumentParser. 
         /// Then it can be called to re-initialize.
         /// </summary>
-        /// <param name="ocrConfig"></param>
-        public static void Initialize(Ocr.Config ocrConfig, string helpFile)//trigger Program()
+        public static void Initialize()//also triggers Program()
         {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);//required by iTextSharp when parsing some PDFs. When migrating probably can be dropped.
-
-            if (ocrConfig == null)
-                throw new Exception($"{nameof(ocrConfig)} is not set!");
-
             Ocr.DisposeThis();
-            Settings.Constants.OcrConfig = ocrConfig;
-            Settings.Constants.HelpFile = helpFile;
+
+            //Settings.Config.Initialize();
         }
 
         public static readonly Version Version;

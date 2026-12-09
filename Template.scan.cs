@@ -105,9 +105,6 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        /// <summary>
-        /// by PaddleOCRSharp
-        /// </summary>
-        public int CropPadding = 10;
+        public RapidOcrNet.RapidOcrOptions RapidOcrOptions = null;
     }
 }

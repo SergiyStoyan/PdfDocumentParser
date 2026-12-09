@@ -46,7 +46,7 @@ namespace Cliver.PdfDocumentParser
             var b = pages[currentPageI].ActiveTemplateBitmap;
             lock (picture)
             {
-                scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Constants.Pdf2ImageResolutionRatio);
+                scaledCurrentPageBitmap = Win.ImageRoutines.GetScaled(b, (float)pictureScale.Value * Settings.Config.Pdf2ImageResolutionRatio);
                 picture.Image?.Dispose();
                 picture.Image = new Bitmap(scaledCurrentPageBitmap);
             }
@@ -215,21 +215,22 @@ namespace Cliver.PdfDocumentParser
                         {
                             if (ShowFieldTextLineSeparators.Checked)
                             {
-                                var or = Ocr.This.GetOCRResultSurroundedByRectangle2(pages[currentPageI].ActiveTemplateBitmap, r, of2.CropPadding ?? pages.ActiveTemplate.CropPadding);
-                                if (or != null)
+                                List<Ocr.CharBox> cbs = Ocr.This.GetCharBoxsSurroundedByRectangle2(pages[currentPageI].ActiveTemplateBitmap, r, of2.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
+                                if (cbs != null)
                                 {
-                                    //List<Page.Line<Ocr.CharBox>> ols = Page.GetLines(cbs, null, field.CharFilter ?? pages.ActiveTemplate.CharFilter);
-                                    //if (of.AdjustLineBorders ?? pages.ActiveTemplate.AdjustLineBorders)
-                                    //    Page.AdjustBorders(ols, r);
-                                    //else
-                                    //    Page.PadLines(ols, field.LinePaddingY ?? pages.ActiveTemplate.LinePaddingY);
-                                    //if (ols.Count > 0)
-                                    //    ols.RemoveAt(0);
-                                    //List<RectangleF> lineBoxes = new List<RectangleF>();
-                                    //foreach (Page.Line<Ocr.CharBox> l in ols)
-                                    //    lineBoxes.Add(new RectangleF { X = r.X, Y = l.Top, Width = r.Width, Height = 0 });
-                                    var rs = or.TextBlocks.Select(a => new RectangleF(a.BoxPoints[0].X, a.BoxPoints[1].Y, a.BoxPoints[2].X - a.BoxPoints[0].X, a.BoxPoints[3].Y - a.BoxPoints[1].Y)).ToList();
-                                    drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.TextLineSeparatorWidth, rs);
+                                    if (ShowFieldCharBoxes.Checked)
+                                        drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, cbs.Select(a => a.R));
+                                    List<Page.Line<Ocr.CharBox>> ols = Page.GetLines(cbs, null, field.CharFilter ?? pages.ActiveTemplate.CharFilter);
+                                    if (of2.AdjustLineBorders ?? pages.ActiveTemplate.AdjustLineBorders)
+                                        Page.AdjustBorders(ols, r);
+                                    else
+                                        Page.PadLines(ols, field.LinePaddingY ?? pages.ActiveTemplate.LinePaddingY);
+                                    if (ols.Count > 0)
+                                        ols.RemoveAt(0);
+                                    List<RectangleF> lineBoxes = new List<RectangleF>();
+                                    foreach (Page.Line<Ocr.CharBox> l in ols)
+                                        lineBoxes.Add(new RectangleF { X = r.X, Y = l.Top, Width = r.Width, Height = 0 });
+                                    drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.TextLineSeparatorWidth, lineBoxes);
                                 }
                             }
                         }

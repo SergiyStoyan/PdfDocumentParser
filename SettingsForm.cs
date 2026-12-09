@@ -31,11 +31,11 @@ namespace Cliver.PdfDocumentParser
             AscendantAnchorBoxBorderWidth.Value = (decimal)Settings.Appearance.SelectionBoxBorderWidth;
             TableBoxBorderWidth.Value = (decimal)Settings.Appearance.TableBoxBorderWidth;
 
-            PdfPageImageResolution.Value = Settings.Constants.PdfPageImageResolution;
             CoordinateDeviationMargin.Value = (decimal)Settings.Constants.CoordinateDeviationMargin;
-            OcrConfig.Text = Settings.Constants.OcrConfig.ToStringByJson();
+            InitialSearchRectangleMargin.Value = Settings.Constants.InitialSearchRectangleMargin;
 
-            InitialSearchRectangleMargin.Value = (decimal)Settings.Constants.InitialSearchRectangleMargin;
+            PdfPageImageResolution.Value = Settings.Config.PdfPageImageResolution;
+            OcrConfig.Text = Settings.Config.OcrConfig.ToStringByJson();
         }
 
         private void bCancel_Click(object sender, EventArgs e)
@@ -58,20 +58,30 @@ namespace Cliver.PdfDocumentParser
                 appearance.TableBoxBorderWidth = (float)TableBoxBorderWidth.Value;
 
                 ConstantsSettings constants = Settings.Constants.__CreateClone();
-                constants.PdfPageImageResolution = (int)PdfPageImageResolution.Value;
                 constants.CoordinateDeviationMargin = (float)CoordinateDeviationMargin.Value;
-                //constants.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);
                 constants.InitialSearchRectangleMargin = (int)InitialSearchRectangleMargin.Value;
+
+                ConfigSettings config = Settings.Config.__CreateClone();
+                if (string.IsNullOrWhiteSpace(OcrConfig.Text))
+                    throw new Exception("OcrConfig is empty.");
+                config.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);
+                config.PdfPageImageResolution = (int)PdfPageImageResolution.Value;
 
                 Settings.Appearance = appearance;
                 Settings.Appearance.__Save();
                 Settings.Constants = constants;
                 Settings.Constants.__Save();
+                Settings.Config = config;
+                Settings.Config.__Save();
+
+                Program.Initialize();
+
                 this.Warning("Some settings may require restarting the application in order to come into effect.");
                 Close();
             }
             catch (Exception ex)
             {
+                //Settings.Config.__Reload();!!!does not work because Settings.Config is derived
                 this.Error2(ex);
             }
         }
@@ -80,6 +90,7 @@ namespace Cliver.PdfDocumentParser
         {
             Settings.Appearance.__Reset();
             Settings.Constants.__Reset();
+            Settings.Config.__Reset();
             load_settings();
         }
 

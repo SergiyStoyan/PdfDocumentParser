@@ -23,13 +23,5 @@ namespace Cliver.PdfDocumentParser
         public float AscendantAnchorBoxBorderWidth = 1;
         public float TableBoxBorderWidth = 1;
         public float TextLineSeparatorWidth = 1;
-
-        protected override void __Created()
-        {
-        }
-
-        protected override void __Saving()
-        {
-        }
     }
 }

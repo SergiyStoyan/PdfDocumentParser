@@ -207,49 +207,19 @@ namespace Cliver.PdfDocumentParser
                     return null;
                 RectangleF ar = ActualRectangle.Value;
                 Template.Field.Ocr2 aof = ActualField as Template.Field.Ocr2;
-                //TextAutoInsertSpace textAutoInsertSpace = aof?.TextAutoInsertSpace != null ? aof?.TextAutoInsertSpace : page.PageCollection.ActiveTemplate.TextAutoInsertSpace;
+                TextAutoInsertSpace textAutoInsertSpace = aof?.TextAutoInsertSpace != null ? aof?.TextAutoInsertSpace : page.PageCollection.ActiveTemplate.TextAutoInsertSpace;
 
                 if (ActualField.ColumnOfTable == null)
-                    return Ocr.This.GetTextLinesSurroundedByRectangle2(page.ActiveTemplateBitmap, ar, aof?.CropPadding ?? page.PageCollection.ActiveTemplate.CropPadding);
+                {
+                    List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle2(page.ActiveTemplateBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                    if (cs == null)
+                        return null;
+                    return GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);
+                }
 
                 if (!TableFieldActualInfo.Found)
                     return null;
-
                 throw new Exception("Not implemented.");
-                //List<Ocr.CharBox> cbs = (List<Ocr.CharBox>)TableFieldActualInfo.GetValue(Template.Field.Types.OcrCharBoxs);
-                //List<string> ls = new List<string>();
-                //if (aof?.ColumnCellFromCellImage ?? page.PageCollection.ActiveTemplate.ColumnCellFromCellImage)
-                //{
-                //    List<Line<Ocr.CharBox>> ols = GetLines(cbs, null, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);
-                //    if (aof?.AdjustLineBorders ?? page.PageCollection.ActiveTemplate.AdjustLineBorders)
-                //        AdjustBorders(ols, TableFieldActualInfo.ActualRectangle.Value);
-                //    else
-                //        PadLines(ols, ActualField.LinePaddingY ?? page.PageCollection.ActiveTemplate.LinePaddingY);
-                //    foreach (Line<Ocr.CharBox> l in ols)
-                //    {
-                //        float x = ar.X > TableFieldActualInfo.ActualRectangle.Value.X ? ar.X : TableFieldActualInfo.ActualRectangle.Value.X;
-                //        RectangleF r = new RectangleF(
-                //            x,
-                //            l.Top,
-                //           (ar.Right < TableFieldActualInfo.ActualRectangle.Value.Right ? ar.Right : TableFieldActualInfo.ActualRectangle.Value.Right) - x,
-                //           l.Bottom - l.Top
-                //            );
-                //        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateImage, r, aof?.TesseractPageSegMode ?? page.PageCollection.ActiveTemplate.TesseractPageSegMode);
-                //        ls.Add(cs != null ? string.Join("", GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter)) : "");
-                //    }
-                //}
-                //else
-                //{
-                //    foreach (Line<Ocr.CharBox> l in GetLines(cbs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter))
-                //    {
-                //        StringBuilder sb = new StringBuilder();
-                //        foreach (Ocr.CharBox cb in l.CharBoxs)
-                //            if (cb.R.Left >= ar.Left && cb.R.Right <= ar.Right && cb.R.Top >= ar.Top && cb.R.Bottom <= ar.Bottom)
-                //                sb.Append(cb.Char);
-                //        ls.Add(sb.ToString());
-                //    }
-                //}
-                //return ls;
             }
 
             List<string> getOcrTextLines()
@@ -371,7 +341,7 @@ namespace Cliver.PdfDocumentParser
                 else
                     r = ar;
 
-                using (Bitmap b = page.GetRectangleFromActiveTemplateBitmap(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                using (Bitmap b = page.GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
                 {
                     if (b == null)
                         return null;
@@ -427,7 +397,7 @@ namespace Cliver.PdfDocumentParser
                 foreach (Line<Ocr.CharBox> l in ols)
                 {
                     RectangleF r = new RectangleF(left, l.Top, width, l.Bottom - l.Top);
-                    using (Bitmap b = page.GetRectangleFromActiveTemplateBitmap(r.X / Settings.Constants.Pdf2ImageResolutionRatio, r.Y / Settings.Constants.Pdf2ImageResolutionRatio, r.Width / Settings.Constants.Pdf2ImageResolutionRatio, r.Height / Settings.Constants.Pdf2ImageResolutionRatio))
+                    using (Bitmap b = page.GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
                     {
                         ls.Add(b == null ? b : GetImageScaled2Pdf(b));
                     }
@@ -504,8 +474,8 @@ namespace Cliver.PdfDocumentParser
 
         internal static Bitmap GetImageScaled2Pdf(Image image)
         {
-            int w = (int)Math.Round(image.Width * Settings.Constants.Pdf2ImageResolutionRatio, 0);
-            int h = (int)Math.Round(image.Height * Settings.Constants.Pdf2ImageResolutionRatio, 0);
+            int w = (int)Math.Round(image.Width * Settings.Config.Pdf2ImageResolutionRatio, 0);
+            int h = (int)Math.Round(image.Height * Settings.Config.Pdf2ImageResolutionRatio, 0);
             if (w == 0)
                 w = 1;
             if (h == 0)
