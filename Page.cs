@@ -7,7 +7,9 @@ using Emgu.CV;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
+using Windows.Graphics.Imaging;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -43,10 +45,15 @@ namespace Cliver.PdfDocumentParser
                     _activeTemplateBitmap.Dispose();
                     _activeTemplateBitmap = null;
                 }
-                if (ActiveTemplateImage != null)
+                if (_activeTemplateImage != null)
                 {
-                    ActiveTemplateImage?.Dispose();
-                    ActiveTemplateImage = null;
+                    _activeTemplateImage.Dispose();
+                    _activeTemplateImage = null;
+                }
+                if (_activeTemplateSoftwareBitmap != null)
+                {
+                    _activeTemplateSoftwareBitmap.Dispose();
+                    _activeTemplateSoftwareBitmap = null;
                 }
                 if (_activeTemplateCvImage != null)
                 {
@@ -109,8 +116,10 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateImageData = null;
                 _activeTemplateBitmap?.Dispose();
                 _activeTemplateBitmap = null;
-                ActiveTemplateImage?.Dispose();
-                ActiveTemplateImage = null;
+                _activeTemplateImage?.Dispose();
+                _activeTemplateImage = null;
+                _activeTemplateSoftwareBitmap?.Dispose();
+                _activeTemplateSoftwareBitmap = null;
                 _activeTemplateOcrCharBoxs = null;
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
@@ -255,15 +264,42 @@ namespace Cliver.PdfDocumentParser
                     }
                     else
                         DetectedImageScale = -1;
-
-                    ActiveTemplateImage = Ocr.GetTesseractImage(_activeTemplateBitmap);
                 }
                 return _activeTemplateBitmap;
             }
         }
         Bitmap _activeTemplateBitmap = null;
 
-        internal TesseractOCR.Pix.Image ActiveTemplateImage { get; private set; } = null;
+        internal TesseractOCR.Pix.Image ActiveTemplateImage
+        {
+            get
+            {
+                if (ActiveTemplateBitmap == null)
+                    return null;
+                if (_activeTemplateImage == null)
+                    _activeTemplateImage = Ocr.GetTesseractImage(ActiveTemplateBitmap);
+                return _activeTemplateImage;
+            }
+        }
+        TesseractOCR.Pix.Image _activeTemplateImage = null;
+
+        internal SoftwareBitmap ActiveTemplateSoftwareBitmap
+        {
+            get
+            {
+                if (_activeTemplateSoftwareBitmap == null)
+                {
+                    using var ms = new MemoryStream();
+                    ActiveTemplateBitmap.Save(ms, ImageFormat.Png);
+                    ms.Position = 0;
+                    using var randomAccessStream = ms.AsRandomAccessStream();
+                    BitmapDecoder decoder = TaskRoutines.RunSync(async () => await BitmapDecoder.CreateAsync(randomAccessStream));
+                    _activeTemplateSoftwareBitmap = TaskRoutines.RunSync(async () => await decoder.GetSoftwareBitmapAsync());
+                }
+                return _activeTemplateSoftwareBitmap;
+            }
+        }
+        SoftwareBitmap _activeTemplateSoftwareBitmap;
 
         public float DetectedImageScale { get; private set; } = -1;
 

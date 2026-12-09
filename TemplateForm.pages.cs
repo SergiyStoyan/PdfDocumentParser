@@ -215,8 +215,8 @@ namespace Cliver.PdfDocumentParser
                         {
                             if (ShowFieldTextLineSeparators.Checked)
                             {
-                                var or = Ocr.This.GetOCRResultSurroundedByRectangle2(pages[currentPageI].ActiveTemplateBitmap, r, of2.CropPadding ?? pages.ActiveTemplate.CropPadding);
-                                if (or != null)
+                                var ls = Ocr.This.GetLinesSurroundedByRectangle2(pages[currentPageI].ActiveTemplateBitmap, r, of2.CropPadding ?? pages.ActiveTemplate.CropPadding);
+                                if (ls != null)
                                 {
                                     //List<Page.Line<Ocr.CharBox>> ols = Page.GetLines(cbs, null, field.CharFilter ?? pages.ActiveTemplate.CharFilter);
                                     //if (of.AdjustLineBorders ?? pages.ActiveTemplate.AdjustLineBorders)
@@ -228,7 +228,7 @@ namespace Cliver.PdfDocumentParser
                                     //List<RectangleF> lineBoxes = new List<RectangleF>();
                                     //foreach (Page.Line<Ocr.CharBox> l in ols)
                                     //    lineBoxes.Add(new RectangleF { X = r.X, Y = l.Top, Width = r.Width, Height = 0 });
-                                    var rs = or.TextBlocks.Select(a => new RectangleF(a.BoxPoints[0].X, a.BoxPoints[1].Y, a.BoxPoints[2].X - a.BoxPoints[0].X, a.BoxPoints[3].Y - a.BoxPoints[1].Y)).ToList();
+                                    var rs = ls.Select(a => new RectangleF(a.Left, a.Top, a.Right - a.Left, a.Bottom - a.Top)).ToList();
                                     drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.TextLineSeparatorWidth, rs);
                                 }
                             }

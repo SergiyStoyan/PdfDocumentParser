@@ -220,6 +220,12 @@ namespace Cliver.PdfDocumentParser
                 //Height = Bottom - Top;
             }
 
+            internal void SetTopBottomFromCharBoxs()
+            {
+                Top = CharBoxs.Min(a => a.R.Top);
+                Bottom = CharBoxs.Max(a => a.R.Bottom);
+            }
+
             /// <summary>
             /// !!!Used for debugging tips only
             /// </summary>

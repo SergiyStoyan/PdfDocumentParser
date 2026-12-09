@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
-		<TargetFramework>net10.0-windows</TargetFramework>
+		<TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
 		<UseWindowsForms>true</UseWindowsForms>
 		<ForceDesignerDPIUnaware>true</ForceDesignerDPIUnaware>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -51,8 +51,6 @@
 		<PackageReference Include="ICSharpCode.TextEditorEx" Version="1.4.0" />
 		<PackageReference Include="iTextSharp" Version="5.5.13.7" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
-		<PackageReference Include="Paddle.Runtime.win_x64" Version="3.4.0" />
-		<PackageReference Include="PaddleOCRSharp" Version="6.2.0" />
 		<PackageReference Include="PDFtoImage" Version="5.4.0" />
 		<PackageReference Include="TesseractOCR" Version="5.5.5" />
 	</ItemGroup>

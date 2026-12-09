@@ -10,7 +10,12 @@ using System.Text;
 using System.Drawing;
 using TesseractOCR;
 using System.Drawing.Imaging;
-using PaddleOCRSharp;
+//using PaddleOCRSharp;
+using Windows.Graphics.Imaging;
+using Windows.Media.Ocr;
+using Windows.Storage;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -82,7 +87,7 @@ namespace Cliver.PdfDocumentParser
             }
 
             //!!! Paddle.Runtime.win_x64 nuget may be needed
-            engine2 = new PaddleOCREngine(config.OCRModelConfig, config.OCRParameter);
+            //engine2 = new PaddleOCREngine(config.OCRModelConfig, config.OCRParameter);
         }
         public class Config
         {
@@ -101,20 +106,20 @@ namespace Cliver.PdfDocumentParser
             //}
             //string key = null;
 
-            public OCRModelConfig OCRModelConfig = null; // Uses default embedded models
-            public OCRParameter OCRParameter = new OCRParameter
-            {
-                cls = true,            // Runs the classifier during inference
-                enable_mkldnn = true,
-                //det = false,           // Skip text detection; treat the entire crop as one text line
-                rec = true,            // Run recognition directly
-                //use_angle_cls = true,  // Enables text-line orientation classification (0°/180°)
-                use_angle_cls = false  // Skip angle classification if orientation is already known
-            };
+            //public OCRModelConfig OCRModelConfig = null; // Uses default embedded models
+            //public OCRParameter OCRParameter = new OCRParameter
+            //{
+            //    cls = true,            // Runs the classifier during inference
+            //    enable_mkldnn = true,
+            //    //det = false,           // Skip text detection; treat the entire crop as one text line
+            //    rec = true,            // Run recognition directly
+            //    //use_angle_cls = true,  // Enables text-line orientation classification (0°/180°)
+            //    use_angle_cls = false  // Skip angle classification if orientation is already known
+            //};
         }
 
         TesseractOCR.Engine engine = null;
-        PaddleOCRSharp.PaddleOCREngine engine2 = null;
+        OcrEngine engine2 = OcrEngine.TryCreateFromUserProfileLanguages();
 
         ~Ocr()
         {
@@ -127,8 +132,8 @@ namespace Cliver.PdfDocumentParser
             {
                 engine?.Dispose();
                 engine = null;
-                engine2?.Dispose();
-                engine2 = null;
+                //engine2?.Dispose();
+                //engine2 = null;
             }
         }
 
@@ -149,11 +154,47 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        public OCRResult GetOCRResultSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
+        public static SoftwareBitmap GetSoftwareBitmap(Bitmap b, RectangleF r)
         {
             r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
             if (r.Width <= 0 || r.Height <= 0)
-                return new OCRResult();
+                throw new ArgumentException("Crop rectangle is outside the bitmap bounds.");
+            using Bitmap croppedBgra = b.Clone(r, PixelFormat.Format32bppArgb);
+            return GetSoftwareBitmap(croppedBgra);
+        }
+
+        public static SoftwareBitmap GetSoftwareBitmap(Bitmap b)
+        {
+            BitmapData bmpData = b.LockBits(
+                new Rectangle(0, 0, b.Width, b.Height),
+                ImageLockMode.ReadOnly,
+                PixelFormat.Format32bppArgb);
+            try
+            {
+                int byteCount = Math.Abs(bmpData.Stride) * b.Height;
+                byte[] pixels = new byte[byteCount];
+                Marshal.Copy(bmpData.Scan0, pixels, 0, byteCount);
+
+                return SoftwareBitmap.CreateCopyFromBuffer(
+                    pixels.AsBuffer(),
+                    BitmapPixelFormat.Bgra8,
+                    b.Width,
+                    b.Height,
+                    BitmapAlphaMode.Premultiplied);
+            }
+            finally
+            {
+                b.UnlockBits(bmpData);
+            }
+        }
+
+        OcrResult getNotShiftedOcrResultSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
+        {
+            if (!getScaled(b, ref r))
+                return null;
+            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
+            if (r.Width <= 0 || r.Height <= 0)
+                return null;
 
             var rr = new Rectangle((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height);
             using var paddedCrop = new Bitmap(rr.Width + padding * 2, rr.Height + padding * 2);
@@ -162,33 +203,8 @@ namespace Cliver.PdfDocumentParser
                 g.Clear(Color.White);
                 g.DrawImage(b, destRect: new Rectangle(padding, padding, rr.Width, rr.Height), srcRect: r, srcUnit: GraphicsUnit.Pixel);
             }
-
-            OCRResult result = engine2.DetectText(paddedCrop);
-            // 4. Translate detected BoxPoints back to full-page coordinates
-            if (result?.TextBlocks != null)
-            {
-                int offsetX = rr.X - padding;
-                int offsetY = rr.Y - padding;
-
-                foreach (var block in result.TextBlocks)
-                {
-                    if (block.BoxPoints == null) continue;
-                    for (int i = 0; i < block.BoxPoints.Count; i++)
-                    {
-                        var pt = block.BoxPoints[i];
-                        block.BoxPoints[i] = new OCRPoint(pt.X + offsetX, pt.Y + offsetY);
-                    }
-                }
-            }
-            return result;
-        }
-
-        public string GetTextSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
-        {
-            if (!getScaled(b, ref r))
-                return null;
-            var or = GetOCRResultSurroundedByRectangle2(b, r, padding);
-            return or.Text;
+            using SoftwareBitmap sb = GetSoftwareBitmap(paddedCrop);
+            return TaskRoutines.RunSync(async () => await engine2.RecognizeAsync(sb));
         }
         bool getScaled(Bitmap b, ref RectangleF r)
         {
@@ -199,12 +215,43 @@ namespace Cliver.PdfDocumentParser
             return true;
         }
 
+        public List<Page.Line<CharBox>> GetLinesSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
+        {
+            var result = getNotShiftedOcrResultSurroundedByRectangle2(b, r, padding);
+            //Translate detected BoxPoints back to full-page coordinates
+            List<Page.Line<CharBox>> ls = new List<Page.Line<CharBox>>();
+            if (result?.Lines != null)
+            {
+                int offsetX = (int)r.X - padding;
+                int offsetY = (int)r.Y - padding;
+                foreach (var line in result.Lines)
+                {
+                    var l = new Page.Line<CharBox>();
+                    foreach (var word in line.Words)
+                    {
+                        l.CharBoxs.Add(new CharBox
+                        {
+                            Char = word.Text,
+                            R = new RectangleF((float)(word.BoundingRect.X + offsetX), (float)(word.BoundingRect.Y + offsetY), (float)word.BoundingRect.Width, (float)word.BoundingRect.Height)
+                        });
+                    }
+                    l.SetTopBottomFromCharBoxs();
+                    ls.Add(l);
+                }
+            }
+            return ls;
+        }
+
+        public string GetTextSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
+        {
+            var or = getNotShiftedOcrResultSurroundedByRectangle2(b, r, padding);
+            return or?.Text;
+        }
+
         public List<string> GetTextLinesSurroundedByRectangle2(Bitmap b, RectangleF r, int padding)
         {
-            if (!getScaled(b, ref r))
-                return null;
-            var or = GetOCRResultSurroundedByRectangle2(b, r, padding);
-            return or.TextBlocks.Select(a => a.Text).ToList();
+            var or = getNotShiftedOcrResultSurroundedByRectangle2(b, r, padding);
+            return or?.Lines.Select(line => line.Text).ToList();
         }
 
         //!!!abandoned for GetCharBoxsSurroundedByRectangle() because:
