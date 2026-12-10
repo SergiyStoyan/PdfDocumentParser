@@ -102,7 +102,6 @@ namespace Cliver.PdfDocumentParser
 
                 public float PositionDeviation = 1f;
                 public bool PositionDeviationIsAbsolute = false;
-                new public OcrSettings OcrSettings;//TBI
 
                 override public bool IsSet()
                 {
@@ -113,11 +112,6 @@ namespace Cliver.PdfDocumentParser
                 {
                     return new System.Drawing.RectangleF(Position.X, Position.Y, Size.Width, Size.Height);
                 }
-            }
-
-            public class OcrSettings
-            {
-                public TesseractOCR.Enums.PageSegMode TesseractPageSegMode = TesseractOCR.Enums.PageSegMode.SingleBlock;
             }
 
             public class CvImage : Anchor

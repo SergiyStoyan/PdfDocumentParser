@@ -61,12 +61,11 @@ namespace Cliver.PdfDocumentParser
             this.templateManager = templateManager;
 
             this.bitmapPreparationForm = new ScanTemplateForm(this);
+            ocrTemplateForm = new OcrTemplateForm(this);
 
             initializeAnchorsTable();
             initializeConditionsTable();
             initializeFieldsTable();
-
-            TesseractPageSegMode.DataSource = Enum.GetValues(typeof(TesseractOCR.Enums.PageSegMode));
 
             picture.MouseDown += delegate (object sender, MouseEventArgs e)
             {
@@ -248,16 +247,12 @@ namespace Cliver.PdfDocumentParser
                                                     selectedOcrCharBoxs.AddRange(Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r.GetSystemRectangleF()));
                                                 else
                                                 {
-                                                    using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
+                                                    using var b = Ocr.GetCroppedSKBitmap(pages[currentPageI].ActiveTemplateSKBitmap, r.GetSystemRectangleF());
+                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, pages.ActiveTemplate.OcrConfig))
                                                     {
-                                                        if (b == null)
-                                                            throw new Exception("Selected image is empty.");
-                                                        foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(Ocr.GetTesseractImage(b), pages.ActiveTemplate.TesseractPageSegMode))
-                                                        {
-                                                            cb.R.X += r.X;
-                                                            cb.R.Y += r.Y;
-                                                            selectedOcrCharBoxs.Add(cb);
-                                                        }
+                                                        cb.R.X += r.X;
+                                                        cb.R.Y += r.Y;
+                                                        selectedOcrCharBoxs.Add(cb);
                                                     }
                                                 }
                                                 foreach (Ocr.CharBox cb in selectedOcrCharBoxs)
@@ -411,9 +406,15 @@ namespace Cliver.PdfDocumentParser
                 //BeginInvoke((Action<Template>)setUIFromTemplate, templateManager.Template);           
             };
 
+            FormClosing += delegate (object sender, FormClosingEventArgs e)
+            {
+                e.Cancel = false;//can be set TRUE by an owned form
+            };
+
             FormClosed += delegate
               {
                   bitmapPreparationForm.Close();
+                  ocrTemplateForm.Close();
               };
 
             bSave.Click += Save_Click;
@@ -543,6 +544,14 @@ namespace Cliver.PdfDocumentParser
             bitmapPreparationForm.Activate();
         }
         readonly ScanTemplateForm bitmapPreparationForm;
+
+        private void bOcrMode_Click(object sender, EventArgs e)
+        {
+            //ocrTemplateForm.Show();
+            //ocrTemplateForm.Activate();
+            ocrTemplateForm.ShowDialog();
+        }
+        readonly OcrTemplateForm ocrTemplateForm;
 
         private void cOcr_CheckedChanged(object sender, EventArgs e)
         {

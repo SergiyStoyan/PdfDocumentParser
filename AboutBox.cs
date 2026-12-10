@@ -23,7 +23,7 @@ namespace Cliver.PdfDocumentParser
             
             Load += async delegate
             {
-                this.textBoxDescription.Text = await Task.Run(() => AssemblyDescription + "\r\n" + Log.GetAssembliesInfo(AssemblyRoutines.LoadMode.IgnoreAssemblyFileNotFound, nameof(Cliver), nameof(iTextSharp), nameof(TesseractOCR), nameof(PDFtoImage), nameof(RapidOcrNet)));
+                this.textBoxDescription.Text = await Task.Run(() => AssemblyDescription + "\r\n" + Log.GetAssembliesInfo(AssemblyRoutines.LoadMode.IgnoreAssemblyFileNotFound, nameof(Cliver), nameof(iTextSharp), nameof(PDFtoImage), nameof(RapidOcrNet)));
             };
         }
 

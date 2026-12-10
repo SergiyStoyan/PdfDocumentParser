@@ -124,12 +124,6 @@ namespace Cliver.PdfDocumentParser
                                     case Template.Field.Types.PdfCharBoxs:
                                         f = Serialization.Json.Deserialize<Template.Field.PdfCharBoxs>(s);
                                         break;
-                                    case Template.Field.Types.OcrText2:
-                                        f = Serialization.Json.Deserialize<Template.Field.OcrText2>(s);
-                                        break;
-                                    case Template.Field.Types.OcrTextLines2:
-                                        f = Serialization.Json.Deserialize<Template.Field.OcrTextLines2>(s);
-                                        break;
                                     case Template.Field.Types.OcrText:
                                         f = Serialization.Json.Deserialize<Template.Field.OcrText>(s);
                                         break;
@@ -677,12 +671,6 @@ namespace Cliver.PdfDocumentParser
                     case Template.Field.Types.PdfCharBoxs:
                         currentFieldControl = new FieldPdfCharBoxsControl();
                         break;
-                    case Template.Field.Types.OcrText2:
-                        currentFieldControl = new FieldOcrTextControl2();
-                        break;
-                    case Template.Field.Types.OcrTextLines2:
-                        currentFieldControl = new FieldOcrTextLinesControl2();
-                        break;
                     case Template.Field.Types.OcrText:
                         currentFieldControl = new FieldOcrTextControl();
                         break;
@@ -763,12 +751,6 @@ namespace Cliver.PdfDocumentParser
                         break;
                     case Template.Field.Types.PdfCharBoxs:
                         valueCell.Value = Page.NormalizeText(Serialization.Json.Serialize(v));
-                        break;
-                    case Template.Field.Types.OcrText2:
-                        valueCell.Value = Page.NormalizeText((string)v);
-                        break;
-                    case Template.Field.Types.OcrTextLines2:
-                        valueCell.Value = Page.NormalizeText(string.Join("\r\n", (List<string>)v));
                         break;
                     case Template.Field.Types.OcrText:
                         valueCell.Value = Page.NormalizeText((string)v);

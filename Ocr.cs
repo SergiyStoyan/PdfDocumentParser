@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Drawing;
-using TesseractOCR;
 using System.Drawing.Imaging;
 using RapidOcrNet;
 using SkiaSharp;
@@ -21,6 +20,19 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Ocr : IDisposable
     {
+        public void Dispose()
+        {
+            lock (this)
+            {
+                engine?.Dispose();
+                engine = null;
+            }
+        }
+        ~Ocr()
+        {
+            Dispose();
+        }
+
         public static Ocr This
         {
             get
@@ -44,45 +56,13 @@ namespace Cliver.PdfDocumentParser
                 throw new Exception($"{nameof(Config)} is not set!");
 
             this.config = config;
-
-            engine = new Engine(@"./tessdata", config.Language, config.EngineMode);
-            if (config.VariableNames2value != null)
-            {
-                string m1 = "Could not set Tesseract variable: ";
-                foreach (var v in config.VariableNames2value)
-                    if (v.Value is string)
-                    {
-                        if (!engine.SetVariable(v.Key, (string)v.Value))
-                            throw new Exception(m1 + v.ToString());
-                    }
-                    else if (v.Value is int)
-                    {
-                        if (!engine.SetVariable(v.Key, (int)v.Value))
-                            throw new Exception(m1 + v.ToString());
-                    }
-                    else if (v.Value is double)
-                    {
-                        if (!engine.SetVariable(v.Key, (double)v.Value))
-                            throw new Exception(m1 + v.ToString());
-                    }
-                    else if (v.Value is bool)
-                    {
-                        if (!engine.SetVariable(v.Key, (bool)v.Value))
-                            throw new Exception(m1 + v.ToString());
-                    }
-                    else
-                        throw new Exception(m1 + v.ToString() + " Not supported type.");
-            }
-
-            engine2 = new RapidOcr();
-            engine2.InitModels();
+            engine = new RapidOcr();
+            engine.InitModels();
         }
+        RapidOcrNet.RapidOcr engine = null;
         Config config;
         public class Config
         {
-            public TesseractOCR.Enums.Language Language = TesseractOCR.Enums.Language.English;
-            public TesseractOCR.Enums.EngineMode EngineMode = TesseractOCR.Enums.EngineMode.Default;
-            public Dictionary<string, object> VariableNames2value = null;
             public RapidOcrOptions RapidOcrOptions = RapidOcrOptions.Default with
             {
                 // 1. Prevent downscaling of 300 DPI pages (default 1024 shrinks A4/Letter pages by >50%)
@@ -96,87 +76,216 @@ namespace Cliver.PdfDocumentParser
             };
         }
 
-        TesseractOCR.Engine engine = null;
-        RapidOcrNet.RapidOcr engine2 = null;
-
-        ~Ocr()
+        public static SKBitmap GetSKBitmap(Bitmap b)
         {
-            Dispose();
-        }
-
-        public void Dispose()
-        {
-            lock (this)
+            var imageInfo = new SKImageInfo(
+                b.Width,
+                b.Height,
+                SKColorType.Bgra8888,
+                SKAlphaType.Premul,
+                SKColorSpace.CreateSrgb());
+            var skBitmap = new SKBitmap(imageInfo);
+            // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
+            BitmapData bmpData = b.LockBits(
+                new Rectangle(0, 0, b.Width, b.Height),
+                ImageLockMode.ReadOnly,
+                PixelFormat.Format32bppPArgb);
+            try
             {
-                engine?.Dispose();
-                engine = null;
-                engine2?.Dispose();
-                engine2 = null;
+                IntPtr srcBase = bmpData.Scan0;
+                IntPtr dstBase = skBitmap.GetPixels();
+                int dstRowBytes = skBitmap.RowBytes;
+                int copyBytesPerRow = b.Width * 4;
+                byte[] rowBuffer = new byte[copyBytesPerRow];
+
+                for (int y = 0; y < b.Height; y++)
+                {
+                    IntPtr srcRow = srcBase + (y * bmpData.Stride);
+                    IntPtr dstRow = dstBase + (y * dstRowBytes);
+                    Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
+                    Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
+                }
             }
-        }
-
-        public static TesseractOCR.Pix.Image GetTesseractImage(Bitmap bitmap)
-        {
-            using var stream = new MemoryStream();
-            // PNG is lossless and compact; ImageFormat.Bmp is slightly faster if CPU speed matters
-            bitmap.Save(stream, ImageFormat.Png);
-            return TesseractOCR.Pix.Image.LoadFromMemory(stream.ToArray());
-        }
-
-        public int DetectOrientationAngle(TesseractOCR.Pix.Image b, out float confidence)
-        {
-            using (TesseractOCR.Page page = engine.Process(b, TesseractOCR.Enums.PageSegMode.OsdOnly))
+            finally
             {
-                page.DetectOrientation(out int o, out confidence);
-                return o;
+                b.UnlockBits(bmpData);
             }
+            return skBitmap;
         }
 
-        public List<CharBox> GetCharBoxsSurroundedByRectangle(TesseractOCR.Pix.Image b, RectangleF r, TesseractOCR.Enums.PageSegMode pageSegMode)
+        //public enum CombinationMode
+        //    {
+        //    ExceptionOnMissingField,
+        //    SetMissingFieldWithDefault
+        //}
+        public static void SetCombined<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
         {
-            r = new RectangleF(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio);
-            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
-            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
+            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
+            foreach (var fi in ns2fi.Values)
+            {
+                var v = getValue(fi, os);
+                //if (v == null)
+                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
+                //        throw new Exception($"Field {fi.Name} is not set");
+                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
+            }
+
+            object getValue(System.Reflection.FieldInfo fi, object[] os)
+            {
+                foreach (var o in os)
+                {
+                    var v = fi.GetValue(o);
+                    if (v != null)
+                        return v;
+                }
                 return null;
-            using (TesseractOCR.Page page = engine.Process(b, new Rect((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height), pageSegMode))
+            }
+        }
+        public static void GetSingular<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
+        {
+            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
+            foreach (var fi in ns2fi.Values)
             {
-                return getCharBoxs(page);
+                var v = getValue(fi, os);
+                //if (v == null)
+                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
+                //        throw new Exception($"Field {fi.Name} is not set");
+                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
+            }
+
+            object getValue(System.Reflection.FieldInfo fi, object[] os)
+            {
+                foreach (var o in os)
+                {
+                    var v = fi.GetValue(o);
+                    if (v != null)
+                        return v;
+                }
+                return null;
             }
         }
 
-        public List<CharBox> GetCharBoxs(TesseractOCR.Pix.Image b, TesseractOCR.Enums.PageSegMode pageSegMode)
+        public int DetectOrientationAngle(SKBitmap bitmap)
         {
-            using (TesseractOCR.Page page = engine.Process(b, pageSegMode))
+            var options = RapidOcrOptions.Default with
             {
-                return getCharBoxs(page);
+                DoAngle = true,
+                MostAngle = true, // Use majority vote across all lines on the page
+                ClsThresh = 0.7f  // Lower threshold slightly if 180° flips are being missed
+            };
+            OcrResult result = engine.Detect(bitmap, options);
+            if (result.TextBlocks.Length == 0)
+                return 0;
+            // Count how many text boxes are vertical (height > width)
+            int verticalBoxes = result.TextBlocks.Count(b =>
+            {
+                float width = Math.Abs(b.BoxPoints[1].X - b.BoxPoints[0].X);
+                float height = Math.Abs(b.BoxPoints[2].Y - b.BoxPoints[0].Y);
+                return height > width * 1.2f;
+            });
+            bool isSideways = verticalBoxes > result.TextBlocks.Length / 2;
+            if (!isSideways)
+            {
+                // AngleIndex == 1 means the 0/180 classifier flipped it 180 degrees
+                bool isUpsideDown = result.TextBlocks.Count(b => b.AngleIndex == 1) > result.TextBlocks.Length / 2;
+                return isUpsideDown ? 180 : 0;
             }
+            // Rotate 90 degrees clockwise and check if it is now upright (0) or upside-down (180)
+            using var rotated90 = GetRotated(bitmap, 90);
+            OcrResult rotatedResult = engine.Detect(rotated90, options);
+            bool isRotatedUpsideDown = rotatedResult.TextBlocks.Count(b => b.AngleIndex == 1) > rotatedResult.TextBlocks.Length / 2;
+            return isRotatedUpsideDown ? 270 : 90;
         }
-        List<CharBox> getCharBoxs(TesseractOCR.Page page)
+
+        public static SKBitmap GetRotated(SKBitmap source, int angle)
+        {
+            // Normalize angle to 0, 90, 180, or 270
+            angle = ((angle % 360) + 360) % 360;
+            if (angle == 0)
+                return source.Copy();
+            // Swap width and height if rotating 90 or 270 degrees
+            bool swapDimensions = angle == 90 || angle == 270;
+            int newWidth = swapDimensions ? source.Height : source.Width;
+            int newHeight = swapDimensions ? source.Width : source.Height;
+            var rotated = new SKBitmap(newWidth, newHeight, source.ColorType, source.AlphaType);
+            using (var canvas = new SKCanvas(rotated))
+            {
+                // Move origin to the center of the new canvas, rotate, and shift back
+                canvas.Translate(newWidth / 2f, newHeight / 2f);
+                canvas.RotateDegrees(angle);
+                canvas.Translate(-source.Width / 2f, -source.Height / 2f);
+
+                canvas.DrawBitmap(source, 0, 0, SKSamplingOptions.Default);
+                canvas.Flush();
+            }
+            return rotated;
+        }
+
+        public List<CharBox> GetCharBoxsSurroundedByRectangle(SKBitmap b, RectangleF r, Config config)
+        {
+            var d = GetCroppedSKBitmap(b, r);
+            return GetCharBoxs(d, config);
+        }
+
+        public static SKBitmap GetCroppedSKBitmap(SKBitmap b, RectangleF r)
+        {
+            SKRectI s = new SKRectI(
+               (int)(r.X / Settings.Config.Pdf2ImageResolutionRatio),
+               (int)(r.Y / Settings.Config.Pdf2ImageResolutionRatio),
+               (int)(r.Right / Settings.Config.Pdf2ImageResolutionRatio),
+               (int)(r.Bottom / Settings.Config.Pdf2ImageResolutionRatio)
+                );
+            var imageBounds = new SKRectI(0, 0, b.Width, b.Height);
+            s.Intersect(imageBounds);
+            if (Math.Abs(s.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(s.Height) < Settings.Constants.CoordinateDeviationMargin)
+                return null;
+            var cropped = new SKBitmap(s.Width, s.Height, b.ColorType, b.AlphaType);
+            using (var canvas = new SKCanvas(cropped))
+            {
+                var sourceRect = new SKRect(s.Left, s.Top, s.Right, s.Bottom);
+                var destRect = new SKRect(0, 0, s.Width, s.Height);
+                canvas.DrawBitmap(b, sourceRect, destRect, SKSamplingOptions.Default);
+                canvas.Flush();
+            }
+            return cropped;
+        }
+
+        public List<CharBox> GetCharBoxs(SKBitmap b, Config config)
         {
             List<CharBox> cbs = new List<CharBox>();
-
-            foreach (var block in page.Layout)
+            if (b == null)
+                return cbs;
+            var or = engine.Detect(b, config?.RapidOcrOptions ?? this.config.RapidOcrOptions);
+            foreach (var t in or.TextBlocks)
             {
-                foreach (var paragraph in block.Paragraphs)
-                {
-                    foreach (var textLine in paragraph.TextLines)
+                if (t.WordResults != null)
+                    foreach (var w in t.WordResults)
                     {
-                        foreach (var word in textLine.Words)
+                        CharBox cb = new CharBox
                         {
-                            foreach (var symbol in word.Symbols)
-                            {
-                                if (symbol.BoundingBox.HasValue)
-                                {
-                                    var r = symbol.BoundingBox.Value;
-                                    cbs.Add(new CharBox
-                                    {
-                                        Char = symbol.Text,
-                                        R = new RectangleF(r.X1 * Settings.Config.Pdf2ImageResolutionRatio, r.Y1 * Settings.Config.Pdf2ImageResolutionRatio, r.Width * Settings.Config.Pdf2ImageResolutionRatio, r.Height * Settings.Config.Pdf2ImageResolutionRatio)
-                                    });
-                                }
-                            }
-                        }
+                            Char = w.Text,
+                            R = new RectangleF(
+                                w.BoxPoints[0].X * Settings.Config.Pdf2ImageResolutionRatio,
+                                w.BoxPoints[1].Y * Settings.Config.Pdf2ImageResolutionRatio,
+                                (w.BoxPoints[2].X - w.BoxPoints[0].X) * Settings.Config.Pdf2ImageResolutionRatio,
+                                (w.BoxPoints[3].Y - w.BoxPoints[1].Y) * Settings.Config.Pdf2ImageResolutionRatio
+                                )
+                        };
+                        cbs.Add(cb);
                     }
+                else
+                {
+                    CharBox cb = new CharBox
+                    {
+                        Char = t.Text,
+                        R = new RectangleF(
+                            t.BoxPoints[0].X * Settings.Config.Pdf2ImageResolutionRatio,
+                            t.BoxPoints[1].Y * Settings.Config.Pdf2ImageResolutionRatio,
+                            (t.BoxPoints[2].X - t.BoxPoints[0].X) * Settings.Config.Pdf2ImageResolutionRatio,
+                            (t.BoxPoints[3].Y - t.BoxPoints[1].Y) * Settings.Config.Pdf2ImageResolutionRatio
+                            )
+                    };
+                    cbs.Add(cb);
                 }
             }
             return cbs;

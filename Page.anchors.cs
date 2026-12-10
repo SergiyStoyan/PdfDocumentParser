@@ -252,12 +252,8 @@ namespace Cliver.PdfDocumentParser
                             //searchRectangleOcrCharBoxs.ForEach(x => { x.R.X += contaningRectangle.X; x.R.Y += contaningRectangle.Y; });
                             //RectangleF mainElementSearchRectangle = new RectangleF(searchRectangle.X - searchRectanglePosition.X, searchRectangle.Y - searchRectanglePosition.Y, searchRectangle.Width, searchRectangle.Height);
                             //tcb0s = searchRectangleOcrCharBoxs.Where(x => x.Char == cbs[0].Char && contaningRectangle.Contains(x.R));
-                            using (Bitmap b = GetRectangleFromActiveTemplateBitmap(searchRectangle.X / Settings.Config.Pdf2ImageResolutionRatio, searchRectangle.Y / Settings.Config.Pdf2ImageResolutionRatio, searchRectangle.Width / Settings.Config.Pdf2ImageResolutionRatio, searchRectangle.Height / Settings.Config.Pdf2ImageResolutionRatio))
-                            {
-                                if (b == null)
-                                    return false;
-                                searchRectangleOcrCharBoxs = Ocr.This.GetCharBoxs(Ocr.GetTesseractImage(b), PageCollection.ActiveTemplate.TesseractPageSegMode);
-                            }
+
+                            searchRectangleOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.OcrConfig);
                             PointF searchRectanglePosition = new PointF(searchRectangle.X < 0 ? 0 : searchRectangle.X, searchRectangle.Y < 0 ? 0 : searchRectangle.Y);
                             searchRectangleOcrCharBoxs.ForEach(x => { x.R.X += searchRectanglePosition.X; x.R.Y += searchRectanglePosition.Y; });
                             tcb0s = searchRectangleOcrCharBoxs.Where(x => x.Char == cbs[0].Char && searchRectangle.Contains(x.R));

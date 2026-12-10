@@ -17,8 +17,6 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             textAutoInsertSpace_Threshold = new NumericUpDown();
-            TesseractPageSegMode = new ComboBox();
-            label19 = new Label();
             label11 = new Label();
             CheckConditionsAutomaticallyWhenPageChanged = new CheckBox();
             flowLayoutPanel5 = new FlowLayoutPanel();
@@ -114,6 +112,7 @@
             bSave = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
             splitContainer1 = new SplitContainer();
+            bOcrMode = new Button();
             ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).BeginInit();
             flowLayoutPanel5.SuspendLayout();
             flowLayoutPanel7.SuspendLayout();
@@ -162,29 +161,6 @@
             textAutoInsertSpace_Threshold.Size = new Size(51, 23);
             textAutoInsertSpace_Threshold.TabIndex = 64;
             textAutoInsertSpace_Threshold.Value = new decimal(new int[] { 6, 0, 0, 0 });
-            // 
-            // TesseractPageSegMode
-            // 
-            TesseractPageSegMode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            TesseractPageSegMode.DropDownStyle = ComboBoxStyle.DropDownList;
-            TesseractPageSegMode.DropDownWidth = 120;
-            TesseractPageSegMode.FormattingEnabled = true;
-            TesseractPageSegMode.Location = new Point(569, 69);
-            TesseractPageSegMode.Margin = new Padding(4, 3, 4, 3);
-            TesseractPageSegMode.Name = "TesseractPageSegMode";
-            TesseractPageSegMode.Size = new Size(111, 23);
-            TesseractPageSegMode.TabIndex = 141;
-            // 
-            // label19
-            // 
-            label19.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label19.AutoSize = true;
-            label19.Location = new Point(464, 73);
-            label19.Margin = new Padding(4, 0, 4, 0);
-            label19.Name = "label19";
-            label19.Size = new Size(92, 15);
-            label19.TabIndex = 140;
-            label19.Text = "Tesseract Mode:";
             // 
             // label11
             // 
@@ -1292,17 +1268,16 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(bOcrMode);
             splitContainer1.Panel1.Controls.Add(selectionCoordinates);
             splitContainer1.Panel1.Controls.Add(label4);
             splitContainer1.Panel1.Controls.Add(bNextPage);
             splitContainer1.Panel1.Controls.Add(bPrevPage);
-            splitContainer1.Panel1.Controls.Add(TesseractPageSegMode);
             splitContainer1.Panel1.Controls.Add(detectedImageScale);
             splitContainer1.Panel1.Controls.Add(label9);
             splitContainer1.Panel1.Controls.Add(splitContainer2);
             splitContainer1.Panel1.Controls.Add(flowLayoutPanel1);
             splitContainer1.Panel1.Controls.Add(flowLayoutPanel3);
-            splitContainer1.Panel1.Controls.Add(label19);
             splitContainer1.Panel1.Controls.Add(bScannedDocumentSettings);
             splitContainer1.Panel1.Controls.Add(lTotalPages);
             splitContainer1.Panel1.Controls.Add(name);
@@ -1323,6 +1298,18 @@
             splitContainer1.SplitterDistance = 684;
             splitContainer1.SplitterWidth = 5;
             splitContainer1.TabIndex = 1;
+            // 
+            // bOcrMode
+            // 
+            bOcrMode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            bOcrMode.Location = new Point(465, 67);
+            bOcrMode.Margin = new Padding(4, 3, 4, 3);
+            bOcrMode.Name = "bOcrMode";
+            bOcrMode.Size = new Size(85, 27);
+            bOcrMode.TabIndex = 146;
+            bOcrMode.Text = "OCR Mode";
+            bOcrMode.UseVisualStyleBackColor = true;
+            bOcrMode.Click += bOcrMode_Click;
             // 
             // TemplateForm
             // 
@@ -1385,8 +1372,6 @@
         #endregion
 
         private System.Windows.Forms.NumericUpDown textAutoInsertSpace_Threshold;
-        private System.Windows.Forms.ComboBox TesseractPageSegMode;
-        private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.CheckBox CheckConditionsAutomaticallyWhenPageChanged;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel5;
@@ -1482,5 +1467,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Value;
         private System.Windows.Forms.DataGridViewTextBoxColumn Rectangle;
         private CheckBox ShowFieldCharBoxes;
+        private Button bOcrMode;
+        private CheckBox checkBox1;
     }
 }

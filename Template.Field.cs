@@ -4,6 +4,8 @@
 //        http://www.cliversoft.com
 //********************************************************************************************
 
+using Newtonsoft.Json.Linq;
+using RapidOcrNet;
 using System;
 using System.Collections.Generic;
 
@@ -59,10 +61,6 @@ namespace Cliver.PdfDocumentParser
                     Type = Types.PdfTextLines;
                 else if (this is PdfCharBoxs)
                     Type = Types.PdfCharBoxs;
-                else if (this is OcrText2)
-                    Type = Types.OcrText2;
-                else if (this is OcrTextLines2)
-                    Type = Types.OcrTextLines2;
                 else if (this is OcrText)
                     Type = Types.OcrText;
                 else if (this is OcrTextLines)
@@ -89,25 +87,8 @@ namespace Cliver.PdfDocumentParser
                 PdfText,
                 PdfTextLines,
                 PdfCharBoxs,
-                /// <summary>
-                /// PaddleOCRSharp-based
-                /// </summary>
-                OcrText2,
-                /// <summary>
-                /// PaddleOCRSharp-based
-                /// </summary>
-                OcrTextLines2,
-                /// <summary>
-                /// TesseractOCR-based
-                /// </summary>
                 OcrText,
-                /// <summary>
-                /// TesseractOCR-based
-                /// </summary>
                 OcrTextLines,
-                /// <summary>
-                /// TesseractOCR-based
-                /// </summary>
                 OcrCharBoxs,
                 Image,
                 OcrTextLineImages,
@@ -189,12 +170,10 @@ namespace Cliver.PdfDocumentParser
             {
             }
 
-            /// <summary>
-            /// TesseractOCR
-            /// </summary>
             abstract public class Ocr : Field
             {
-                public TesseractOCR.Enums.PageSegMode? TesseractPageSegMode = null;
+                public PdfDocumentParser.Ocr.Config OcrConfig = null;
+                //public JObject OcrConfigJson = null;
                 public OcrModes? Mode = null;
 
                 internal bool? AdjustLineBorders
@@ -212,6 +191,7 @@ namespace Cliver.PdfDocumentParser
                         Mode = value.Value ? Mode.Value | OcrModes.AdjustLineBorders : Mode.Value & ~OcrModes.AdjustLineBorders;
                     }
                 }
+
                 internal bool? SingleFieldFromFieldImage
                 {
                     get { return Mode != null ? Mode.Value.HasFlag(OcrModes.SingleFieldFromFieldImage) : (bool?)null; }
@@ -227,6 +207,7 @@ namespace Cliver.PdfDocumentParser
                         Mode = value.Value ? Mode.Value | OcrModes.SingleFieldFromFieldImage : Mode.Value & ~OcrModes.SingleFieldFromFieldImage;
                     }
                 }
+
                 internal bool? ColumnCellFromCellImage
                 {
                     get { return Mode != null ? Mode.Value.HasFlag(OcrModes.ColumnCellFromCellImage) : (bool?)null; }
@@ -242,69 +223,6 @@ namespace Cliver.PdfDocumentParser
                         Mode = value.Value ? Mode.Value | OcrModes.ColumnCellFromCellImage : Mode.Value & ~OcrModes.ColumnCellFromCellImage;
                     }
                 }
-            }
-
-            public class OcrText2 : Ocr2, Text
-            {
-            }
-
-            public class OcrTextLines2 : Ocr2, TextLines
-            {
-            }
-
-            /// <summary>
-            /// PaddleOCRSharp
-            /// </summary>
-            abstract public class Ocr2 : Field
-            {
-                public RapidOcrNet.RapidOcrOptions RapidOcrOptions = null;
-                public OcrModes? Mode = null;
-
-                internal bool? AdjustLineBorders
-                {
-                    get { return Mode != null ? Mode.Value.HasFlag(OcrModes.AdjustLineBorders) : (bool?)null; }
-                    set
-                    {
-                        if (value == null)
-                        {
-                            Mode = null;
-                            return;
-                        }
-                        if (Mode == null)
-                            Mode = 0;
-                        Mode = value.Value ? Mode.Value | OcrModes.AdjustLineBorders : Mode.Value & ~OcrModes.AdjustLineBorders;
-                    }
-                }
-                //internal bool? SingleFieldFromFieldImage
-                //{
-                //    get { return Mode != null ? Mode.Value.HasFlag(OcrModes.SingleFieldFromFieldImage) : (bool?)null; }
-                //    set
-                //    {
-                //        if (value == null)
-                //        {
-                //            Mode = null;
-                //            return;
-                //        }
-                //        if (Mode == null)
-                //            Mode = 0;
-                //        Mode = value.Value ? Mode.Value | OcrModes.SingleFieldFromFieldImage : Mode.Value & ~OcrModes.SingleFieldFromFieldImage;
-                //    }
-                //}
-                //internal bool? ColumnCellFromCellImage
-                //{
-                //    get { return Mode != null ? Mode.Value.HasFlag(OcrModes.ColumnCellFromCellImage) : (bool?)null; }
-                //    set
-                //    {
-                //        if (value == null)
-                //        {
-                //            Mode = null;
-                //            return;
-                //        }
-                //        if (Mode == null)
-                //            Mode = 0;
-                //        Mode = value.Value ? Mode.Value | OcrModes.ColumnCellFromCellImage : Mode.Value & ~OcrModes.ColumnCellFromCellImage;
-                //    }
-                //}
             }
 
             public class Image : Field

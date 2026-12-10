@@ -3,6 +3,7 @@
 //        s.y.stoyan@gmail.com, sergiy.stoyan@outlook.com, stoyan@cliversoft.com
 //        http://www.cliversoft.com
 //********************************************************************************************
+using RapidOcrNet;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -15,11 +16,11 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Template
     {
-        public TesseractOCR.Enums.PageSegMode TesseractPageSegMode = TesseractOCR.Enums.PageSegMode.SingleBlock;
+        public Ocr.Config OcrConfig = null;
 
         public CharFilter CharFilter;
 
-        public Field.OcrModes OcrMode = Field.OcrModes.SingleFieldFromFieldImage;
+        public Field.OcrModes OcrMode = 0;
         internal bool AdjustLineBorders
         {
             get { return OcrMode.HasFlag(Field.OcrModes.AdjustLineBorders); }
@@ -104,7 +105,5 @@ namespace Cliver.PdfDocumentParser
                 return bitmap;
             }
         }
-
-        public RapidOcrNet.RapidOcrOptions RapidOcrOptions = null;
     }
 }

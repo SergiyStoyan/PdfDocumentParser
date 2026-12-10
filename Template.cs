@@ -13,6 +13,14 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Template
     {
+        //void Initialize()
+        //{
+        //    foreach(Field f in Fields)
+        //    {
+        //        if()
+        //    }
+        //}
+
         public class EditorSettings
         {
             public bool ExtractFieldsAutomaticallyWhenPageChanged = true;

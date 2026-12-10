@@ -60,7 +60,7 @@ namespace Cliver.PdfDocumentParser
                 return (string)fai.GetValue(Template.Field.Types.PdfText);
             if (fai.ActualField is Template.Field.Ocr)
                 return (string)fai.GetValue(Template.Field.Types.OcrText);
-            return (string)fai.GetValue(Template.Field.Types.OcrText2);
+            throw new Exception("Unexpected field type: " + fai.ActualField.GetType().ToString());
         }
 
         public List<string> GetTextLines(string fieldName)
@@ -72,7 +72,7 @@ namespace Cliver.PdfDocumentParser
                 return (List<string>)fai.GetValue(Template.Field.Types.PdfTextLines);
             if (fai.ActualField is Template.Field.Ocr)
                 return (List<string>)fai.GetValue(Template.Field.Types.OcrTextLines);
-            return (List<string>)fai.GetValue(Template.Field.Types.OcrTextLines2);
+            throw new Exception("Unexpected field type: " + fai.ActualField.GetType().ToString());
         }
 
         public List<CharBox> GetCharBoxes(string fieldName)
