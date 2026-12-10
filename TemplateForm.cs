@@ -66,7 +66,7 @@ namespace Cliver.PdfDocumentParser
             initializeConditionsTable();
             initializeFieldsTable();
 
-            TesseractPageSegMode.DataSource = Enum.GetValues(typeof(TesseractOCR.Enums.PageSegMode));
+            //TesseractPageSegMode.DataSource = Enum.GetValues(typeof(TesseractOCR.Enums.PageSegMode));
 
             picture.MouseDown += delegate (object sender, MouseEventArgs e)
             {
@@ -252,7 +252,7 @@ namespace Cliver.PdfDocumentParser
                                                     {
                                                         if (b == null)
                                                             throw new Exception("Selected image is empty.");
-                                                        foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(Ocr.GetTesseractImage(b), pages.ActiveTemplate.TesseractPageSegMode))
+                                                        foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(Ocr.GetSKBitmap(b), pages.ActiveTemplate.RapidOcrOptions))
                                                         {
                                                             cb.R.X += r.X;
                                                             cb.R.Y += r.Y;

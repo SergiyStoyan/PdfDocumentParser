@@ -43,14 +43,6 @@ namespace Cliver.PdfDocumentParser
             if (OcrConfig == null)
                 OcrConfig = new Ocr.Config
                 {
-                    Language = TesseractOCR.Enums.Language.English,
-                    EngineMode = TesseractOCR.Enums.EngineMode.Default,
-                    VariableNames2value = new Dictionary<string, object>
-                        {
-                            { "load_system_dawg", false },//don't load dictionary
-                            { "load_freq_dawg", false },//don't load dictionary
-                            //(name: "tessedit_char_whitelist", "0123456789.,"),
-                        },
                     RapidOcrOptions = RapidOcrNet.RapidOcrOptions.Default with
                     {
                         // 1. Prevent downscaling of 300 DPI pages (default 1024 shrinks A4/Letter pages by >50%)

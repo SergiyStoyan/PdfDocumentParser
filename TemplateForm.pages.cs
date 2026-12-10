@@ -266,7 +266,7 @@ namespace Cliver.PdfDocumentParser
                             {
                                 List<Ocr.CharBox> cbs;
                                 if (of.SingleFieldFromFieldImage ?? pages.ActiveTemplate.SingleFieldFromFieldImage)
-                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateImage, r, of.TesseractPageSegMode ?? pages.ActiveTemplate.TesseractPageSegMode);
+                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
                                 else
                                     cbs = Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r);
                                 if (cbs != null)

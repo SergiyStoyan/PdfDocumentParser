@@ -4,6 +4,7 @@
 //        http://www.cliversoft.com
 //********************************************************************************************
 
+using RapidOcrNet;
 using System;
 using System.Collections.Generic;
 
@@ -189,12 +190,9 @@ namespace Cliver.PdfDocumentParser
             {
             }
 
-            /// <summary>
-            /// TesseractOCR
-            /// </summary>
             abstract public class Ocr : Field
             {
-                public TesseractOCR.Enums.PageSegMode? TesseractPageSegMode = null;
+                public RapidOcrOptions RapidOcrOptions = null;
                 public OcrModes? Mode = null;
 
                 internal bool? AdjustLineBorders

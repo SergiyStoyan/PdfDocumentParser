@@ -10,7 +10,7 @@
 		<!-- Optional: Keeps legacy default font (Microsoft Sans Serif 8.25pt) instead of Segoe UI 9pt -->
 		<!--ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont-->
 
-		<Version>8.4.0
+		<Version>9.0.0
 .$([MSBuild]::Divide($([MSBuild]::Subtract($([System.DateTimeOffset]::UtcNow.ToUnixTimeSeconds()), 1787830000)), 600))</Version>
 		<Authors>Sergiy Stoyan</Authors>
 		<Company>CliverSoft</Company>
@@ -53,7 +53,6 @@
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
 		<PackageReference Include="PDFtoImage" Version="5.4.0" />
 		<PackageReference Include="RapidOcrNet" Version="4.2.0" />
-		<PackageReference Include="TesseractOCR" Version="5.5.5" />
 	</ItemGroup>
 
 	<ItemGroup>

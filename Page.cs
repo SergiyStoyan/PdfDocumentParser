@@ -4,6 +4,7 @@
 //        http://www.cliversoft.com
 //********************************************************************************************
 using Emgu.CV;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -37,8 +38,8 @@ namespace Cliver.PdfDocumentParser
                 _bitmap = null;
                 _activeTemplateBitmap?.Dispose();
                 _activeTemplateBitmap = null;
-                _activeTemplateImage?.Dispose();
-                _activeTemplateImage = null;
+                _activeTemplateSKBitmap?.Dispose();
+                _activeTemplateSKBitmap = null;
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
                 _activeTemplateImageData = null;
@@ -87,16 +88,16 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateImageData = null;
                 _activeTemplateBitmap?.Dispose();
                 _activeTemplateBitmap = null;
-                _activeTemplateImage?.Dispose();
-                _activeTemplateImage = null;
+                _activeTemplateSKBitmap?.Dispose();
+                _activeTemplateSKBitmap = null;
                 _activeTemplateOcrCharBoxs = null;
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
             }
-            else if (newTemplate.TesseractPageSegMode != PageCollection.ActiveTemplate.TesseractPageSegMode
+            else if (newTemplate.RapidOcrOptions != PageCollection.ActiveTemplate.RapidOcrOptions
                 || !Serialization.Json.IsEqual(
-                    newTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).TesseractPageSegMode).ToList(),
-                    PageCollection.ActiveTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).TesseractPageSegMode).ToList()
+                    newTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).RapidOcrOptions).ToList(),
+                    PageCollection.ActiveTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).RapidOcrOptions).ToList()
                     )
                 )
             {
@@ -154,10 +155,10 @@ namespace Cliver.PdfDocumentParser
                             int o = 0;
                             try
                             {
-                                using var image = Ocr.GetTesseractImage(b);
-                                o = Ocr.This.DetectOrientationAngle(image, out float confidence);
+                                using var image = Ocr.GetSKBitmap(b);
+                                o = Ocr.This.DetectOrientationAngle(image);
                             }
-                            catch (TesseractOCR.Exceptions.TesseractException e)//on page with no text
+                            catch (Exception e)//on page with no text
                             {
                                 Log.Warning2(e);
                             }
@@ -239,16 +240,16 @@ namespace Cliver.PdfDocumentParser
         }
         Bitmap _activeTemplateBitmap = null;
 
-        internal TesseractOCR.Pix.Image ActiveTemplateImage
+        internal SKBitmap ActiveTemplateSKBitmap
         {
             get
             {
-                if (_activeTemplateImage == null)
-                    _activeTemplateImage = Ocr.GetTesseractImage(ActiveTemplateBitmap);
-                return _activeTemplateImage;
+                if (_activeTemplateSKBitmap == null)
+                    _activeTemplateSKBitmap = Ocr.GetSKBitmap(ActiveTemplateBitmap);
+                return _activeTemplateSKBitmap;
             }
         }
-        TesseractOCR.Pix.Image _activeTemplateImage;
+        SKBitmap _activeTemplateSKBitmap;
 
         public float DetectedImageScale { get; private set; } = -1;
 
@@ -307,7 +308,7 @@ namespace Cliver.PdfDocumentParser
             {
                 if (_activeTemplateOcrCharBoxs == null)
                 {
-                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateImage, PageCollection.ActiveTemplate.TesseractPageSegMode);
+                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.RapidOcrOptions);
                 }
                 return _activeTemplateOcrCharBoxs;
             }

@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Drawing;
-using TesseractOCR;
 using System.Drawing.Imaging;
 using RapidOcrNet;
 using SkiaSharp;
@@ -21,9 +20,22 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Ocr : IDisposable
     {
-        static SKBitmap getSKBitmap(Bitmap b, Rectangle r)
+        public static SKBitmap GetSKBitmap(Bitmap b)
         {
+            return GetSKBitmap(b, new RectangleF(0, 0, b.Width, b.Height));
+        }
+
+        public static SKBitmap GetSKBitmap(Bitmap b, RectangleF f)
+        {
+            var r = new Rectangle(
+                (int)(f.X / Settings.Config.Pdf2ImageResolutionRatio),
+                (int)(f.Y / Settings.Config.Pdf2ImageResolutionRatio),
+                (int)(f.Width / Settings.Config.Pdf2ImageResolutionRatio),
+                (int)(f.Height / Settings.Config.Pdf2ImageResolutionRatio)
+                );
             r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
+            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
+                return null;
             var imageInfo = new SKImageInfo(
                 r.Width,
                 r.Height,
@@ -76,11 +88,7 @@ namespace Cliver.PdfDocumentParser
 
         public List<CharBox> GetCharBoxsSurroundedByRectangle2(Bitmap b, RectangleF r, RapidOcrOptions rapidOcrOptions = null)
         {
-            r = new RectangleF(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio);
-            r.Intersect(new Rectangle(0, 0, b.Width, b.Height));
-            if (Math.Abs(r.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(r.Height) < Settings.Constants.CoordinateDeviationMargin)
-                return null;
-            using SKBitmap sKBitmap = getSKBitmap(b, new Rectangle((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height));
+            using SKBitmap sKBitmap = GetSKBitmap(b, r);
             var or = engine2.Detect(sKBitmap, rapidOcrOptions ?? config.RapidOcrOptions);
             List<CharBox> cbs = new List<CharBox>();
             foreach (var t in or.TextBlocks)
