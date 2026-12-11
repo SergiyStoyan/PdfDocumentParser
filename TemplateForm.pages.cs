@@ -215,7 +215,7 @@ namespace Cliver.PdfDocumentParser
                         {
                             if (ShowFieldTextLineSeparators.Checked)
                             {
-                                List<Ocr.CharBox> cbs = Ocr.This.GetCharBoxsSurroundedByRectangle2(pages[currentPageI].ActiveTemplateBitmap, r, of2.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
+                                List<Ocr.CharBox> cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of2.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
                                 if (cbs != null)
                                 {
                                     if (ShowFieldCharBoxes.Checked)

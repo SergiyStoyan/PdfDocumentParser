@@ -20,6 +20,19 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Ocr : IDisposable
     {
+        public void Dispose()
+        {
+            lock (this)
+            {
+                engine?.Dispose();
+                engine = null;
+            }
+        }
+        ~Ocr()
+        {
+            Dispose();
+        }
+
         public static Ocr This
         {
             get
@@ -43,9 +56,10 @@ namespace Cliver.PdfDocumentParser
                 throw new Exception($"{nameof(Config)} is not set!");
 
             this.config = config;
-            engine2 = new RapidOcr();
-            engine2.InitModels();
+            engine = new RapidOcr();
+            engine.InitModels();
         }
+        RapidOcrNet.RapidOcr engine = null;
         Config config;
         public class Config
         {
@@ -61,29 +75,50 @@ namespace Cliver.PdfDocumentParser
                 ClsPreserveAspectRatio = true
             };
         }
-        RapidOcrNet.RapidOcr engine2 = null;
 
-        ~Ocr()
+        public static SKBitmap GetSKBitmap(Bitmap b)
         {
-            Dispose();
-        }
-
-        public void Dispose()
-        {
-            lock (this)
+            var imageInfo = new SKImageInfo(
+                b.Width,
+                b.Height,
+                SKColorType.Bgra8888,
+                SKAlphaType.Premul,
+                SKColorSpace.CreateSrgb());
+            var skBitmap = new SKBitmap(imageInfo);
+            // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
+            BitmapData bmpData = b.LockBits(
+                new Rectangle(0, 0, b.Width, b.Height),
+                ImageLockMode.ReadOnly,
+                PixelFormat.Format32bppPArgb);
+            try
             {
-                engine2?.Dispose();
-                engine2 = null;
+                IntPtr srcBase = bmpData.Scan0;
+                IntPtr dstBase = skBitmap.GetPixels();
+                int dstRowBytes = skBitmap.RowBytes;
+                int copyBytesPerRow = b.Width * 4;
+                byte[] rowBuffer = new byte[copyBytesPerRow];
+
+                for (int y = 0; y < b.Height; y++)
+                {
+                    IntPtr srcRow = srcBase + (y * bmpData.Stride);
+                    IntPtr dstRow = dstBase + (y * dstRowBytes);
+                    Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
+                    Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
+                }
             }
+            finally
+            {
+                b.UnlockBits(bmpData);
+            }
+            return skBitmap;
         }
 
         public int DetectOrientationAngle(SKBitmap bitmap)
         {
             var options = RapidOcrOptions.Default with { DoAngle = true, MostAngle = true };
-            OcrResult result = engine2.Detect(bitmap, options);
-
-            if (result.TextBlocks.Length == 0) return 0;
-
+            OcrResult result = engine.Detect(bitmap, options);
+            if (result.TextBlocks.Length == 0) 
+                return 0;
             // Count how many text boxes are vertical (height > width)
             int verticalBoxes = result.TextBlocks.Count(b =>
             {
@@ -91,37 +126,31 @@ namespace Cliver.PdfDocumentParser
                 float height = Math.Abs(b.BoxPoints[2].Y - b.BoxPoints[0].Y);
                 return height > width * 1.2f;
             });
-
             bool isSideways = verticalBoxes > result.TextBlocks.Length / 2;
-
             if (!isSideways)
             {
                 // AngleIndex == 1 means the 0/180 classifier flipped it 180 degrees
                 bool isUpsideDown = result.TextBlocks.Count(b => b.AngleIndex == 1) > result.TextBlocks.Length / 2;
                 return isUpsideDown ? 180 : 0;
             }
-
             // Rotate 90 degrees clockwise and check if it is now upright (0) or upside-down (180)
-            using var rotated90 = RotateBitmap(bitmap, 90);
-            OcrResult rotatedResult = engine2.Detect(rotated90, options);
+            using var rotated90 = GetRotated(bitmap, 90);
+            OcrResult rotatedResult = engine.Detect(rotated90, options);
             bool isRotatedUpsideDown = rotatedResult.TextBlocks.Count(b => b.AngleIndex == 1) > rotatedResult.TextBlocks.Length / 2;
-
             return isRotatedUpsideDown ? 270 : 90;
         }
 
-        public static SKBitmap RotateBitmap(SKBitmap source, int angle)
+        public static SKBitmap GetRotated(SKBitmap source, int angle)
         {
             // Normalize angle to 0, 90, 180, or 270
             angle = ((angle % 360) + 360) % 360;
-            if (angle == 0) return source.Copy();
-
+            if (angle == 0) 
+                return source.Copy();
             // Swap width and height if rotating 90 or 270 degrees
             bool swapDimensions = angle == 90 || angle == 270;
             int newWidth = swapDimensions ? source.Height : source.Width;
             int newHeight = swapDimensions ? source.Width : source.Height;
-
             var rotated = new SKBitmap(newWidth, newHeight, source.ColorType, source.AlphaType);
-
             using (var canvas = new SKCanvas(rotated))
             {
                 // Move origin to the center of the new canvas, rotate, and shift back
@@ -132,50 +161,41 @@ namespace Cliver.PdfDocumentParser
                 canvas.DrawBitmap(source, 0, 0, SKSamplingOptions.Default);
                 canvas.Flush();
             }
-
             return rotated;
         }
 
-
         public List<CharBox> GetCharBoxsSurroundedByRectangle(SKBitmap b, RectangleF r, RapidOcrOptions rapidOcrOptions)
         {
-            var d = GetRectangleFromSKBitmap(b, new SKRectI(
+            var d = GetCroppedSKBitmap(b, r);
+            return GetCharBoxs(d, rapidOcrOptions);
+        }
+
+        public static SKBitmap GetCroppedSKBitmap(SKBitmap b, RectangleF r)
+        {
+            SKRectI s = new SKRectI(
                (int)(r.X / Settings.Config.Pdf2ImageResolutionRatio),
                (int)(r.Y / Settings.Config.Pdf2ImageResolutionRatio),
                (int)(r.Right / Settings.Config.Pdf2ImageResolutionRatio),
                (int)(r.Bottom / Settings.Config.Pdf2ImageResolutionRatio)
-                ));
-            return GetCharBoxs(d, rapidOcrOptions);
-        }
-
-        public static SKBitmap GetRectangleFromSKBitmap(SKBitmap source, SKRectI cropRect)
-        {
-            // 1. Clamp the rectangle so it never exceeds the source image bounds
-            var imageBounds = new SKRectI(0, 0, source.Width, source.Height);
-            cropRect.Intersect(imageBounds);
-
-            if (cropRect.IsEmpty)
-                throw new ArgumentException("Crop rectangle is outside the image bounds.", nameof(cropRect));
-
-            // 2. Create the destination bitmap matching the cropped size
-            var cropped = new SKBitmap(cropRect.Width, cropRect.Height, source.ColorType, source.AlphaType);
-
-            // 3. Draw only the source rectangle into the (0, 0) destination rectangle
+                );
+            var imageBounds = new SKRectI(0, 0, b.Width, b.Height);
+            s.Intersect(imageBounds);
+            if (Math.Abs(s.Width) < Settings.Constants.CoordinateDeviationMargin || Math.Abs(s.Height) < Settings.Constants.CoordinateDeviationMargin)
+                return null;
+            var cropped = new SKBitmap(s.Width, s.Height, b.ColorType, b.AlphaType);
             using (var canvas = new SKCanvas(cropped))
             {
-                var sourceRect = new SKRect(cropRect.Left, cropRect.Top, cropRect.Right, cropRect.Bottom);
-                var destRect = new SKRect(0, 0, cropRect.Width, cropRect.Height);
-
-                canvas.DrawBitmap(source, sourceRect, destRect, SKSamplingOptions.Default);
+                var sourceRect = new SKRect(s.Left, s.Top, s.Right, s.Bottom);
+                var destRect = new SKRect(0, 0, s.Width, s.Height);
+                canvas.DrawBitmap(b, sourceRect, destRect, SKSamplingOptions.Default);
                 canvas.Flush();
             }
-
             return cropped;
         }
 
         public List<CharBox> GetCharBoxs(SKBitmap b, RapidOcrOptions rapidOcrOptions)
         {
-            var or = engine2.Detect(b, rapidOcrOptions ?? config.RapidOcrOptions);
+            var or = engine.Detect(b, rapidOcrOptions ?? config.RapidOcrOptions);
             List<CharBox> cbs = new List<CharBox>();
             foreach (var t in or.TextBlocks)
             {

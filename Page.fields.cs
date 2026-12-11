@@ -211,7 +211,7 @@ namespace Cliver.PdfDocumentParser
 
                 if (ActualField.ColumnOfTable == null)
                 {
-                    List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle2(page.ActiveTemplateBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                    List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
                     if (cs == null)
                         return null;
                     return GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);

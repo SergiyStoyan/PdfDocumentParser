@@ -248,16 +248,12 @@ namespace Cliver.PdfDocumentParser
                                                     selectedOcrCharBoxs.AddRange(Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r.GetSystemRectangleF()));
                                                 else
                                                 {
-                                                    using (Bitmap b = pages[currentPageI].GetRectangleFromActiveTemplateBitmap(r.X / Settings.Config.Pdf2ImageResolutionRatio, r.Y / Settings.Config.Pdf2ImageResolutionRatio, r.Width / Settings.Config.Pdf2ImageResolutionRatio, r.Height / Settings.Config.Pdf2ImageResolutionRatio))
+                                                    using var b = Ocr.GetCroppedSKBitmap(pages[currentPageI].ActiveTemplateSKBitmap, r.GetSystemRectangleF());
+                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, pages.ActiveTemplate.RapidOcrOptions))
                                                     {
-                                                        if (b == null)
-                                                            throw new Exception("Selected image is empty.");
-                                                        foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(Ocr.GetSKBitmap(b), pages.ActiveTemplate.RapidOcrOptions))
-                                                        {
-                                                            cb.R.X += r.X;
-                                                            cb.R.Y += r.Y;
-                                                            selectedOcrCharBoxs.Add(cb);
-                                                        }
+                                                        cb.R.X += r.X;
+                                                        cb.R.Y += r.Y;
+                                                        selectedOcrCharBoxs.Add(cb);
                                                     }
                                                 }
                                                 foreach (Ocr.CharBox cb in selectedOcrCharBoxs)
