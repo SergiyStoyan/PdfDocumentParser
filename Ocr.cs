@@ -117,7 +117,7 @@ namespace Cliver.PdfDocumentParser
         {
             var options = RapidOcrOptions.Default with { DoAngle = true, MostAngle = true };
             OcrResult result = engine.Detect(bitmap, options);
-            if (result.TextBlocks.Length == 0) 
+            if (result.TextBlocks.Length == 0)
                 return 0;
             // Count how many text boxes are vertical (height > width)
             int verticalBoxes = result.TextBlocks.Count(b =>
@@ -144,7 +144,7 @@ namespace Cliver.PdfDocumentParser
         {
             // Normalize angle to 0, 90, 180, or 270
             angle = ((angle % 360) + 360) % 360;
-            if (angle == 0) 
+            if (angle == 0)
                 return source.Copy();
             // Swap width and height if rotating 90 or 270 degrees
             bool swapDimensions = angle == 90 || angle == 270;
@@ -164,10 +164,10 @@ namespace Cliver.PdfDocumentParser
             return rotated;
         }
 
-        public List<CharBox> GetCharBoxsSurroundedByRectangle(SKBitmap b, RectangleF r, RapidOcrOptions rapidOcrOptions)
+        public List<CharBox> GetCharBoxsSurroundedByRectangle(SKBitmap b, RectangleF r, Config config)
         {
             var d = GetCroppedSKBitmap(b, r);
-            return GetCharBoxs(d, rapidOcrOptions);
+            return GetCharBoxs(d, config);
         }
 
         public static SKBitmap GetCroppedSKBitmap(SKBitmap b, RectangleF r)
@@ -193,9 +193,9 @@ namespace Cliver.PdfDocumentParser
             return cropped;
         }
 
-        public List<CharBox> GetCharBoxs(SKBitmap b, RapidOcrOptions rapidOcrOptions)
+        public List<CharBox> GetCharBoxs(SKBitmap b, Config config)
         {
-            var or = engine.Detect(b, rapidOcrOptions ?? config.RapidOcrOptions);
+            var or = engine.Detect(b, config.RapidOcrOptions ?? this.config.RapidOcrOptions);
             List<CharBox> cbs = new List<CharBox>();
             foreach (var t in or.TextBlocks)
             {

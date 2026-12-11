@@ -94,10 +94,10 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
             }
-            else if (newTemplate.RapidOcrOptions != PageCollection.ActiveTemplate.RapidOcrOptions
+            else if (!Serialization.Json.IsEqual(newTemplate.OcrConfig , PageCollection.ActiveTemplate.OcrConfig)
                 || !Serialization.Json.IsEqual(
-                    newTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).RapidOcrOptions).ToList(),
-                    PageCollection.ActiveTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).RapidOcrOptions).ToList()
+                    newTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).OcrConfig).ToList(),
+                    PageCollection.ActiveTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).OcrConfig).ToList()
                     )
                 )
             {
@@ -308,7 +308,7 @@ namespace Cliver.PdfDocumentParser
             {
                 if (_activeTemplateOcrCharBoxs == null)
                 {
-                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.RapidOcrOptions);
+                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.OcrConfig);
                 }
                 return _activeTemplateOcrCharBoxs;
             }

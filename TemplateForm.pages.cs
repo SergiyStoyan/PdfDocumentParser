@@ -204,38 +204,6 @@ namespace Cliver.PdfDocumentParser
                         }
                         drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, new List<RectangleF> { r });
                         return v;
-                    case Template.Field.Types.OcrText2:
-                    case Template.Field.Types.OcrTextLines2:
-                        Template.Field.Ocr2 of2 = field as Template.Field.Ocr2;
-                        if (field.ColumnOfTable != null)
-                        {
-                            throw new Exception("Not implemented.");
-                        }
-                        else
-                        {
-                            if (ShowFieldTextLineSeparators.Checked)
-                            {
-                                List<Ocr.CharBox> cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of2.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
-                                if (cbs != null)
-                                {
-                                    if (ShowFieldCharBoxes.Checked)
-                                        drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, cbs.Select(a => a.R));
-                                    List<Page.Line<Ocr.CharBox>> ols = Page.GetLines(cbs, null, field.CharFilter ?? pages.ActiveTemplate.CharFilter);
-                                    if (of2.AdjustLineBorders ?? pages.ActiveTemplate.AdjustLineBorders)
-                                        Page.AdjustBorders(ols, r);
-                                    else
-                                        Page.PadLines(ols, field.LinePaddingY ?? pages.ActiveTemplate.LinePaddingY);
-                                    if (ols.Count > 0)
-                                        ols.RemoveAt(0);
-                                    List<RectangleF> lineBoxes = new List<RectangleF>();
-                                    foreach (Page.Line<Ocr.CharBox> l in ols)
-                                        lineBoxes.Add(new RectangleF { X = r.X, Y = l.Top, Width = r.Width, Height = 0 });
-                                    drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.TextLineSeparatorWidth, lineBoxes);
-                                }
-                            }
-                        }
-                        drawBoxes(Settings.Appearance.SelectionBoxColor, Settings.Appearance.SelectionBoxBorderWidth, new List<RectangleF> { r });
-                        return v;
                     case Template.Field.Types.OcrText:
                     case Template.Field.Types.OcrTextLines:
                     case Template.Field.Types.OcrCharBoxs:
@@ -266,7 +234,7 @@ namespace Cliver.PdfDocumentParser
                             {
                                 List<Ocr.CharBox> cbs;
                                 if (of.SingleFieldFromFieldImage ?? pages.ActiveTemplate.SingleFieldFromFieldImage)
-                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of.RapidOcrOptions ?? pages.ActiveTemplate.RapidOcrOptions);
+                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of.OcrConfig ?? pages.ActiveTemplate.OcrConfig);
                                 else
                                     cbs = Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r);
                                 if (cbs != null)

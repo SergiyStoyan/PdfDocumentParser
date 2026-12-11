@@ -16,7 +16,7 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Template
     {
-        public RapidOcrOptions RapidOcrOptions = null;
+        public Ocr.Config OcrConfig = null;
 
         public CharFilter CharFilter;
 

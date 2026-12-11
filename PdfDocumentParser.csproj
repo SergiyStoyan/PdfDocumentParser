@@ -102,11 +102,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="FieldOcrTextControl2.cs">
-	    <SubType>UserControl</SubType>
-	  </Compile>
-	  <Compile Update="FieldOcrTextLinesControl2.cs">
-	    <SubType>UserControl</SubType>
+	  <Compile Update="OcrTemplateForm.cs">
+	    <SubType>Form</SubType>
 	  </Compile>
 	</ItemGroup>
 

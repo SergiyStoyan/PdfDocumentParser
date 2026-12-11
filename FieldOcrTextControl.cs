@@ -45,14 +45,14 @@ namespace Cliver.PdfDocumentParser
                 field.AdjustLineBorders = AdjustLineBorders.Checked;
                 field.SingleFieldFromFieldImage = SingleFieldFromFieldImage.Checked;
                 field.ColumnCellFromCellImage = ColumnCellFromCellImage.Checked;
-                //field.RapidOcrOptions = (TesseractOCR.Enums.PageSegMode)TesseractPageSegMode.SelectedItem;
+                field.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);
             }
             else
             {
                 field.AdjustLineBorders = null;
                 field.SingleFieldFromFieldImage = null;
                 field.ColumnCellFromCellImage = null;
-                field.RapidOcrOptions = null;
+                field.OcrConfig = null;
             }
             return field;
         }
@@ -70,11 +70,11 @@ namespace Cliver.PdfDocumentParser
 
             ColumnOfTable.SelectedItem = field.ColumnOfTable;
 
-            SpecialOcrSettings.Checked = field.AdjustLineBorders != null || field.SingleFieldFromFieldImage != null || field.ColumnCellFromCellImage != null || field.RapidOcrOptions != null;
+            SpecialOcrSettings.Checked = field.AdjustLineBorders != null || field.SingleFieldFromFieldImage != null || field.ColumnCellFromCellImage != null || field.OcrConfig != null;
             AdjustLineBorders.Checked = field.AdjustLineBorders ?? template.AdjustLineBorders;
             SingleFieldFromFieldImage.Checked = field.SingleFieldFromFieldImage ?? template.SingleFieldFromFieldImage;
             ColumnCellFromCellImage.Checked = field.ColumnCellFromCellImage ?? template.ColumnCellFromCellImage;
-            TesseractPageSegMode.SelectedItem = field.RapidOcrOptions ?? template.RapidOcrOptions;
+            OcrConfig.Text = field.OcrConfig?.ToStringByJson();
 
             if (value != null)
                 Value.Text = Page.NormalizeText((string)value);

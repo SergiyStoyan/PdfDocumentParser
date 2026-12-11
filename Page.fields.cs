@@ -137,13 +137,6 @@ namespace Cliver.PdfDocumentParser
                         return getPdfTextLines();
                     case Template.Field.Types.PdfCharBoxs:
                         return getPdfCharBoxs();
-                    case Template.Field.Types.OcrText2:
-                        {
-                            List<string> ss = getOcrTextLines2();
-                            return ss == null ? null : string.Join("\r\n", ss);
-                        }
-                    case Template.Field.Types.OcrTextLines2:
-                        return getOcrTextLines2();
                     case Template.Field.Types.OcrText:
                         {
                             List<string> ss = getOcrTextLines();
@@ -201,27 +194,6 @@ namespace Cliver.PdfDocumentParser
                 return cbs.Where(a => a.R.Left >= ar.Left && a.R.Right <= ar.Right && a.R.Top >= ar.Top && a.R.Bottom <= ar.Bottom).ToList();
             }
 
-            List<string> getOcrTextLines2()
-            {
-                if (ActualRectangle == null)
-                    return null;
-                RectangleF ar = ActualRectangle.Value;
-                Template.Field.Ocr2 aof = ActualField as Template.Field.Ocr2;
-                TextAutoInsertSpace textAutoInsertSpace = aof?.TextAutoInsertSpace != null ? aof?.TextAutoInsertSpace : page.PageCollection.ActiveTemplate.TextAutoInsertSpace;
-
-                if (ActualField.ColumnOfTable == null)
-                {
-                    List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
-                    if (cs == null)
-                        return null;
-                    return GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);
-                }
-
-                if (!TableFieldActualInfo.Found)
-                    return null;
-                throw new Exception("Not implemented.");
-            }
-
             List<string> getOcrTextLines()
             {
                 if (ActualRectangle == null)
@@ -234,7 +206,7 @@ namespace Cliver.PdfDocumentParser
                 {
                     if (aof?.SingleFieldFromFieldImage ?? page.PageCollection.ActiveTemplate.SingleFieldFromFieldImage)
                     {
-                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.OcrConfig ?? page.PageCollection.ActiveTemplate.OcrConfig);
                         if (cs == null)
                             return null;
                         return GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);
@@ -263,7 +235,7 @@ namespace Cliver.PdfDocumentParser
                            (ar.Right < TableFieldActualInfo.ActualRectangle.Value.Right ? ar.Right : TableFieldActualInfo.ActualRectangle.Value.Right) - x,
                            l.Bottom - l.Top
                             );
-                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, r, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, r, aof?.OcrConfig ?? page.PageCollection.ActiveTemplate.OcrConfig);
                         ls.Add(cs != null ? string.Join("", GetTextLines(cs, textAutoInsertSpace, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter)) : "");
                     }
                 }
@@ -291,7 +263,7 @@ namespace Cliver.PdfDocumentParser
                 if (ActualField.ColumnOfTable == null)
                 {
                     if (aof?.SingleFieldFromFieldImage ?? page.PageCollection.ActiveTemplate.SingleFieldFromFieldImage)
-                        return Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                        return Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.OcrConfig ?? page.PageCollection.ActiveTemplate.OcrConfig);
                     else
                         return Ocr.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateOcrCharBoxs, ar);
                 }
@@ -308,7 +280,7 @@ namespace Cliver.PdfDocumentParser
                        (ar.Right < TableFieldActualInfo.ActualRectangle.Value.Right ? ar.Right : TableFieldActualInfo.ActualRectangle.Value.Right) - x,
                        (ar.Bottom < TableFieldActualInfo.ActualRectangle.Value.Bottom ? ar.Bottom : TableFieldActualInfo.ActualRectangle.Value.Bottom) - y
                         );
-                    return Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                    return Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.OcrConfig ?? page.PageCollection.ActiveTemplate.OcrConfig);
                 }
                 else
                 {
@@ -362,7 +334,7 @@ namespace Cliver.PdfDocumentParser
                 {
                     if (aof?.SingleFieldFromFieldImage ?? page.PageCollection.ActiveTemplate.SingleFieldFromFieldImage)
                     {
-                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.RapidOcrOptions ?? page.PageCollection.ActiveTemplate.RapidOcrOptions);
+                        List<Ocr.CharBox> cs = Ocr.This.GetCharBoxsSurroundedByRectangle(page.ActiveTemplateSKBitmap, ar, aof?.OcrConfig ?? page.PageCollection.ActiveTemplate.OcrConfig);
                         if (cs == null)
                             return null;
                         ols = GetLines(cs, null, ActualField.CharFilter ?? page.PageCollection.ActiveTemplate.CharFilter);

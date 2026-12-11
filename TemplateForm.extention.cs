@@ -76,7 +76,7 @@ namespace Cliver.PdfDocumentParser
                 textAutoInsertSpace_Threshold.Value = (decimal)t.TextAutoInsertSpace.Threshold;
                 textAutoInsertSpace_IgnoreSourceSpaces.Checked = t.TextAutoInsertSpace.IgnoreSourceSpaces;
 
-                TesseractPageSegMode.SelectedItem = t.RapidOcrOptions;
+                ocrTemplateForm.OcrConfig = t.OcrConfig;
                 AdjustLineBorders.Checked = t.AdjustLineBorders;
                 SingleFieldFromFieldImage.Checked = t.SingleFieldFromFieldImage;
                 ColumnCellFromCellImage.Checked = t.ColumnCellFromCellImage;
@@ -290,7 +290,7 @@ namespace Cliver.PdfDocumentParser
                 //Representative//default
             };
 
-            //t.RapidOcrOptions = (TesseractOCR.Enums.PageSegMode)TesseractPageSegMode.SelectedItem;
+            t.OcrConfig = ocrTemplateForm.OcrConfig;
             t.AdjustLineBorders = AdjustLineBorders.Checked;
             t.SingleFieldFromFieldImage = SingleFieldFromFieldImage.Checked;
             t.ColumnCellFromCellImage = ColumnCellFromCellImage.Checked;

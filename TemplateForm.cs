@@ -61,6 +61,7 @@ namespace Cliver.PdfDocumentParser
             this.templateManager = templateManager;
 
             this.bitmapPreparationForm = new ScanTemplateForm(this);
+            ocrTemplateForm = new OcrTemplateForm(this);
 
             initializeAnchorsTable();
             initializeConditionsTable();
@@ -249,7 +250,7 @@ namespace Cliver.PdfDocumentParser
                                                 else
                                                 {
                                                     using var b = Ocr.GetCroppedSKBitmap(pages[currentPageI].ActiveTemplateSKBitmap, r.GetSystemRectangleF());
-                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, pages.ActiveTemplate.RapidOcrOptions))
+                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, pages.ActiveTemplate.OcrConfig))
                                                     {
                                                         cb.R.X += r.X;
                                                         cb.R.Y += r.Y;
@@ -539,6 +540,13 @@ namespace Cliver.PdfDocumentParser
             bitmapPreparationForm.Activate();
         }
         readonly ScanTemplateForm bitmapPreparationForm;
+
+        private void bOcrMode_Click(object sender, EventArgs e)
+        {
+            ocrTemplateForm.Show();
+            ocrTemplateForm.Activate();
+        }
+        readonly OcrTemplateForm ocrTemplateForm;
 
         private void cOcr_CheckedChanged(object sender, EventArgs e)
         {
