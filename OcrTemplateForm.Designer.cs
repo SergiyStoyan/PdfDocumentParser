@@ -68,7 +68,7 @@
             bOK.Name = "bOK";
             bOK.Size = new Size(88, 27);
             bOK.TabIndex = 51;
-            bOK.Text = "Apply";
+            bOK.Text = "OK";
             bOK.UseVisualStyleBackColor = true;
             bOK.Click += bOK_Click;
             // 
@@ -96,6 +96,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(436, 327);
+            ControlBox = false;
             Controls.Add(tOcrConfig);
             Controls.Add(label3);
             Controls.Add(flowLayoutPanel1);

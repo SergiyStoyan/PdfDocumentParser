@@ -102,6 +102,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="OcrFieldForm.cs">
+	    <SubType>Form</SubType>
+	  </Compile>
 	  <Compile Update="OcrTemplateForm.cs">
 	    <SubType>Form</SubType>
 	  </Compile>

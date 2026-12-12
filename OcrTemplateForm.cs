@@ -21,13 +21,15 @@ namespace Cliver.PdfDocumentParser
             Icon = Win.AssemblyRoutines.GetAppIcon();
 
             this.templateForm = templateForm;
+            //Owner = templateForm;
 
             FormClosing += delegate (object sender, FormClosingEventArgs e)
             {
                 e.Cancel = true;
-                this.Visible = false;
+                Visible = false;
             };
         }
+
         TemplateForm templateForm;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -46,9 +48,13 @@ namespace Cliver.PdfDocumentParser
             Close();
         }
 
-        // public static 
-
         private void bOK_Click(object sender, EventArgs e)
+        {
+            if (validate())
+                Close();
+        }
+
+        private bool validate()
         {
             if (OcrConfig != null ? OcrConfig.ToStringByJson() != tOcrConfig.Text : !string.IsNullOrWhiteSpace(tOcrConfig.Text))
             {
@@ -59,11 +65,11 @@ namespace Cliver.PdfDocumentParser
                 catch (Exception ex)
                 {
                     Message.Error2(ex);
-                    return;
+                    return false;
                 }
-                templateForm.ReloadPageActiveTemplateBitmap();
+                Task.Run(templateForm.ReloadPageActiveTemplateBitmap);
             }
-            Close();
+            return true;
         }
     }
 }

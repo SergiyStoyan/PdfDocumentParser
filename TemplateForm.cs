@@ -406,9 +406,15 @@ namespace Cliver.PdfDocumentParser
                 //BeginInvoke((Action<Template>)setUIFromTemplate, templateManager.Template);           
             };
 
+            FormClosing += delegate (object sender, FormClosingEventArgs e)
+            {
+                e.Cancel = false;//can be set TRUE by an owned form
+            };
+
             FormClosed += delegate
               {
                   bitmapPreparationForm.Close();
+                  ocrTemplateForm.Close();
               };
 
             bSave.Click += Save_Click;
@@ -541,8 +547,9 @@ namespace Cliver.PdfDocumentParser
 
         private void bOcrMode_Click(object sender, EventArgs e)
         {
-            ocrTemplateForm.Show();
-            ocrTemplateForm.Activate();
+            //ocrTemplateForm.Show();
+            //ocrTemplateForm.Activate();
+            ocrTemplateForm.ShowDialog();
         }
         readonly OcrTemplateForm ocrTemplateForm;
 

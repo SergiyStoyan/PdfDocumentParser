@@ -118,31 +118,52 @@ namespace Cliver.PdfDocumentParser
         //    ExceptionOnMissingField,
         //    SetMissingFieldWithDefault
         //}
-        //public static T GetCombined<T>(/*CombinationMode combinationMode, */T  params object[] os) where T : new()
-        //{
-        //    T t = new();
-        //    var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
-        //    foreach (var fi in ns2fi.Values)
-        //    {
-        //        var v = getValue(fi, os);
-        //        //if (v == null)
-        //        //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
-        //        //        throw new Exception($"Field {fi.Name} is not set");
-        //        fi.SetValue(t, v ?? fi.FieldType.GetDefault());
-        //    }
-        //    return t;
+        public static void SetCombined<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
+        {
+            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
+            foreach (var fi in ns2fi.Values)
+            {
+                var v = getValue(fi, os);
+                //if (v == null)
+                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
+                //        throw new Exception($"Field {fi.Name} is not set");
+                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
+            }
 
-        //    object getValue(System.Reflection.FieldInfo fi, T[] os)
-        //    {
-        //        foreach (var o in os)
-        //        {
-        //            var v = fi.GetValue(o);
-        //            if (v != null)
-        //                return v;
-        //        }
-        //        return null;
-        //    }
-        //}
+            object getValue(System.Reflection.FieldInfo fi, object[] os)
+            {
+                foreach (var o in os)
+                {
+                    var v = fi.GetValue(o);
+                    if (v != null)
+                        return v;
+                }
+                return null;
+            }
+        }
+        public static void GetSingular<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
+        {
+            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
+            foreach (var fi in ns2fi.Values)
+            {
+                var v = getValue(fi, os);
+                //if (v == null)
+                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
+                //        throw new Exception($"Field {fi.Name} is not set");
+                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
+            }
+
+            object getValue(System.Reflection.FieldInfo fi, object[] os)
+            {
+                foreach (var o in os)
+                {
+                    var v = fi.GetValue(o);
+                    if (v != null)
+                        return v;
+                }
+                return null;
+            }
+        }
 
         public int DetectOrientationAngle(SKBitmap bitmap)
         {
