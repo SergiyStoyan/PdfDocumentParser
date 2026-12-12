@@ -44,7 +44,7 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateCvImage = null;
                 _activeTemplateImageData = null;
                 _pdfCharBoxs = null;
-                ActiveTemplateOcrCharBoxs = null;
+                _activeTemplateOcrCharBoxs = null;
                 fieldNames2fieldActualInfos.Clear();
             }
         }
@@ -90,7 +90,7 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateBitmap = null;
                 _activeTemplateSKBitmap?.Dispose();
                 _activeTemplateSKBitmap = null;
-                ActiveTemplateOcrCharBoxs = null;
+                _activeTemplateOcrCharBoxs = null;
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
             }
@@ -101,7 +101,7 @@ namespace Cliver.PdfDocumentParser
                     )
                 )
             {
-                ActiveTemplateOcrCharBoxs = null;
+                _activeTemplateOcrCharBoxs = null;
             }
 
             if (!Serialization.Json.IsEqual(PageCollection.ActiveTemplate, newTemplate))
@@ -306,12 +306,15 @@ namespace Cliver.PdfDocumentParser
         {
             get
             {
-                if (field == null)
-                    field = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.OcrConfig);
-                return field;
+                if (_activeTemplateOcrCharBoxs == null)
+                {
+                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.OcrConfig);
+                }
+                return _activeTemplateOcrCharBoxs;
             }
             private set;
         }
+        List<Ocr.CharBox> _activeTemplateOcrCharBoxs;
 
         float detectScaleByScalingAnchor()
         {
