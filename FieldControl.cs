@@ -14,10 +14,10 @@ namespace Cliver.PdfDocumentParser
         public FieldControl()
         {
             InitializeComponent();
-
-            Leave += delegate (object sender, EventArgs e)
+            
+            Validating += delegate (object sender, System.ComponentModel.CancelEventArgs e)
             {
-                SetTagFromControl();
+               e.Cancel =! SetTagFromControl();
             };
         }
 
@@ -46,19 +46,19 @@ namespace Cliver.PdfDocumentParser
             throw new Exception("Not overridden!");
         }
 
-        virtual public void SetTagFromControl()
+        virtual public bool SetTagFromControl()
         {
-            for (; ; )
-                try
-                {
-                    Row.Tag = getObject();
-                    break;
-                }
-                catch (Exception e)
-                {
-                    this.Error2(e);
-                }
+            try
+            {
+                Row.Tag = getObject();
+            }
+            catch (Exception e)
+            {
+                this.Error2(e);
+                return false;
+            }
             onLeft?.Invoke(Row);
+            return true;
         }
     }
 }

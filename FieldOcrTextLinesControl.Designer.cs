@@ -52,7 +52,7 @@
             ColumnOfTable.Margin = new Padding(4, 3, 4, 3);
             ColumnOfTable.MinimumSize = new Size(34, 0);
             ColumnOfTable.Name = "ColumnOfTable";
-            ColumnOfTable.Size = new Size(153, 23);
+            ColumnOfTable.Size = new Size(159, 23);
             ColumnOfTable.TabIndex = 0;
             // 
             // Value

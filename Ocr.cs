@@ -113,6 +113,37 @@ namespace Cliver.PdfDocumentParser
             return skBitmap;
         }
 
+        //public enum CombinationMode
+        //    {
+        //    ExceptionOnMissingField,
+        //    SetMissingFieldWithDefault
+        //}
+        //public static T GetCombined<T>(/*CombinationMode combinationMode, */T  params object[] os) where T : new()
+        //{
+        //    T t = new();
+        //    var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
+        //    foreach (var fi in ns2fi.Values)
+        //    {
+        //        var v = getValue(fi, os);
+        //        //if (v == null)
+        //        //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
+        //        //        throw new Exception($"Field {fi.Name} is not set");
+        //        fi.SetValue(t, v ?? fi.FieldType.GetDefault());
+        //    }
+        //    return t;
+
+        //    object getValue(System.Reflection.FieldInfo fi, T[] os)
+        //    {
+        //        foreach (var o in os)
+        //        {
+        //            var v = fi.GetValue(o);
+        //            if (v != null)
+        //                return v;
+        //        }
+        //        return null;
+        //    }
+        //}
+
         public int DetectOrientationAngle(SKBitmap bitmap)
         {
             var options = RapidOcrOptions.Default with { DoAngle = true, MostAngle = true };
@@ -195,7 +226,7 @@ namespace Cliver.PdfDocumentParser
 
         public List<CharBox> GetCharBoxs(SKBitmap b, Config config)
         {
-            var or = engine.Detect(b, config.RapidOcrOptions ?? this.config.RapidOcrOptions);
+            var or = engine.Detect(b, config?.RapidOcrOptions ?? this.config.RapidOcrOptions);
             List<CharBox> cbs = new List<CharBox>();
             foreach (var t in or.TextBlocks)
             {

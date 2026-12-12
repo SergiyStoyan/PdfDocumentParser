@@ -35,10 +35,10 @@
             ColumnCellFromCellImage = new CheckBox();
             SingleFieldFromFieldImage = new CheckBox();
             ColumnOfTable = new ComboBox();
-            Value = new RichTextBox();
             SpecialOcrSettings = new CheckBox();
             label1 = new Label();
             panel1 = new Panel();
+            Value = new RichTextBox();
             gOcr.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -123,26 +123,15 @@
             ColumnOfTable.Margin = new Padding(4, 3, 4, 3);
             ColumnOfTable.MinimumSize = new Size(34, 0);
             ColumnOfTable.Name = "ColumnOfTable";
-            ColumnOfTable.Size = new Size(212, 23);
+            ColumnOfTable.Size = new Size(159, 23);
             ColumnOfTable.TabIndex = 0;
-            // 
-            // Value
-            // 
-            Value.Dock = DockStyle.Fill;
-            Value.Location = new Point(0, 33);
-            Value.Margin = new Padding(4, 3, 4, 3);
-            Value.Name = "Value";
-            Value.Size = new Size(312, 291);
-            Value.TabIndex = 12;
-            Value.Text = "";
-            Value.WordWrap = false;
             // 
             // SpecialOcrSettings
             // 
             SpecialOcrSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             SpecialOcrSettings.Appearance = Appearance.Button;
             SpecialOcrSettings.AutoSize = true;
-            SpecialOcrSettings.Location = new Point(379, 2);
+            SpecialOcrSettings.Location = new Point(267, 2);
             SpecialOcrSettings.Margin = new Padding(4, 3, 4, 3);
             SpecialOcrSettings.Name = "SpecialOcrSettings";
             SpecialOcrSettings.Size = new Size(41, 25);
@@ -172,12 +161,23 @@
             panel1.Size = new Size(312, 33);
             panel1.TabIndex = 13;
             // 
+            // Value
+            // 
+            Value.Dock = DockStyle.Fill;
+            Value.Location = new Point(0, 162);
+            Value.Margin = new Padding(4, 3, 4, 3);
+            Value.Name = "Value";
+            Value.Size = new Size(312, 162);
+            Value.TabIndex = 15;
+            Value.Text = "";
+            Value.WordWrap = false;
+            // 
             // FieldOcrTextControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(gOcr);
             Controls.Add(Value);
+            Controls.Add(gOcr);
             Controls.Add(panel1);
             MinimumSize = new Size(233, 115);
             Name = "FieldOcrTextControl";
@@ -199,9 +199,9 @@
         private CheckBox ColumnCellFromCellImage;
         private CheckBox SingleFieldFromFieldImage;
         private ComboBox ColumnOfTable;
-        private RichTextBox Value;
         private CheckBox SpecialOcrSettings;
         private Label label1;
         private Panel panel1;
+        private RichTextBox Value;
     }
 }

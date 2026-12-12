@@ -131,7 +131,7 @@
             SpecialOcrSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             SpecialOcrSettings.Appearance = Appearance.Button;
             SpecialOcrSettings.AutoSize = true;
-            SpecialOcrSettings.Location = new Point(491, 2);
+            SpecialOcrSettings.Location = new Point(267, 2);
             SpecialOcrSettings.Margin = new Padding(4, 3, 4, 3);
             SpecialOcrSettings.Name = "SpecialOcrSettings";
             SpecialOcrSettings.Size = new Size(41, 25);
@@ -148,7 +148,7 @@
             ColumnOfTable.Margin = new Padding(4, 3, 4, 3);
             ColumnOfTable.MinimumSize = new Size(34, 0);
             ColumnOfTable.Name = "ColumnOfTable";
-            ColumnOfTable.Size = new Size(212, 23);
+            ColumnOfTable.Size = new Size(159, 23);
             ColumnOfTable.TabIndex = 0;
             // 
             // label1

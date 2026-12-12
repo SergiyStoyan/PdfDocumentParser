@@ -67,8 +67,6 @@ namespace Cliver.PdfDocumentParser
             initializeConditionsTable();
             initializeFieldsTable();
 
-            //TesseractPageSegMode.DataSource = Enum.GetValues(typeof(TesseractOCR.Enums.PageSegMode));
-
             picture.MouseDown += delegate (object sender, MouseEventArgs e)
             {
                 if (pages == null)

@@ -35,20 +35,22 @@ namespace Cliver.PdfDocumentParser
         {
             set
             {
-                tOcrConfig.Text = field.ToStringByJson();
+                tOcrConfig.Text = field?.ToStringByJson();
             }
             get;
         }
 
         private void bCancel_Click(object sender, EventArgs e)
         {
-            tOcrConfig.Text = OcrConfig.ToStringByJson();
+            tOcrConfig.Text = OcrConfig?.ToStringByJson();
             Close();
         }
 
+        // public static 
+
         private void bOK_Click(object sender, EventArgs e)
         {
-            if (OcrConfig.ToStringByJson() != tOcrConfig.Text)
+            if (OcrConfig != null ? OcrConfig.ToStringByJson() != tOcrConfig.Text : !string.IsNullOrWhiteSpace(tOcrConfig.Text))
             {
                 try
                 {

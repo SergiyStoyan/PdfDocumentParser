@@ -20,7 +20,7 @@ namespace Cliver.PdfDocumentParser
 
         public CharFilter CharFilter;
 
-        public Field.OcrModes OcrMode = Field.OcrModes.SingleFieldFromFieldImage;
+        public Field.OcrModes OcrMode = 0;
         internal bool AdjustLineBorders
         {
             get { return OcrMode.HasFlag(Field.OcrModes.AdjustLineBorders); }

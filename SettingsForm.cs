@@ -35,7 +35,7 @@ namespace Cliver.PdfDocumentParser
             InitialSearchRectangleMargin.Value = Settings.Constants.InitialSearchRectangleMargin;
 
             PdfPageImageResolution.Value = Settings.Config.PdfPageImageResolution;
-            OcrConfig.Text = Settings.Config.OcrConfig.ToStringByJson();
+            OcrConfig.Text = Settings.Config.OcrConfig?.ToStringByJson();
         }
 
         private void bCancel_Click(object sender, EventArgs e)
