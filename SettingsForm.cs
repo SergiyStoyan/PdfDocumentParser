@@ -35,7 +35,7 @@ namespace Cliver.PdfDocumentParser
             InitialSearchRectangleMargin.Value = Settings.Constants.InitialSearchRectangleMargin;
 
             PdfPageImageResolution.Value = Settings.Config.PdfPageImageResolution;
-            OcrConfig.Text = Settings.Config.OcrConfig?.ToStringByJson();
+            OcrConfig.SetValue(Settings.Config.OcrConfig, new Ocr.Config());
         }
 
         private void bCancel_Click(object sender, EventArgs e)
@@ -62,9 +62,7 @@ namespace Cliver.PdfDocumentParser
                 constants.InitialSearchRectangleMargin = (int)InitialSearchRectangleMargin.Value;
 
                 ConfigSettings config = Settings.Config.__CreateClone();
-                if (string.IsNullOrWhiteSpace(OcrConfig.Text))
-                    throw new Exception("OcrConfig is empty.");
-                config.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);
+                config.OcrConfig = OcrConfig.GetValue(JsonControl.ValueMode.MarkedLeaf);
                 config.PdfPageImageResolution = (int)PdfPageImageResolution.Value;
 
                 Settings.Appearance = appearance;

@@ -28,47 +28,61 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label3 = new Label();
-            tOcrConfig = new RichTextBox();
+            ocrConfig = new JsonControl();
+            flowLayoutPanel1 = new FlowLayoutPanel();
+            bOK = new Button();
+            flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
-            // label3
+            // ocrConfig
             // 
-            label3.Dock = DockStyle.Top;
-            label3.Location = new Point(0, 0);
-            label3.Margin = new Padding(13, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(436, 15);
-            label3.TabIndex = 88;
-            label3.Text = "OCR Options:";
+            ocrConfig.Dock = DockStyle.Fill;
+            ocrConfig.Location = new Point(0, 0);
+            ocrConfig.Name = "ocrConfig";
+            ocrConfig.Size = new Size(436, 291);
+            ocrConfig.TabIndex = 89;
             // 
-            // tOcrConfig
+            // flowLayoutPanel1
             // 
-            tOcrConfig.Dock = DockStyle.Fill;
-            tOcrConfig.Location = new Point(0, 15);
-            tOcrConfig.Name = "tOcrConfig";
-            tOcrConfig.Size = new Size(436, 312);
-            tOcrConfig.TabIndex = 103;
-            tOcrConfig.Text = "";
+            flowLayoutPanel1.Controls.Add(bOK);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
+            flowLayoutPanel1.Location = new Point(0, 291);
+            flowLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(436, 36);
+            flowLayoutPanel1.TabIndex = 90;
+            // 
+            // bOK
+            // 
+            bOK.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bOK.Location = new Point(344, 3);
+            bOK.Margin = new Padding(4, 3, 4, 3);
+            bOK.Name = "bOK";
+            bOK.Size = new Size(88, 27);
+            bOK.TabIndex = 51;
+            bOK.Text = "OK";
+            bOK.UseVisualStyleBackColor = true;
             // 
             // OcrFieldForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(436, 327);
-            ControlBox = false;
-            Controls.Add(tOcrConfig);
-            Controls.Add(label3);
+            Controls.Add(ocrConfig);
+            Controls.Add(flowLayoutPanel1);
             Margin = new Padding(4, 3, 4, 3);
             MinimizeBox = false;
             Name = "OcrFieldForm";
             Text = "Scanned Document Settings";
+            flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Label label3;
-        private RichTextBox tOcrConfig;
+        private FlowLayoutPanel flowLayoutPanel1;
+        private Button bOK;
+        private JsonControl ocrConfig;
     }
 }

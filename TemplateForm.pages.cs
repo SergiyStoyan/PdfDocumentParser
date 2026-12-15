@@ -27,7 +27,7 @@ namespace Cliver.PdfDocumentParser
             {
                 //pages.Clear();
                 pages.ActiveTemplate = GetTemplateFromUI(false);
-                highlightScanSettings(pages.ActiveTemplate);
+                highlightOcrSettings(pages.ActiveTemplate);
                 showPage(currentPageI);
             });
         }
@@ -237,7 +237,7 @@ namespace Cliver.PdfDocumentParser
                             {
                                 List<Ocr.CharBox> cbs;
                                 if (of.SingleFieldFromFieldImage ?? pages.ActiveTemplate.SingleFieldFromFieldImage)
-                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, of.OcrConfig ?? pages.ActiveTemplate.OcrConfig);
+                                    cbs = Ocr.This.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateSKBitmap, r, JsonRoutines.GetUpdated(new Ocr.Config(), of.OcrConfig, pages.ActiveTemplate.OcrConfig));
                                 else
                                     cbs = Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r);
                                 if (cbs != null)
@@ -373,6 +373,10 @@ namespace Cliver.PdfDocumentParser
                     detectedImageScale.BackColor = Color.LightGreen;
                     detectedImageScale.Text = pages[pageI].DetectedImageScale.ToString();
                 }
+
+                rotationAngle.Enabled = pages.ActiveTemplate.PageRotation != Template.PageRotations.NONE;
+                rotationAngle.Text = pages[pageI].RotationAngle.ToString();
+                rotationAngle.BackColor = pages[pageI].RotationAngle == 0 ? SystemColors.Window : Color.LightGreen;
 
                 anchors.CurrentCell = null;//1-st row is autoselected
                 conditions.CurrentCell = null;//1-st row is autoselected

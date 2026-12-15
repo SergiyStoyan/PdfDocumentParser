@@ -95,6 +95,14 @@ namespace Cliver.PdfDocumentParser
 
             anchors.UserDeletedRow += delegate (object sender, DataGridViewRowEventArgs e)
             {
+                foreach (DataGridViewCell c in e.Row.Cells)
+                {
+                    if (c.Value != null && c.Value is IDisposable d)
+                    {
+                        d.Dispose();
+                        c.Value = null;
+                    }
+                }
                 onAnchorsChanged();
             };
 
@@ -390,8 +398,11 @@ namespace Cliver.PdfDocumentParser
             row.Cells["SearchRectangleMargin"].Value = a.SearchRectangleMargin < 0 ? "-" : a.SearchRectangleMargin.ToString();
 
             DataGridViewCell patternCell = row.Cells["Pattern"];
-            if (patternCell.Value != null && patternCell.Value is IDisposable)
-                ((IDisposable)patternCell.Value).Dispose();
+            if (patternCell.Value != null && patternCell.Value is IDisposable d)
+            {
+                d.Dispose();
+                patternCell.Value = null;
+            }
             if (a is Template.Anchor.CvImage || a is Template.Anchor.ImageData)
             {
                 if (!(patternCell is DataGridViewImageCell))

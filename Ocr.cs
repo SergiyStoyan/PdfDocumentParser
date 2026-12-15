@@ -12,6 +12,9 @@ using System.Drawing.Imaging;
 using RapidOcrNet;
 using SkiaSharp;
 using System.Runtime.InteropServices;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using SkiaSharp.Views.Desktop;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -38,7 +41,7 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_This == null)
-                    _This = new Ocr(Settings.Config.OcrConfig);
+                    _This = new Ocr(JsonRoutines.GetUpdated(new Config(), Settings.Config.OcrConfig));
                 return _This;
             }
         }
@@ -55,170 +58,270 @@ namespace Cliver.PdfDocumentParser
             if (config == null)
                 throw new Exception($"{nameof(Config)} is not set!");
 
-            this.config = config;
+            defaultConfig = config;
             engine = new RapidOcr();
             engine.InitModels();
         }
         RapidOcrNet.RapidOcr engine = null;
-        Config config;
+        Config defaultConfig { get; }
         public class Config
         {
-            public RapidOcrOptions RapidOcrOptions = RapidOcrOptions.Default with
-            {
-                // 1. Prevent downscaling of 300 DPI pages (default 1024 shrinks A4/Letter pages by >50%)
-                ImgResize = 2560, // Or set to 0 to disable long-side downscaling completely
+            public RapidOcrOptions RapidOcrOptions = RapidOcrOptions.Default;
+            //    with
+            //{
+            //    // 1. Prevent downscaling of 300 DPI pages (default 1024 shrinks A4/Letter pages by >50%)
+            //    ImgResize = 2560, // Or set to 0 to disable long-side downscaling completely
 
-                // 2. Slightly expand the detected text box so the right-hand tail of '&' isn't clipped
-                UnClipRatio = 1.8f, // Default is 1.6f; wider box preserves character ascenders/tails
+            //    // 2. Slightly expand the detected text box so the right-hand tail of '&' isn't clipped
+            //    UnClipRatio = 1.8f, // Default is 1.6f; wider box preserves character ascenders/tails
 
-                // 3. Preserve aspect ratio during orientation check so glyphs aren't squished horizontally
-                ClsPreserveAspectRatio = true
-            };
+            //    // 3. Preserve aspect ratio during orientation check so glyphs aren't squished horizontally
+            //    ClsPreserveAspectRatio = true
+            //};
         }
 
         public static SKBitmap GetSKBitmap(Bitmap b)
         {
-            var imageInfo = new SKImageInfo(
-                b.Width,
-                b.Height,
-                SKColorType.Bgra8888,
-                SKAlphaType.Premul,
-                SKColorSpace.CreateSrgb());
-            var skBitmap = new SKBitmap(imageInfo);
-            // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
-            BitmapData bmpData = b.LockBits(
-                new Rectangle(0, 0, b.Width, b.Height),
-                ImageLockMode.ReadOnly,
-                PixelFormat.Format32bppPArgb);
-            try
-            {
-                IntPtr srcBase = bmpData.Scan0;
-                IntPtr dstBase = skBitmap.GetPixels();
-                int dstRowBytes = skBitmap.RowBytes;
-                int copyBytesPerRow = b.Width * 4;
-                byte[] rowBuffer = new byte[copyBytesPerRow];
-
-                for (int y = 0; y < b.Height; y++)
-                {
-                    IntPtr srcRow = srcBase + (y * bmpData.Stride);
-                    IntPtr dstRow = dstBase + (y * dstRowBytes);
-                    Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
-                    Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
-                }
-            }
-            finally
-            {
-                b.UnlockBits(bmpData);
-            }
-            return skBitmap;
+            return b.ToSKBitmap();
         }
 
-        //public enum CombinationMode
+        //public static SKBitmap GetSKBitmap(Bitmap b)//works well but the built-in method seems to be more effective
+        //{
+        //    var imageInfo = new SKImageInfo(
+        //        b.Width,
+        //        b.Height,
+        //        SKColorType.Bgra8888,
+        //        SKAlphaType.Premul,
+        //        SKColorSpace.CreateSrgb());
+        //    var skBitmap = new SKBitmap(imageInfo);
+        //    // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
+        //    BitmapData bmpData = b.LockBits(
+        //        new Rectangle(0, 0, b.Width, b.Height),
+        //        ImageLockMode.ReadOnly,
+        //        PixelFormat.Format32bppPArgb);
+        //    try
         //    {
-        //    ExceptionOnMissingField,
-        //    SetMissingFieldWithDefault
+        //        IntPtr srcBase = bmpData.Scan0;
+        //        IntPtr dstBase = skBitmap.GetPixels();
+        //        int dstRowBytes = skBitmap.RowBytes;
+        //        int copyBytesPerRow = b.Width * 4;
+        //        byte[] rowBuffer = new byte[copyBytesPerRow];
+
+        //        for (int y = 0; y < b.Height; y++)
+        //        {
+        //            IntPtr srcRow = srcBase + (y * bmpData.Stride);
+        //            IntPtr dstRow = dstBase + (y * dstRowBytes);
+        //            Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
+        //            Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        b.UnlockBits(bmpData);
+        //    }
+        //    return skBitmap;
         //}
-        public static void SetCombined<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
-        {
-            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
-            foreach (var fi in ns2fi.Values)
-            {
-                var v = getValue(fi, os);
-                //if (v == null)
-                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
-                //        throw new Exception($"Field {fi.Name} is not set");
-                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
-            }
 
-            object getValue(System.Reflection.FieldInfo fi, object[] os)
-            {
-                foreach (var o in os)
-                {
-                    var v = fi.GetValue(o);
-                    if (v != null)
-                        return v;
-                }
-                return null;
-            }
-        }
-        public static void GetSingular<T>(/*CombinationMode combinationMode, */ T t, params object[] os)
-        {
-            var ns2fi = ReflectionRoutines.GetFieldInfos(os[0]);
-            foreach (var fi in ns2fi.Values)
-            {
-                var v = getValue(fi, os);
-                //if (v == null)
-                //    if (combinationMode == CombinationMode.ExceptionOnMissingField)
-                //        throw new Exception($"Field {fi.Name} is not set");
-                fi.SetValue(t, v ?? fi.FieldType.GetDefault());
-            }
+        public const double MinimalRotationAngle = 0.15;
 
-            object getValue(System.Reflection.FieldInfo fi, object[] os)
+        /// <summary>
+        /// (!)The source Bitmap is disposed.
+        /// </summary>
+        /// <param name="b"></param>
+        /// <param name="angleDegrees"></param>
+        public static void RotateImage(ref Bitmap b, double angleDegrees, Color? fillColor = null)
+        {
+            if (Math.Abs(angleDegrees) < MinimalRotationAngle)
+                return;
+            Color bg = fillColor ?? Color.Transparent;
+            double rad = angleDegrees * Math.PI / 180.0;
+            double cos = Math.Abs(Math.Cos(rad));
+            double sin = Math.Abs(Math.Sin(rad));
+            int newWidth = (int)Math.Ceiling(b.Width * cos + b.Height * sin);
+            int newHeight = (int)Math.Ceiling(b.Width * sin + b.Height * cos);
+            // Use 32bppArgb so Graphics.FromImage works even if the source was an indexed format (e.g., 1bpp/8bpp)
+            var b2 = new Bitmap(newWidth, newHeight, PixelFormat.Format32bppArgb);
+            b2.SetResolution(b.HorizontalResolution, b.VerticalResolution);
+            using (Graphics g = Graphics.FromImage(b2))
             {
-                foreach (var o in os)
-                {
-                    var v = fi.GetValue(o);
-                    if (v != null)
-                        return v;
-                }
-                return null;
+                g.Clear(bg); // Paints all four empty corner triangles with the chosen/sampled color
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.SmoothingMode = SmoothingMode.HighQuality;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.TranslateTransform(newWidth / 2f, newHeight / 2f);
+                g.RotateTransform((float)angleDegrees);
+                g.TranslateTransform(-b.Width / 2f, -b.Height / 2f);
+                g.DrawImage(b, new Rectangle(0, 0, b.Width, b.Height));
             }
+            b.Dispose();
+            b = b2;
         }
 
-        public int DetectOrientationAngle(SKBitmap bitmap)
+        public void StraightenImage(ref SKBitmap b, out double angleDegrees, Config config = null)
         {
-            var options = RapidOcrOptions.Default with
+            var options = (config?.RapidOcrOptions ?? defaultConfig.RapidOcrOptions) with
             {
-                DoAngle = true,
-                MostAngle = true, // Use majority vote across all lines on the page
-                ClsThresh = 0.7f  // Lower threshold slightly if 180° flips are being missed
+                ImgResize = 2048,
+                DoAngle = true,                  // Must be explicitly true so the cls model runs
+                MostAngle = true,                // Majority vote across all text lines on the page
+                ClsPreserveAspectRatio = true,   // Required by PP-OCRv5 cls model (letterbox pad instead of stretch)
+                ClsThresh = 0.65f                // Lower from 0.9f so 180° detections actually trigger
             };
-            OcrResult result = engine.Detect(bitmap, options);
-            if (result.TextBlocks.Length == 0)
-                return 0;
-            // Count how many text boxes are vertical (height > width)
-            int verticalBoxes = result.TextBlocks.Count(b =>
-            {
-                float width = Math.Abs(b.BoxPoints[1].X - b.BoxPoints[0].X);
-                float height = Math.Abs(b.BoxPoints[2].Y - b.BoxPoints[0].Y);
-                return height > width * 1.2f;
-            });
-            bool isSideways = verticalBoxes > result.TextBlocks.Length / 2;
-            if (!isSideways)
-            {
-                // AngleIndex == 1 means the 0/180 classifier flipped it 180 degrees
-                bool isUpsideDown = result.TextBlocks.Count(b => b.AngleIndex == 1) > result.TextBlocks.Length / 2;
-                return isUpsideDown ? 180 : 0;
-            }
-            // Rotate 90 degrees clockwise and check if it is now upright (0) or upside-down (180)
-            using var rotated90 = GetRotated(bitmap, 90);
-            OcrResult rotatedResult = engine.Detect(rotated90, options);
-            bool isRotatedUpsideDown = rotatedResult.TextBlocks.Count(b => b.AngleIndex == 1) > rotatedResult.TextBlocks.Length / 2;
-            return isRotatedUpsideDown ? 270 : 90;
+            OcrResult or = engine.Detect(b, options);
+            // 2. Calculate total correction angle (90°/180°/270° + fine 1°-5° skew)
+            angleDegrees = getRotationAngle(or);
+            RotateImage(ref b, angleDegrees);
         }
 
-        public static SKBitmap GetRotated(SKBitmap source, int angle)
+        public static void RotateImage(ref SKBitmap b, double angleDegrees)
         {
-            // Normalize angle to 0, 90, 180, or 270
-            angle = ((angle % 360) + 360) % 360;
-            if (angle == 0)
-                return source.Copy();
-            // Swap width and height if rotating 90 or 270 degrees
-            bool swapDimensions = angle == 90 || angle == 270;
-            int newWidth = swapDimensions ? source.Height : source.Width;
-            int newHeight = swapDimensions ? source.Width : source.Height;
-            var rotated = new SKBitmap(newWidth, newHeight, source.ColorType, source.AlphaType);
-            using (var canvas = new SKCanvas(rotated))
+            if (Math.Abs(angleDegrees) < MinimalRotationAngle)
+                return;
+            var (newWidth, newHeight) = getRotatedDimensions(b.Width, b.Height, angleDegrees);
+            var b2 = new SKBitmap(newWidth, newHeight, b.ColorType, b.AlphaType);
+            using (var canvas = new SKCanvas(b2))
             {
-                // Move origin to the center of the new canvas, rotate, and shift back
+                canvas.Clear(SKColors.White);
                 canvas.Translate(newWidth / 2f, newHeight / 2f);
-                canvas.RotateDegrees(angle);
-                canvas.Translate(-source.Width / 2f, -source.Height / 2f);
+                canvas.RotateDegrees((float)angleDegrees);
+                canvas.Translate(-b.Width / 2f, -b.Height / 2f);
 
-                canvas.DrawBitmap(source, 0, 0, SKSamplingOptions.Default);
-                canvas.Flush();
+                using var image = SKImage.FromBitmap(b);
+                using var paint = new SKPaint { IsAntialias = true };
+                canvas.DrawImage(image, 0, 0, new SKSamplingOptions(SKCubicResampler.Mitchell), paint);
             }
-            return rotated;
+            b.Dispose();
+            b = b2;
+        }
+
+        private static (int Width, int Height) getRotatedDimensions(int width, int height, double angleDegrees)
+        {
+            double rad = angleDegrees * Math.PI / 180.0;
+            double cos = Math.Abs(Math.Cos(rad));
+            double sin = Math.Abs(Math.Sin(rad));
+
+            int newWidth = (int)Math.Ceiling(width * cos + height * sin);
+            int newHeight = (int)Math.Ceiling(width * sin + height * cos);
+            return (newWidth, newHeight);
+        }
+
+        //static double getRotationAngle(OcrResult result)//good bulletproof method but a simpler one is used
+        //{
+        //    if (result.TextBlocks == null || result.TextBlocks.Length == 0)
+        //        return 0;
+
+        //    int verticalBoxes = 0;
+        //    int flippedBoxes = 0;
+
+        //    foreach (var block in result.TextBlocks)
+        //    {
+        //        var p = block.BoxPoints;
+        //        double width = Math.Sqrt(Math.Pow(p[1].X - p[0].X, 2) + Math.Pow(p[1].Y - p[0].Y, 2));
+        //        double height = Math.Sqrt(Math.Pow(p[3].X - p[0].X, 2) + Math.Pow(p[3].Y - p[0].Y, 2));
+
+        //        if (height > width * 1.2)
+        //            verticalBoxes++;
+
+        //        // Trigger flip if cls detected 180° OR if recognition confidence is low (upside-down text)
+        //        float avgCharScore = (block.CharScores != null && block.CharScores.Length > 0)
+        //            ? block.CharScores.Average()
+        //            : 1.0f;
+
+        //        if (block.AngleIndex == 1 || avgCharScore < 0.75f)
+        //            flippedBoxes++;
+        //    }
+
+        //    bool isSideways = verticalBoxes > result.TextBlocks.Length / 2.0;
+        //    bool isFlipped180 = flippedBoxes > result.TextBlocks.Length / 2.0;
+
+        //    // Note: (true, false) MUST be +90 (clockwise) to fix a -90° (CCW) page!
+        //    double coarseAngle = (isSideways, isFlipped180) switch
+        //    {
+        //        (false, false) => 0,     // Upright
+        //        (true, false) => 90,    // Page is -90° (CCW) -> rotate +90° (CW) to fix
+        //        (false, true) => 180,   // Page is 180° -> rotate 180° to fix
+        //        (true, true) => -90    // Page is +90° (CW) -> rotate -90° (CCW) to fix
+        //    };
+
+        //    var skewAngles = new List<double>();
+        //    foreach (var block in result.TextBlocks)
+        //    {
+        //        var p = block.BoxPoints;
+        //        double dx = isSideways ? (p[3].X - p[0].X) : (p[1].X - p[0].X);
+        //        double dy = isSideways ? (p[3].Y - p[0].Y) : (p[1].Y - p[0].Y);
+
+        //        if (Math.Sqrt(dx * dx + dy * dy) < 80) continue;
+
+        //        double angleDeg = Math.Atan2(dy, dx) * (180.0 / Math.PI);
+        //        while (angleDeg > 45) angleDeg -= 90;
+        //        while (angleDeg < -45) angleDeg += 90;
+
+        //        skewAngles.Add(angleDeg);
+        //    }
+
+        //    double fineSkew = 0;
+        //    if (skewAngles.Count > 0)
+        //    {
+        //        skewAngles.Sort();
+        //        fineSkew = skewAngles[skewAngles.Count / 2];
+        //    }
+
+        //    return coarseAngle - fineSkew;
+        //}
+
+        static double getRotationAngle(OcrResult result)
+        {
+            if (result.TextBlocks == null || result.TextBlocks.Length == 0)
+                return 0;
+
+            int verticalBoxes = 0;
+            int flippedBoxes = 0;
+
+            foreach (var block in result.TextBlocks)
+            {
+                var p = block.BoxPoints;
+                double width = double.Hypot(p[1].X - p[0].X, p[1].Y - p[0].Y);
+                double height = double.Hypot(p[3].X - p[0].X, p[3].Y - p[0].Y);
+
+                if (height > width * 1.2) verticalBoxes++;
+                if (block.AngleIndex == 1) flippedBoxes++;
+            }
+
+            bool isSideways = verticalBoxes > result.TextBlocks.Length / 2.0;
+            bool isFlipped180 = flippedBoxes > result.TextBlocks.Length / 2.0;
+
+            double coarseAngle = (isSideways, isFlipped180) switch
+            {
+                (false, false) => 0,     // 0° page   -> AngleIndex=0 -> rotate   0°
+                (true, false) => 90,    // -90° page -> AngleIndex=0 -> rotate +90° (CW) to upright
+                (false, true) => 180,   // 180° page -> AngleIndex=1 -> rotate 180° to upright
+                (true, true) => -90    // +90° page -> AngleIndex=1 -> rotate -90° (CCW) to upright
+            };
+
+            var skewAngles = new List<double>();
+            foreach (var block in result.TextBlocks)
+            {
+                var p = block.BoxPoints;
+                double dx = isSideways ? (p[3].X - p[0].X) : (p[1].X - p[0].X);
+                double dy = isSideways ? (p[3].Y - p[0].Y) : (p[1].Y - p[0].Y);
+
+                if (double.Hypot(dx, dy) < 80) continue;
+
+                double angleDeg = Math.Atan2(dy, dx) * (180.0 / Math.PI);
+                while (angleDeg > 45) angleDeg -= 90;
+                while (angleDeg < -45) angleDeg += 90;
+
+                skewAngles.Add(angleDeg);
+            }
+
+            double fineSkew = 0;
+            if (skewAngles.Count > 0)
+            {
+                skewAngles.Sort();
+                fineSkew = skewAngles[skewAngles.Count / 2];
+            }
+
+            return coarseAngle - fineSkew;
         }
 
         public List<CharBox> GetCharBoxsSurroundedByRectangle(SKBitmap b, RectangleF r, Config config)
@@ -252,10 +355,17 @@ namespace Cliver.PdfDocumentParser
 
         public List<CharBox> GetCharBoxs(SKBitmap b, Config config)
         {
+            OcrResult or = null;
+            if (b != null)
+                or = engine.Detect(b, config?.RapidOcrOptions ?? defaultConfig.RapidOcrOptions);
+            return getCharBoxs(or);
+        }
+
+        List<CharBox> getCharBoxs(OcrResult or)
+        {
             List<CharBox> cbs = new List<CharBox>();
-            if (b == null)
+            if (or == null)
                 return cbs;
-            var or = engine.Detect(b, config?.RapidOcrOptions ?? this.config.RapidOcrOptions);
             foreach (var t in or.TextBlocks)
             {
                 if (t.WordResults != null)
@@ -320,34 +430,5 @@ namespace Cliver.PdfDocumentParser
         {
             return cbs.Where(a => /*selectedR.IntersectsWith(a.R) || */r.Contains(a.R)).ToList();
         }
-
-        //public Bitmap CardinalDeskew(Bitmap b)//!!!debug
-        //{
-        //    Bitmap b2 = new Bitmap(b.Width, b.Height);
-        //    using (Graphics g = Graphics.FromImage(b2))
-        //    {
-        //        Tesseract.Page page = getPage(b);
-        //        Tesseract.PixToBitmapConverter c = new PixToBitmapConverter();
-        //        using (var i = page.GetIterator())
-        //        {
-        //            do
-        //            {
-        //                string t = i.GetText(PageIteratorLevel.Block);
-
-        //                Pix p = i.GetImage(PageIteratorLevel.Block, 0, out int x, out int y).Deskew(out Scew scew);
-        //              //p=  p.Rotate(scew.Angle, RotationMethod.AreaMap);
-        //                Bitmap b_ = c.Convert(p);
-        //                //System.Drawing.Imaging.BitmapData bd = b2.LockBits(new Rectangle(0, 0, w, h), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-        //                 //   System.Runtime.InteropServices.Marshal.Copy(bd.Scan0, rawImageData, 0, w * h);
-        //                 //bitmap.UnlockBits(bd);                        
-        //                    g.DrawImage(b_, x, y);                 
-
-        //                //string t3 = i.GetText(PageIteratorLevel.Para);
-        //            } while (i.Next(PageIteratorLevel.Block));
-        //        }
-        //    }
-        //    b.Dispose();
-        //    return b2;
-        //}
     }
 }

@@ -28,26 +28,33 @@
         /// </summary>
         private void InitializeComponent()
         {
+            bOcrConfig = new Button();
             gOcr = new GroupBox();
-            OcrConfig = new RichTextBox();
             AdjustLineBorders = new CheckBox();
-            label19 = new Label();
             ColumnCellFromCellImage = new CheckBox();
             SingleFieldFromFieldImage = new CheckBox();
-            panel1 = new Panel();
             SpecialOcrSettings = new CheckBox();
             ColumnOfTable = new ComboBox();
             label1 = new Label();
             Value = new RichTextBox();
+            panel1 = new Panel();
             gOcr.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
+            // bOcrConfig
+            // 
+            bOcrConfig.Location = new Point(192, 38);
+            bOcrConfig.Name = "bOcrConfig";
+            bOcrConfig.Size = new Size(88, 23);
+            bOcrConfig.TabIndex = 145;
+            bOcrConfig.Text = "OCR Config";
+            bOcrConfig.UseVisualStyleBackColor = true;
+            // 
             // gOcr
             // 
-            gOcr.Controls.Add(OcrConfig);
+            gOcr.Controls.Add(bOcrConfig);
             gOcr.Controls.Add(AdjustLineBorders);
-            gOcr.Controls.Add(label19);
             gOcr.Controls.Add(ColumnCellFromCellImage);
             gOcr.Controls.Add(SingleFieldFromFieldImage);
             gOcr.Dock = DockStyle.Top;
@@ -55,21 +62,10 @@
             gOcr.Margin = new Padding(4, 3, 4, 3);
             gOcr.Name = "gOcr";
             gOcr.Padding = new Padding(4, 3, 4, 3);
-            gOcr.Size = new Size(312, 129);
+            gOcr.Size = new Size(312, 66);
             gOcr.TabIndex = 17;
             gOcr.TabStop = false;
             gOcr.Text = "OCR";
-            // 
-            // OcrConfig
-            // 
-            OcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            OcrConfig.Location = new Point(0, 59);
-            OcrConfig.Margin = new Padding(4, 3, 4, 3);
-            OcrConfig.Name = "OcrConfig";
-            OcrConfig.Size = new Size(311, 70);
-            OcrConfig.TabIndex = 144;
-            OcrConfig.Text = "";
-            OcrConfig.WordWrap = false;
             // 
             // AdjustLineBorders
             // 
@@ -81,16 +77,6 @@
             AdjustLineBorders.TabIndex = 143;
             AdjustLineBorders.Text = "Adjust Line Borders";
             AdjustLineBorders.UseVisualStyleBackColor = true;
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Location = new Point(229, 41);
-            label19.Margin = new Padding(4, 0, 4, 0);
-            label19.Name = "label19";
-            label19.Size = new Size(73, 15);
-            label19.TabIndex = 108;
-            label19.Text = "OCR Config:";
             // 
             // ColumnCellFromCellImage
             // 
@@ -114,24 +100,12 @@
             SingleFieldFromFieldImage.Text = "Single Field By Its Image";
             SingleFieldFromFieldImage.UseVisualStyleBackColor = true;
             // 
-            // panel1
-            // 
-            panel1.Controls.Add(SpecialOcrSettings);
-            panel1.Controls.Add(ColumnOfTable);
-            panel1.Controls.Add(label1);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Margin = new Padding(4, 3, 4, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(312, 33);
-            panel1.TabIndex = 16;
-            // 
             // SpecialOcrSettings
             // 
             SpecialOcrSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             SpecialOcrSettings.Appearance = Appearance.Button;
             SpecialOcrSettings.AutoSize = true;
-            SpecialOcrSettings.Location = new Point(267, 2);
+            SpecialOcrSettings.Location = new Point(268, 2);
             SpecialOcrSettings.Margin = new Padding(4, 3, 4, 3);
             SpecialOcrSettings.Name = "SpecialOcrSettings";
             SpecialOcrSettings.Size = new Size(41, 25);
@@ -148,7 +122,7 @@
             ColumnOfTable.Margin = new Padding(4, 3, 4, 3);
             ColumnOfTable.MinimumSize = new Size(34, 0);
             ColumnOfTable.Name = "ColumnOfTable";
-            ColumnOfTable.Size = new Size(159, 23);
+            ColumnOfTable.Size = new Size(160, 23);
             ColumnOfTable.TabIndex = 0;
             // 
             // label1
@@ -164,20 +138,32 @@
             // Value
             // 
             Value.Dock = DockStyle.Fill;
-            Value.Location = new Point(0, 162);
+            Value.Location = new Point(0, 33);
             Value.Margin = new Padding(4, 3, 4, 3);
             Value.Name = "Value";
-            Value.Size = new Size(312, 162);
+            Value.Size = new Size(312, 291);
             Value.TabIndex = 18;
             Value.Text = "";
             Value.WordWrap = false;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(SpecialOcrSettings);
+            panel1.Controls.Add(ColumnOfTable);
+            panel1.Controls.Add(label1);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(4, 3, 4, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(312, 33);
+            panel1.TabIndex = 16;
             // 
             // FieldOcrCharBoxsControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(Value);
             Controls.Add(gOcr);
+            Controls.Add(Value);
             Controls.Add(panel1);
             MinimumSize = new Size(233, 115);
             Name = "FieldOcrCharBoxsControl";
@@ -192,16 +178,15 @@
 
         #endregion
 
+        private Button bOcrConfig;
         private GroupBox gOcr;
-        private RichTextBox OcrConfig;
         private CheckBox AdjustLineBorders;
-        private Label label19;
         private CheckBox ColumnCellFromCellImage;
         private CheckBox SingleFieldFromFieldImage;
-        private Panel panel1;
         private CheckBox SpecialOcrSettings;
         private ComboBox ColumnOfTable;
         private Label label1;
         private RichTextBox Value;
+        private Panel panel1;
     }
 }

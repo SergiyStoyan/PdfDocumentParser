@@ -34,9 +34,18 @@ namespace Cliver.PdfDocumentParser
                 SetUI(template, true);
             };
 
-            PageRotation.SelectedIndexChanged += delegate { changed = true; };
+            PageRotation.SelectedIndexChanged += delegate
+            {
+                changed = true;
+                if (PageRotation.SelectedIndex == (int)Template.PageRotations.AutoDetection)
+                    Deskew.Checked = Deskew.Enabled = false;
+                else
+                    Deskew.Enabled = true;
+            };
             ScalingAnchor.SelectedIndexChanged += delegate { changed = true; };
             bitmapPreprocessorClassDefinition.SetHighlighting("C#");
+            bitmapPreprocessorClassDefinition.SyntaxHighlighting = "C#";
+            bitmapPreprocessorClassDefinition.FoldingStrategy = "C#";
             bitmapPreprocessorClassDefinition.TextChanged += delegate { changed = true; };
             bitmapPreprocessorClassDefinition.Enter += delegate
             {
@@ -73,8 +82,8 @@ namespace Cliver.PdfDocumentParser
         //}
 
         internal void SetUI(Template t, bool updateSharedValuesOnly)
-        {
-            Text = "Scanned image preparation for '" + t.Name + "'";
+        { 
+            Text = "Image preprocessing for '" + t.Name + "'";
             if (!updateSharedValuesOnly)
             {
                 PageRotation.SelectedIndex = (int)t.PageRotation;
@@ -208,13 +217,9 @@ namespace Cliver.PdfDocumentParser
 
         private void bApply_Click(object sender, EventArgs e)
         {
-            if (applyTemplate())
-                Close();
-        }
-
-        private void defaults_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
+            applyTemplate();
+            //if (applyTemplate())
+            //    Close();
         }
 
         private void DeskewMarginColor_Click(object sender, EventArgs e)

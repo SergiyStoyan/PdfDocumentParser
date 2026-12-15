@@ -10,6 +10,7 @@ using System.Linq;
 using System.Windows.Forms;
 using System.IO;
 using System.Text.RegularExpressions;
+using iText.Kernel.Font;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -52,12 +53,18 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        void highlightScanSettings(Template t)
+        void highlightOcrSettings(Template t)
         {
-            if (t.Deskew != null)
+            if (t.UsesOCR())
+            {
                 bScannedDocumentSettings.BackColor = Color.Beige;
+                bOcrConfig.BackColor = Color.Beige;
+            }
             else
+            {
                 bScannedDocumentSettings.UseVisualStyleBackColor = true;
+                bOcrConfig.UseVisualStyleBackColor = true;
+            }
             detectedImageScale.Enabled = t.ScalingAnchorId > 0;
         }
 
@@ -76,7 +83,9 @@ namespace Cliver.PdfDocumentParser
                 textAutoInsertSpace_Threshold.Value = (decimal)t.TextAutoInsertSpace.Threshold;
                 textAutoInsertSpace_IgnoreSourceSpaces.Checked = t.TextAutoInsertSpace.IgnoreSourceSpaces;
 
-                ocrTemplateForm.OcrConfig = t.OcrConfig;
+                ocrTemplateForm.SetScopedValue(t.OcrConfig, Settings.Config.OcrConfig);
+                //pageRotation.SelectedIndex = (int)t.PageRotation;
+
                 AdjustLineBorders.Checked = t.AdjustLineBorders;
                 SingleFieldFromFieldImage.Checked = t.SingleFieldFromFieldImage;
                 ColumnCellFromCellImage.Checked = t.ColumnCellFromCellImage;
@@ -91,8 +100,8 @@ namespace Cliver.PdfDocumentParser
                 cOcr_CheckedChanged(null, null);
                 LinePaddingY.Value = t.LinePaddingY;
 
-                bitmapPreparationForm.SetUI(t, false);
-                highlightScanSettings(t);
+                imagePreprocessorForm.SetUI(t, false);
+                highlightOcrSettings(t);
 
                 anchors.Rows.Clear();
                 if (t.Anchors != null)
@@ -200,7 +209,7 @@ namespace Cliver.PdfDocumentParser
                 pages[currentPageI].PdfCharBoxs,
                 new TextAutoInsertSpace { Threshold = (float)textAutoInsertSpace_Threshold.Value, IgnoreSourceSpaces = textAutoInsertSpace_IgnoreSourceSpaces.Checked /*, Representative//default*/},
                 new CharFilter { MinWidth = (float)CharSizeFilterMinWidth.Value, MaxWidth = (float)CharSizeFilterMaxWidth.Value, MinHeight = (float)CharSizeFilterMinHeight.Value, MaxHeight = (float)CharSizeFilterMaxHeight.Value },
-                out List<(int start, int length, iTextSharp.text.pdf.DocumentFont font)> fonts
+                out List<(int start, int length, PdfFont font)> fonts
             );
             TextForm tf = new TextForm("Pdf Entity Text", t, false, fonts);
             tf.ShowDialog();
@@ -290,7 +299,9 @@ namespace Cliver.PdfDocumentParser
                 //Representative//default
             };
 
-            t.OcrConfig = ocrTemplateForm.OcrConfig;
+            t.OcrConfig = ocrTemplateForm.GetLeafScopeValue();
+            //t.PageRotation = (Template.PageRotations)pageRotation.SelectedIndex;
+
             t.AdjustLineBorders = AdjustLineBorders.Checked;
             t.SingleFieldFromFieldImage = SingleFieldFromFieldImage.Checked;
             t.ColumnCellFromCellImage = ColumnCellFromCellImage.Checked;
@@ -299,7 +310,7 @@ namespace Cliver.PdfDocumentParser
             if (LinePaddingY.Value > 0)
                 t.LinePaddingY = (int)LinePaddingY.Value;
 
-            bitmapPreparationForm.SetTemplate(t);
+            imagePreprocessorForm.SetTemplate(t);
 
             bool? removeNotLinkedAnchors = null;
             List<int> conditionAnchorIds = null;

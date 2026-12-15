@@ -14,7 +14,7 @@ namespace Cliver.PdfDocumentParser
 {
     public abstract class BitmapPreprocessor
     {
-        public abstract Bitmap GetProcessed(Bitmap bitmap);
+        public abstract void GetProcessed(ref Bitmap bitmap);
 
         public static Type CompileBitmapPreprocessorType(string bitmapPreprocessorClassDefinition)
         {

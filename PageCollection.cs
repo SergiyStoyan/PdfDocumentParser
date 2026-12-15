@@ -4,8 +4,9 @@
 //        http://www.cliversoft.com
 //********************************************************************************************
 
-using System.Reflection.Metadata;
-using iTextSharp.text.pdf;
+using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Canvas.Parser;
+using iText.Kernel.Pdf.Canvas.Parser.Listener;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -17,11 +18,9 @@ namespace Cliver.PdfDocumentParser
         public PageCollection(string pdfFile, bool cacheDisposableFieldValues = false) : base()
         {
             PdfFile = pdfFile;
-            CacheDisposableFieldValues = cacheDisposableFieldValues;
-
-            PdfReader.unethicalreading = true;
-            PdfReader = new PdfReader(pdfFile);
-            TotalCount = PdfReader.NumberOfPages;
+            CacheDisposableFieldValues = cacheDisposableFieldValues;            
+            PdfDocument = new PdfDocument(new PdfReader(pdfFile));
+            TotalCount = PdfDocument.GetNumberOfPages();
             getValue = (int pageI) => { return new Page(this, pageI); };
         }
 
@@ -31,14 +30,14 @@ namespace Cliver.PdfDocumentParser
         /// </summary>
         public readonly bool CacheDisposableFieldValues = false;
         public readonly string PdfFile;
-        public readonly PdfReader PdfReader;
+        public readonly PdfDocument PdfDocument;
         public readonly int TotalCount;
 
         public override void Dispose()
         {
             lock (this)
             {
-                PdfReader?.Dispose();
+                PdfDocument?.Close();
                 base.Dispose();
             }
         }

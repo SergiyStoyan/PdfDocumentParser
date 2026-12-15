@@ -8,12 +8,15 @@ using System.Linq;
 using System.Text;
 using System.Collections.Generic;
 using System.IO;
-using iTextSharp.text;
-using iTextSharp.text.pdf;
-using iTextSharp.text.pdf.parser;
-using System.Diagnostics;
 using PDFtoImage;
 using SkiaSharp;
+using SkiaSharp.Views.Desktop;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Canvas.Parser;
+using iText.Kernel.Pdf.Canvas.Parser.Data;
+using iText.Kernel.Pdf.Canvas.Parser.Listener;
+using iText.Kernel.Font;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -22,7 +25,13 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public static partial class Pdf
     {
-        static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution, bool byFile = false)
+        static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution)
+        {
+            using SKBitmap skBitmap = RenderSKBitmap(pdfFile, pageI, resolution);
+            return skBitmap.ToBitmap();
+        }
+
+        static public SKBitmap RenderSKBitmap(string pdfFile, int pageI, int resolution)
         {
             var options = new RenderOptions(Dpi: resolution)
             {
@@ -30,67 +39,171 @@ namespace Cliver.PdfDocumentParser
                 WithAnnotations = true
             };
             using var pdfStream = File.OpenRead(pdfFile);
-            using SKBitmap skBitmap = Conversion.ToImage(pdfStream, page: pageI - 1/*0-based*/, options: options);
-            using var imageStream = new MemoryStream();
-            skBitmap.Encode(imageStream, SKEncodedImageFormat.Png, 100);
-            imageStream.Position = 0;
-            using var tempBitmap = new Bitmap(imageStream);
-            return new Bitmap(tempBitmap);
+            return Conversion.ToImage(pdfStream, page: pageI - 1/*0-based*/, options: options);
         }
 
-        //public static System.Drawing.Size GetPageSize(PdfReader pdfReader, int pageI)
-        //{
-        //    iTextSharp.text.Rectangle r = pdfReader.GetPageSize(pageI);
-        //    return new System.Drawing.Size((int)r.Width, (int)r.Height);
-        //}
-     
-        static public List<CharBox> GetCharBoxsFromPage(PdfReader pdfReader, int pageI, bool removeDuplicates)
+        static public List<CharBox> GetCharBoxsFromPage(PdfDocument pdfDocument, int pageI, bool removeDuplicates)
         {
-            var r = pdfReader.GetPageSize(pageI);
-            CharBoxExtractionStrategy s = new CharBoxExtractionStrategy(new System.Drawing.RectangleF(r.Left, r.Bottom, r.Width, r.Height));
-            PdfTextExtractor.GetTextFromPage(pdfReader, pageI, s);
+            var page = pdfDocument.GetPage(pageI);
+            iText.Kernel.Geom.Rectangle r = page.GetPageSize();
+            var pageSize = new RectangleF(r.GetX(), r.GetY(), r.GetWidth(), r.GetHeight());
+            var listener = new CharBoxExtractionListener(CharBoxExtractionListener.Modes.Legacy, pageSize);
+            var processor = new PdfCanvasProcessor(listener);
+            processor.ProcessPageContent(page);
+            var cbs = listener.CharBoxs;
             if (removeDuplicates)
-                s.CharBoxs = RemoveDuplicates(s.CharBoxs);
-            return s.CharBoxs;
+                cbs = RemoveDuplicates(cbs);
+            return cbs;
         }
-        public class CharBoxExtractionStrategy : LocationTextExtractionStrategy
+
+        public sealed class CharBoxExtractionListener : IEventListener
         {
-            public CharBoxExtractionStrategy(System.Drawing.RectangleF pageSize) : base()
+            private static readonly ICollection<EventType> SupportedEvents = [EventType.RENDER_TEXT];
+            private readonly RectangleF pageSize;
+
+            public List<CharBox> CharBoxs { get; } = [];
+
+            public enum Modes
+            {
+                Legacy,
+                Standard,
+                Tightest,
+            }
+
+            public CharBoxExtractionListener(Modes mode, RectangleF pageSize)
             {
                 this.pageSize = pageSize;
-            }
-            System.Drawing.RectangleF pageSize;
-
-            public List<CharBox> CharBoxs = new List<CharBox>();
-
-            public override void RenderText(TextRenderInfo renderInfo)
-            {
-                base.RenderText(renderInfo);
-
-                //CharBoxs.Add(newCharBox(renderInfo));
-                IList<TextRenderInfo> cris = renderInfo.GetCharacterRenderInfos();
-                foreach (TextRenderInfo cri in cris)
-                    CharBoxs.Add(newCharBox(cri));
-                CharBox newCharBox(TextRenderInfo cri)
+                switch (mode)
                 {
-                    Vector baseLeft = cri.GetBaseline().GetStartPoint();
-                    Vector topRight = cri.GetAscentLine().GetEndPoint();
-                    float x = baseLeft[Vector.I1];
-                    float y = topRight[Vector.I2];
-                    return new CharBox
-                    {
-                        Char = cri.GetText(),
-                        R = new System.Drawing.RectangleF
-                        {
-                            X = x - pageSize.X,
-                            Y = pageSize.Height + pageSize.Y - y,//(!)basic positioning point is char's baseLine, not ascentLine
-                            Width = topRight[Vector.I1] - x,
-                            Height = y - baseLeft[Vector.I2],
-                        },
-                        Font = cri.GetFont()
-                    };
+                    case Modes.Legacy:
+                        getBox = getBox_Legacy;
+                        break;
+                    case Modes.Standard:
+                        getBox = getBox_Standard;
+                        break;
+                    case Modes.Tightest:
+                        getBox = getBox_Tight;
+                        break;
+                    default:
+                        throw new Exception($"Unknown option: {mode.ToString()}");
                 }
             }
+            private delegate RectangleF GetBoxFunc(TextRenderInfo cri);
+            GetBoxFunc getBox;
+
+            public ICollection<EventType> GetSupportedEvents() => SupportedEvents;
+
+            public void EventOccurred(IEventData data, EventType type)
+            {
+                var renderInfo = (TextRenderInfo)data;
+
+                foreach (TextRenderInfo cri in renderInfo.GetCharacterRenderInfos())
+                {
+                    CharBoxs.Add(new CharBox
+                    {
+                        Char = cri.GetText(),
+                        R = getBox(cri),
+                        Font = cri.GetFont()
+                    });
+                }
+            }
+
+            private RectangleF getBox_Legacy(TextRenderInfo cri)
+            {
+                Vector baseLeft = cri.GetBaseline().GetStartPoint();
+                Vector topRight = cri.GetAscentLine().GetEndPoint();
+
+                float x = baseLeft.Get(Vector.I1);
+                float y = topRight.Get(Vector.I2);
+
+                return new RectangleF(
+                        x - pageSize.X,
+                        pageSize.Height + pageSize.Y - y,
+                        topRight.Get(Vector.I1) - x,
+                        y - baseLeft.Get(Vector.I2)
+                    );
+            }
+
+            private RectangleF getBox_Standard(TextRenderInfo cri)
+            {
+                LineSegment descent = cri.GetDescentLine();
+                LineSegment ascent = cri.GetAscentLine();
+
+                Vector p1 = descent.GetStartPoint();
+                Vector p2 = descent.GetEndPoint();
+                Vector p3 = ascent.GetStartPoint();
+                Vector p4 = ascent.GetEndPoint();
+
+                float minX = Math.Min(Math.Min(p1.Get(0), p2.Get(0)), Math.Min(p3.Get(0), p4.Get(0)));
+                float maxX = Math.Max(Math.Max(p1.Get(0), p2.Get(0)), Math.Max(p3.Get(0), p4.Get(0)));
+                float minY = Math.Min(Math.Min(p1.Get(1), p2.Get(1)), Math.Min(p3.Get(1), p4.Get(1)));
+                float maxY = Math.Max(Math.Max(p1.Get(1), p2.Get(1)), Math.Max(p3.Get(1), p4.Get(1)));
+
+                return new RectangleF(
+                    minX - pageSize.X,
+                    pageSize.Height + pageSize.Y - minY,
+                    maxX - minX,
+                    maxY - minY
+                );
+            }
+
+            /// <summary>
+            /// Queries the embedded font program's glyph bounding box (GetCharBBox) and transforms
+            /// it into page user space for the tightest visual box around the actual glyph ink.
+            /// </summary>
+            private RectangleF getBox_Tight(TextRenderInfo charInfo)
+            {
+                int charCode = charInfo.GetPdfString().GetValue()[0];
+                int[] glyphBBox = charInfo.GetFont().GetFontProgram().GetCharBBox(charCode);
+
+                // Fall back to standard ascent/descent if the font lacks individual glyph metrics
+                if (glyphBBox == null || glyphBBox.Length < 4)
+                    return getBox_Standard(charInfo);
+
+                // Glyph metrics are in 1000-unit glyph space; scale to text space
+                float llx = glyphBBox[0] / 1000f;
+                float lly = glyphBBox[1] / 1000f;
+                float urx = glyphBBox[2] / 1000f;
+                float ury = glyphBBox[3] / 1000f;
+
+                // Transform the 4 corners from text space to page user space using the text matrix
+                Matrix textMatrix = charInfo.GetTextMatrix();
+                Vector[] corners =
+                {
+                    new Vector(llx, lly, 1).Cross(textMatrix),
+                    new Vector(urx, lly, 1).Cross(textMatrix),
+                    new Vector(llx, ury, 1).Cross(textMatrix),
+                    new Vector(urx, ury, 1).Cross(textMatrix)
+                };
+
+                float minX = float.MaxValue, minY = float.MaxValue;
+                float maxX = float.MinValue, maxY = float.MinValue;
+
+                foreach (Vector v in corners)
+                {
+                    minX = Math.Min(minX, v.Get(0));
+                    minY = Math.Min(minY, v.Get(1));
+                    maxX = Math.Max(maxX, v.Get(0));
+                    maxY = Math.Max(maxY, v.Get(1));
+                }
+
+                return new RectangleF(
+                    minX - pageSize.X,
+                    pageSize.Height + pageSize.Y - minY,
+                    maxX - minX,
+                    maxY - minY
+                );
+            }
+        }
+
+        public static string GetFontName(PdfFont pdfFont)
+        {
+            var fontNames = pdfFont.GetFontProgram().GetFontNames();
+            // GetFontName() returns the PostScript name (e.g., "ABCDEF+Arial-BoldMT")
+            string rawName = fontNames.GetFontName() ?? string.Empty;
+            // Strip the 6-letter subset prefix (e.g., "ABCDEF+") if present
+            int plusIndex = rawName.IndexOf('+');
+            return (plusIndex == 6) ? rawName.Substring(7) : rawName;
         }
 
         public static List<string> GetTextLinesSurroundedByRectangle(IEnumerable<CharBox> cbs, System.Drawing.RectangleF r, TextAutoInsertSpace textAutoInsertSpace)
@@ -131,11 +244,21 @@ namespace Cliver.PdfDocumentParser
         }
         public static readonly string InvisibleCharacters = " \t";
 
+        //public record FontInfo
+        //{
+        //    public string FontName;
+        //    public float FontSize;
+        //    public bool IsBold;
+        //    public bool IsItalic;
+        //    public iText.Kernel.Colors.Color FillColor;
+        //}
+
         public class CharBox : Page.CharBox
         {
             //public bool AutoInserted = false;
             //public string FontName;
-            public DocumentFont Font;
+            //public FontInfo Font;
+            public PdfFont Font;
         }
     }
 }

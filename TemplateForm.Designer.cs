@@ -15,7 +15,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             textAutoInsertSpace_Threshold = new NumericUpDown();
             label11 = new Label();
             CheckConditionsAutomaticallyWhenPageChanged = new CheckBox();
@@ -112,7 +112,9 @@
             bSave = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
             splitContainer1 = new SplitContainer();
-            bOcrMode = new Button();
+            rotationAngle = new TextBox();
+            label16 = new Label();
+            bOcrConfig = new Button();
             ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).BeginInit();
             flowLayoutPanel5.SuspendLayout();
             flowLayoutPanel7.SuspendLayout();
@@ -199,12 +201,12 @@
             // bScannedDocumentSettings
             // 
             bScannedDocumentSettings.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            bScannedDocumentSettings.Location = new Point(12, 67);
+            bScannedDocumentSettings.Location = new Point(12, 68);
             bScannedDocumentSettings.Margin = new Padding(4, 3, 4, 3);
             bScannedDocumentSettings.Name = "bScannedDocumentSettings";
-            bScannedDocumentSettings.Size = new Size(279, 27);
+            bScannedDocumentSettings.Size = new Size(308, 27);
             bScannedDocumentSettings.TabIndex = 139;
-            bScannedDocumentSettings.Text = "Scanned Document Settings";
+            bScannedDocumentSettings.Text = "Image Preprocessor";
             bScannedDocumentSettings.UseVisualStyleBackColor = true;
             bScannedDocumentSettings.Click += bScannedDocumentSettings_Click;
             // 
@@ -468,7 +470,7 @@
             // 
             label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label9.AutoSize = true;
-            label9.Location = new Point(297, 73);
+            label9.Location = new Point(321, 75);
             label9.Margin = new Padding(23, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(87, 15);
@@ -479,11 +481,11 @@
             // 
             detectedImageScale.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             detectedImageScale.BackColor = SystemColors.Window;
-            detectedImageScale.Location = new Point(395, 70);
+            detectedImageScale.Location = new Point(410, 69);
             detectedImageScale.Margin = new Padding(0);
             detectedImageScale.Name = "detectedImageScale";
             detectedImageScale.ReadOnly = true;
-            detectedImageScale.Size = new Size(61, 23);
+            detectedImageScale.Size = new Size(48, 23);
             detectedImageScale.TabIndex = 71;
             // 
             // label4
@@ -686,8 +688,8 @@
             // 
             // SearchRectangleMargin
             // 
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            SearchRectangleMargin.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            SearchRectangleMargin.DefaultCellStyle = dataGridViewCellStyle2;
             SearchRectangleMargin.HeaderText = "Margin";
             SearchRectangleMargin.Name = "SearchRectangleMargin";
             SearchRectangleMargin.Width = 50;
@@ -1268,7 +1270,9 @@
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(bOcrMode);
+            splitContainer1.Panel1.Controls.Add(rotationAngle);
+            splitContainer1.Panel1.Controls.Add(label16);
+            splitContainer1.Panel1.Controls.Add(bOcrConfig);
             splitContainer1.Panel1.Controls.Add(selectionCoordinates);
             splitContainer1.Panel1.Controls.Add(label4);
             splitContainer1.Panel1.Controls.Add(bNextPage);
@@ -1299,17 +1303,39 @@
             splitContainer1.SplitterWidth = 5;
             splitContainer1.TabIndex = 1;
             // 
-            // bOcrMode
+            // rotationAngle
             // 
-            bOcrMode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            bOcrMode.Location = new Point(465, 67);
-            bOcrMode.Margin = new Padding(4, 3, 4, 3);
-            bOcrMode.Name = "bOcrMode";
-            bOcrMode.Size = new Size(85, 27);
-            bOcrMode.TabIndex = 146;
-            bOcrMode.Text = "OCR Mode";
-            bOcrMode.UseVisualStyleBackColor = true;
-            bOcrMode.Click += bOcrMode_Click;
+            rotationAngle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            rotationAngle.BackColor = SystemColors.Window;
+            rotationAngle.Location = new Point(534, 69);
+            rotationAngle.Margin = new Padding(0);
+            rotationAngle.Name = "rotationAngle";
+            rotationAngle.ReadOnly = true;
+            rotationAngle.Size = new Size(48, 23);
+            rotationAngle.TabIndex = 150;
+            // 
+            // label16
+            // 
+            label16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label16.AutoSize = true;
+            label16.Location = new Point(469, 75);
+            label16.Margin = new Padding(23, 0, 4, 0);
+            label16.Name = "label16";
+            label16.Size = new Size(64, 15);
+            label16.TabIndex = 149;
+            label16.Text = "Rotated(°):";
+            // 
+            // bOcrConfig
+            // 
+            bOcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            bOcrConfig.Location = new Point(595, 68);
+            bOcrConfig.Margin = new Padding(4, 3, 4, 3);
+            bOcrConfig.Name = "bOcrConfig";
+            bOcrConfig.Size = new Size(85, 27);
+            bOcrConfig.TabIndex = 146;
+            bOcrConfig.Text = "OCR Config";
+            bOcrConfig.UseVisualStyleBackColor = true;
+            bOcrConfig.Click += bOcrMode_Click;
             // 
             // TemplateForm
             // 
@@ -1400,7 +1426,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label lTotalPages;
         private System.Windows.Forms.Button bPrevPage;
-        private System.Windows.Forms.TextBox name;
+        internal System.Windows.Forms.TextBox name;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox tCurrentPage;
@@ -1467,7 +1493,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Value;
         private System.Windows.Forms.DataGridViewTextBoxColumn Rectangle;
         private CheckBox ShowFieldCharBoxes;
-        private Button bOcrMode;
-        private CheckBox checkBox1;
+        private Button bOcrConfig;
+        private TextBox rotationAngle;
+        private Label label16;
     }
 }

@@ -40,11 +40,56 @@ namespace Cliver.PdfDocumentParser
                 scaledCurrentPageBitmap?.Dispose();
                 scaledCurrentPageBitmap = null;
             }
+
             pages?.Dispose();
             pages = null;
+
+            //foreach (DataGridViewRow r in anchors.Rows)
+            //{
+            //    DataGridViewCell c = r.Cells["Pattern"];
+            //    if (c.Value != null && c.Value is IDisposable d)
+            //    {
+            //        d.Dispose();
+            //        c.Value = null;
+            //    }
+            //}
+
+            //foreach (DataGridViewRow r in fields.Rows)
+            //{
+            //    DataGridViewCell c = r.Cells["Value"];
+            //    if (c.Value != null && c.Value is IDisposable d)
+            //    {
+            //        d.Dispose();
+            //        c.Value = null;
+            //    }
+            //}
+
             if (formClosed)
             {
-                bitmapPreparationForm?.Dispose();
+                this.EnumControls((control) =>
+                {
+                    if (control is PictureBox p)
+                    {
+                        p.Image?.Dispose();
+                        p.Image = null;
+                    }
+                    else if (control is DataGridView g)
+                    {
+                        foreach (DataGridViewRow r in g.Rows)
+                            foreach (DataGridViewCell c in r.Cells)
+                            {
+                                if (c.Value != null && c.Value is IDisposable d)
+                                {
+                                    d.Dispose();
+                                    c.Value = null;
+                                }
+                            }
+                    }
+                }, true);
+
+                imagePreprocessorForm?.Dispose();
+                ocrTemplateForm?.Dispose();
+                ocrFieldForm?.Dispose();
                 //currentAnchorControl?.Dispose();//auto-cleaned among the other components
                 //currentAnchorControl = null;
             }
@@ -60,8 +105,9 @@ namespace Cliver.PdfDocumentParser
             templateManager.TemplateForm = this;
             this.templateManager = templateManager;
 
-            this.bitmapPreparationForm = new ScanTemplateForm(this);
+            imagePreprocessorForm = new ScanTemplateForm(this);
             ocrTemplateForm = new OcrTemplateForm(this);
+            ocrFieldForm = new OcrFieldForm(this);
 
             initializeAnchorsTable();
             initializeConditionsTable();
@@ -248,7 +294,7 @@ namespace Cliver.PdfDocumentParser
                                                 else
                                                 {
                                                     using var b = Ocr.GetCroppedSKBitmap(pages[currentPageI].ActiveTemplateSKBitmap, r.GetSystemRectangleF());
-                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, pages.ActiveTemplate.OcrConfig))
+                                                    foreach (Ocr.CharBox cb in Ocr.This.GetCharBoxs(b, JsonRoutines.GetUpdated(new Ocr.Config(), pages.ActiveTemplate.OcrConfig)))
                                                     {
                                                         cb.R.X += r.X;
                                                         cb.R.Y += r.Y;
@@ -411,12 +457,6 @@ namespace Cliver.PdfDocumentParser
                 e.Cancel = false;//can be set TRUE by an owned form
             };
 
-            FormClosed += delegate
-              {
-                  bitmapPreparationForm.Close();
-                  ocrTemplateForm.Close();
-              };
-
             bSave.Click += Save_Click;
             bOK.Click += OK_Click;
             bCancel.Click += delegate { Close(); };
@@ -534,24 +574,23 @@ namespace Cliver.PdfDocumentParser
         {
             try
             {
-                bitmapPreparationForm.Tag = GetTemplateFromUI(false);
+                imagePreprocessorForm.Tag = GetTemplateFromUI(false);
             }
             catch (Exception ex)
             {
                 this.Error(ex);
             }
-            bitmapPreparationForm.Show();
-            bitmapPreparationForm.Activate();
+            imagePreprocessorForm.Show();
+            imagePreprocessorForm.Activate();
         }
-        readonly ScanTemplateForm bitmapPreparationForm;
+        internal readonly ScanTemplateForm imagePreprocessorForm;
 
         private void bOcrMode_Click(object sender, EventArgs e)
         {
-            //ocrTemplateForm.Show();
-            //ocrTemplateForm.Activate();
-            ocrTemplateForm.ShowDialog();
+            ocrTemplateForm.Show(name.Text);
         }
-        readonly OcrTemplateForm ocrTemplateForm;
+        internal readonly OcrTemplateForm ocrTemplateForm;
+        internal readonly OcrFieldForm ocrFieldForm;
 
         private void cOcr_CheckedChanged(object sender, EventArgs e)
         {

@@ -56,6 +56,14 @@ namespace Cliver.PdfDocumentParser
 
             fields.UserDeletedRow += delegate (object sender, DataGridViewRowEventArgs e)
             {
+                foreach (DataGridViewCell c in e.Row.Cells)
+                {
+                    if (c.Value != null && c.Value is IDisposable d)
+                    {
+                        d.Dispose();
+                        c.Value = null;
+                    }
+                }
             };
 
             fields.PreviewKeyDown += delegate (object sender, PreviewKeyDownEventArgs e)
@@ -104,7 +112,8 @@ namespace Cliver.PdfDocumentParser
                         f.TopAnchor = a;
                         f.RightAnchor = a;
                         f.BottomAnchor = a;
-                    };
+                    }
+                    ;
                     switch (fields.Columns[e.ColumnIndex].Name)
                     {
                         case "Type":
@@ -689,7 +698,7 @@ namespace Cliver.PdfDocumentParser
                     default:
                         throw new Exception("Unknown option: " + t);
                 }
-                currentFieldControl.Initialize(row, v, GetTemplateFromUI(false), (DataGridViewRow r) => { setFieldRow(r, f); });
+                currentFieldControl.Initialize(row, v, GetTemplateFromUI(false), this, (DataGridViewRow r) => { setFieldRow(r, f); });
                 settingsControlHeader.Text = "Field [" + f?.Name + "]:";
             }
             finally
@@ -711,8 +720,11 @@ namespace Cliver.PdfDocumentParser
                 return null;
             }
             DataGridViewCell valueCell = row.Cells["Value"];
-            if (valueCell.Value != null && valueCell.Value is IDisposable)
-                ((IDisposable)valueCell.Value).Dispose();
+            if (valueCell.Value != null && valueCell.Value is IDisposable d)
+            {
+                d.Dispose();
+                valueCell.Value = null;
+            }
             if (f is Template.Field.Image || f is Template.Field.OcrTextLineImages)
             {
                 if (!(valueCell is DataGridViewImageCell))

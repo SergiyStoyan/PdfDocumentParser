@@ -1,0 +1,126 @@
+﻿////********************************************************************************************
+////Author: Sergiy Stoyan
+////        s.y.stoyan@gmail.com, sergiy.stoyan@outlook.com, stoyan@cliversoft.com
+////        http://www.cliversoft.com
+////********************************************************************************************
+//using System;
+//using System.Collections.Generic;
+//using System.Linq;
+//using System.Text;
+//using System.Drawing;
+//using System.Drawing.Imaging;
+//using RapidOcrNet;
+//using SkiaSharp;
+//using System.Runtime.InteropServices;
+//using System.Drawing;
+//using System.Drawing.Drawing2D;
+
+//namespace Cliver
+//{
+//    public static class ImageRoutines
+//    {
+//        public static SKBitmap GetSKBitmap(Bitmap b)
+//        {
+//            var imageInfo = new SKImageInfo(
+//                b.Width,
+//                b.Height,
+//                SKColorType.Bgra8888,
+//                SKAlphaType.Premul,
+//                SKColorSpace.CreateSrgb());
+//            var skBitmap = new SKBitmap(imageInfo);
+//            // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
+//            BitmapData bmpData = b.LockBits(
+//                new Rectangle(0, 0, b.Width, b.Height),
+//                ImageLockMode.ReadOnly,
+//                PixelFormat.Format32bppPArgb);
+//            try
+//            {
+//                IntPtr srcBase = bmpData.Scan0;
+//                IntPtr dstBase = skBitmap.GetPixels();
+//                int dstRowBytes = skBitmap.RowBytes;
+//                int copyBytesPerRow = b.Width * 4;
+//                byte[] rowBuffer = new byte[copyBytesPerRow];
+
+//                for (int y = 0; y < b.Height; y++)
+//                {
+//                    IntPtr srcRow = srcBase + (y * bmpData.Stride);
+//                    IntPtr dstRow = dstBase + (y * dstRowBytes);
+//                    Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
+//                    Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
+//                }
+//            }
+//            finally
+//            {
+//                b.UnlockBits(bmpData);
+//            }
+//            return skBitmap;
+//        }
+
+//        public const double MinimalRotationAngle = 0.15;
+
+//        /// <summary>
+//        /// (!)The source Bitmap is disposed.
+//        /// </summary>
+//        /// <param name="b"></param>
+//        /// <param name="angleDegrees"></param>
+//        public static void RotateImage(ref Bitmap b, double angleDegrees, Color? fillColor = null)
+//        {
+//            if (Math.Abs(angleDegrees) < MinimalRotationAngle)
+//                return;
+//            Color bg = fillColor ?? Color.Transparent;
+//            double rad = angleDegrees * Math.PI / 180.0;
+//            double cos = Math.Abs(Math.Cos(rad));
+//            double sin = Math.Abs(Math.Sin(rad));
+//            int newWidth = (int)Math.Ceiling(b.Width * cos + b.Height * sin);
+//            int newHeight = (int)Math.Ceiling(b.Width * sin + b.Height * cos);
+//            // Use 32bppArgb so Graphics.FromImage works even if the source was an indexed format (e.g., 1bpp/8bpp)
+//            var b2 = new Bitmap(newWidth, newHeight, PixelFormat.Format32bppArgb);
+//            b2.SetResolution(b.HorizontalResolution, b.VerticalResolution);
+//            using (Graphics g = Graphics.FromImage(b2))
+//            {
+//                g.Clear(bg); // Paints all four empty corner triangles with the chosen/sampled color
+//                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+//                g.SmoothingMode = SmoothingMode.HighQuality;
+//                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+//                g.TranslateTransform(newWidth / 2f, newHeight / 2f);
+//                g.RotateTransform((float)angleDegrees);
+//                g.TranslateTransform(-b.Width / 2f, -b.Height / 2f);
+//                g.DrawImage(b, new Rectangle(0, 0, b.Width, b.Height));
+//            }
+//            b.Dispose();
+//            b = b2;
+//        }
+
+//        public static void RotateImage(ref SKBitmap b, double angleDegrees)
+//        {
+//            if (Math.Abs(angleDegrees) < MinimalRotationAngle)
+//                return;
+//            var (newWidth, newHeight) = getRotatedDimensions(b.Width, b.Height, angleDegrees);
+//            var b2 = new SKBitmap(newWidth, newHeight, b.ColorType, b.AlphaType);
+//            using (var canvas = new SKCanvas(b2))
+//            {
+//                canvas.Clear(SKColors.White);
+//                canvas.Translate(newWidth / 2f, newHeight / 2f);
+//                canvas.RotateDegrees((float)angleDegrees);
+//                canvas.Translate(-b.Width / 2f, -b.Height / 2f);
+
+//                using var image = SKImage.FromBitmap(b);
+//                using var paint = new SKPaint { IsAntialias = true };
+//                canvas.DrawImage(image, 0, 0, new SKSamplingOptions(SKCubicResampler.Mitchell), paint);
+//            }
+//            b.Dispose();
+//            b = b2;
+//        }
+
+//        private static (int Width, int Height) getRotatedDimensions(int width, int height, double angleDegrees)
+//        {
+//            double rad = angleDegrees * Math.PI / 180.0;
+//            double cos = Math.Abs(Math.Cos(rad));
+//            double sin = Math.Abs(Math.Sin(rad));
+
+//            int newWidth = (int)Math.Ceiling(width * cos + height * sin);
+//            int newHeight = (int)Math.Ceiling(width * sin + height * cos);
+//            return (newWidth, newHeight);
+//        }
+//    }
+//}
