@@ -21,6 +21,14 @@ namespace Cliver.PdfDocumentParser
         //    }
         //}
 
+        public bool UsesOCR()
+        {
+            return Deskew != null || Fields.Any(a => ocrTypes.Contains(a.GetType()));
+        }
+        readonly static Type[] ocrTypes = [
+            typeof(Anchor.OcrText), typeof(Field.Ocr), typeof(Field.OcrCharBoxs), typeof(Field.OcrText), typeof(Field.OcrTextLineImages), typeof(Field.OcrTextLines)
+            ];
+
         public class EditorSettings
         {
             public bool ExtractFieldsAutomaticallyWhenPageChanged = true;

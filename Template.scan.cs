@@ -3,6 +3,7 @@
 //        s.y.stoyan@gmail.com, sergiy.stoyan@outlook.com, stoyan@cliversoft.com
 //        http://www.cliversoft.com
 //********************************************************************************************
+using Newtonsoft.Json.Linq;
 using RapidOcrNet;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public partial class Template
     {
-        public Ocr.Config OcrConfig = null;
+        public JObject OcrConfig = null;//Ocr.Config
 
         public CharFilter CharFilter;
 
@@ -51,14 +52,14 @@ namespace Cliver.PdfDocumentParser
 
         public int LinePaddingY = 1;
 
-        public PageRotations PageRotation = PageRotations.NONE;
+        public PageRotations PageRotation = PageRotations.AutoDetection;
         public enum PageRotations
         {
+            AutoDetection,
             NONE,
             Clockwise90,
             Clockwise180,
             Clockwise270,
-            AutoDetection
         }
 
         public Deskewer.Config Deskew = null;
@@ -100,9 +101,8 @@ namespace Cliver.PdfDocumentParser
         BitmapPreprocessor bitmapPreprocessor;
         internal class EmptyBitmapPreprocessor : BitmapPreprocessor
         {
-            public override Bitmap GetProcessed(Bitmap bitmap)
+            public override void GetProcessed(ref Bitmap bitmap)
             {
-                return bitmap;
             }
         }
     }

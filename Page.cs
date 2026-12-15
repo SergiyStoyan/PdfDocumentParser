@@ -49,18 +49,6 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        //class ActualTemplateCash : IDisposable
-        //{
-        //    internal Dictionary<string, AnchorActualInfo> AnchorHashes2anchorActualInfo = new Dictionary<string, AnchorActualInfo>();
-        //    internal ImageData ImageData;
-        //    internal Bitmap Bitmap;
-        //    internal List<Ocr.CharBox> OcrCharBoxs;
-
-        //    public void Dispose()
-        //    {
-        //    }
-        //}
-
         internal Bitmap Bitmap
         {
             get
@@ -94,13 +82,14 @@ namespace Cliver.PdfDocumentParser
                 _activeTemplateCvImage?.Dispose();
                 _activeTemplateCvImage = null;
             }
-            else if (!Serialization.Json.IsEqual(newTemplate.OcrConfig , PageCollection.ActiveTemplate.OcrConfig)
+            else if (!Serialization.Json.IsEqual(newTemplate.OcrConfig, PageCollection.ActiveTemplate.OcrConfig)
                 || !Serialization.Json.IsEqual(
                     newTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).OcrConfig).ToList(),
                     PageCollection.ActiveTemplate.Fields.Where(a => a is Template.Field.Ocr).Select(a => ((Template.Field.Ocr)a).OcrConfig).ToList()
                     )
                 )
             {
+                Ocr.DisposeThis();
                 _activeTemplateOcrCharBoxs = null;
             }
 
@@ -130,110 +119,79 @@ namespace Cliver.PdfDocumentParser
                     if (PageCollection.ActiveTemplate == null)
                         return null;
 
-                    //From stackoverflow:
-                    //Using the Graphics class to modify the clone (created with .Clone()) will not modify the original.
-                    //Similarly, using the LockBits method yields different memory blocks for the original and clone.
-                    //...change one random pixel to a random color on the clone... seems to trigger a copy of all pixel data from the original.
-                    //Bitmap b = Bitmap.Clone(new Rectangle(0, 0, Bitmap.Width, Bitmap.Height), Bitmap.PixelFormat);//!!!throws from Tesseract: A generic error occurred in GDI+.
-                    Bitmap b = new Bitmap(Bitmap);//!!!it sets to 96dpi
-                    b.SetResolution(Bitmap.HorizontalResolution, Bitmap.VerticalResolution);
+                    _activeTemplateBitmap = new Bitmap(Bitmap);//(!)it sets to 96dpi
+                    _activeTemplateBitmap.SetResolution(Bitmap.HorizontalResolution, Bitmap.VerticalResolution);
 
                     switch (PageCollection.ActiveTemplate.PageRotation)
                     {
                         case Template.PageRotations.NONE:
+                            RotationAngle = 0;
                             break;
                         case Template.PageRotations.Clockwise90:
-                            b.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                            RotationAngle = 90;
                             break;
                         case Template.PageRotations.Clockwise180:
-                            b.RotateFlip(RotateFlipType.Rotate180FlipNone);
+                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
+                            RotationAngle = 180;
                             break;
                         case Template.PageRotations.Clockwise270:
-                            b.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                            RotationAngle = -90;
                             break;
                         case Template.PageRotations.AutoDetection:
-                            int o = 0;
-                            try
-                            {
-                                using var image = Ocr.GetSKBitmap(b);
-                                o = Ocr.This.DetectOrientationAngle(image);
-                            }
-                            catch (Exception e)//on page with no text
-                            {
-                                Log.Warning2(e);
-                            }
-                            if (o <= 45) { }
-                            else if (o <= 135)
-                                b.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                            else if (o <= 225)
-                                b.RotateFlip(RotateFlipType.Rotate180FlipNone);
-                            else if (o <= 315)
-                                b.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                            if (PageCollection.ActiveTemplate.UsesOCR())//ignore if not OCR
+                                try
+                                {
+                                    //_activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);//!!!TEST
+                                    _activeTemplateSKBitmap?.Dispose();
+                                    _activeTemplateSKBitmap = Ocr.GetSKBitmap(_activeTemplateBitmap);
+                                    Ocr.This.StraightenImage(ref _activeTemplateSKBitmap, out double angleDegrees, JsonRoutines.GetUpdated(new Ocr.Config(), PageCollection.ActiveTemplate.OcrConfig));
+                                    Ocr.RotateImage(ref _activeTemplateBitmap, angleDegrees, Settings.Appearance.DeskewMarginColor);
+                                    RotationAngle = angleDegrees;
+                                }
+                                catch (Exception e)//on page with no text
+                                {
+                                    Log.Warning2(e);
+                                }
+                                finally
+                                {
+                                }
                             break;
                         default:
                             throw new Exception("Unknown option: " + PageCollection.ActiveTemplate.PageRotation);
                     }
 
-                    if (PageCollection.ActiveTemplate.Deskew != null)
+                    if (PageCollection.ActiveTemplate.UsesOCR())//ignore if not OCR
                     {
-                        //using (ImageMagick.MagickImage image = new ImageMagick.MagickImage(b))
-                        //{
-                        //    //image.Density = new PointD(600, 600);
-                        //    //image.AutoLevel();
-                        //    //image.Negate();
-                        //    //image.AdaptiveThreshold(10, 10, new ImageMagick.Percentage(20));
-                        //    //image.Negate();
-                        //    image.Deskew(new ImageMagick.Percentage(PageCollection.ActiveTemplate.DeskewThreshold));
-                        //    //image.AutoThreshold(AutoThresholdMethod.OTSU);
-                        //    //image.Despeckle();
-                        //    //image.WhiteThreshold(new Percentage(20));
-                        //    //image.Trim();
-                        //    b.Dispose();
-                        //    b = image.ToBitmap();
-                        //}
-                        Deskewer.Deskew(ref b, PageCollection.ActiveTemplate.Deskew);
-                    }
-
-                    b = PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(b);
-
-                    //Template.Anchor.CvImage ai = (Template.Anchor.CvImage)PageCollection.ActiveTemplate.Anchors[0];//!!!test
-                    //PageCollection.ActiveTemplate.SubtractingImages = new List<Template.CvImage>() { new Template.CvImage { Image = ai.Image, ScaleDeviation = ai.ScaleDeviation, Threshold = ai.Threshold } };
-                    //if (PageCollection.ActiveTemplate.SubtractingImages?.Any() == true)//!!!needs test/debug!
-                    //{
-                    //    foreach (Template.CvImage cvi in PageCollection.ActiveTemplate.SubtractingImages)
-                    //    {
-                    //        for (; ; )
-                    //        {
-                    //            CvImage cvPage = new CvImage(b);
-                    //            //List<CvImage.Match> ms = cvi.Image.FindWithinImage(cvPage, new Size(cvi.Image.Width, cvi.Image.Height), cvi.Threshold, cvi.ScaleDeviation, PageCollection.ActiveTemplate.CvImageScalePyramidStep);
-                    //            CvImage.Match m = cvi.Image.FindBestMatchWithinImage(cvPage, cvi.Threshold, cvi.ScaleDeviation, PageCollection.ActiveTemplate.CvImageScalePyramidStep);
-                    //            if (m == null)
-                    //                continue;
-                    //            Rectangle r = m.Rectangle;
-                    //            for (int x = (int)(r.X / Settings.Config.Pdf2ImageResolutionRatio); x < r.Right / Settings.Config.Pdf2ImageResolutionRatio; x++)
-                    //                for (int y = (int)(r.Y / Settings.Config.Pdf2ImageResolutionRatio); y < r.Bottom / Settings.Config.Pdf2ImageResolutionRatio; y++)
-                    //                    b.SetPixel(x, y, Color.White);
-                    //        }
-                    //    }
-                    //}
-
-                    _activeTemplateBitmap = b;
-                    if (PageCollection.ActiveTemplate.ScalingAnchorId > 0)
-                    {
-                        DetectedImageScale = detectScaleByScalingAnchor();
-                        if (DetectedImageScale == 0)
-                            Log.Warning("Could not detect image scale.");
-                        else if (DetectedImageScale != 1)
+                        if (PageCollection.ActiveTemplate.Deskew != null)
                         {
-                            _activeTemplateBitmap = Win.ImageRoutines.GetScaled(b, 1f / DetectedImageScale);
-                            b.Dispose();
-                            _activeTemplateCvImage?.Dispose();
-                            _activeTemplateCvImage = null;
+                            Deskewer.Deskew(ref _activeTemplateBitmap, PageCollection.ActiveTemplate.Deskew);
                         }
-                        Log.Inform("Detected image scale: " + DetectedImageScale);
+
+                        PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(ref _activeTemplateBitmap);
+
+                        if (PageCollection.ActiveTemplate.ScalingAnchorId > 0)
+                        {
+                            DetectedImageScale = detectScaleByScalingAnchor();
+                            if (DetectedImageScale == 0)
+                                Log.Warning("Could not detect image scale.");
+                            else if (DetectedImageScale != 1)
+                            {
+                                Bitmap b = _activeTemplateBitmap;
+                                _activeTemplateBitmap = Win.ImageRoutines.GetScaled(b, 1f / DetectedImageScale);
+                                b.Dispose();
+                                _activeTemplateSKBitmap?.Dispose();
+                                _activeTemplateSKBitmap = null;
+                                _activeTemplateCvImage?.Dispose();
+                                _activeTemplateCvImage = null;
+                                _activeTemplateOcrCharBoxs = null;
+                            }
+                            Log.Inform("Detected image scale: " + DetectedImageScale);
+                        }
+                        else
+                            DetectedImageScale = -1;
                     }
-                    else
-                        DetectedImageScale = -1;
                 }
                 return _activeTemplateBitmap;
             }
@@ -252,6 +210,8 @@ namespace Cliver.PdfDocumentParser
         SKBitmap _activeTemplateSKBitmap;
 
         public float DetectedImageScale { get; private set; } = -1;
+
+        public double RotationAngle { get; private set; } = -1;
 
         internal ImageData ActiveTemplateImageData
         {
@@ -307,12 +267,9 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_activeTemplateOcrCharBoxs == null)
-                {
-                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, PageCollection.ActiveTemplate.OcrConfig);
-                }
+                    _activeTemplateOcrCharBoxs = Ocr.This.GetCharBoxs(ActiveTemplateSKBitmap, JsonRoutines.GetUpdated(new Ocr.Config(), PageCollection.ActiveTemplate.OcrConfig));
                 return _activeTemplateOcrCharBoxs;
             }
-            private set;
         }
         List<Ocr.CharBox> _activeTemplateOcrCharBoxs;
 

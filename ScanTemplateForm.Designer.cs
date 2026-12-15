@@ -28,548 +28,497 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.bCancel = new System.Windows.Forms.Button();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.bApply = new System.Windows.Forms.Button();
-            this.defaultBitmapPreprocessorClassDefinitions = new System.Windows.Forms.ComboBox();
-            this.bAddClassDefinition = new System.Windows.Forms.Button();
-            this.bitmapPreprocessorClassDefinition = new ICSharpCode.TextEditor.TextEditorControlEx();
-            this.DeskewBlockMaxHeight = new System.Windows.Forms.NumericUpDown();
-            this.PageRotation = new System.Windows.Forms.ComboBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.ScalingAnchor = new System.Windows.Forms.ComboBox();
-            this.DeskewBlockMinGap = new System.Windows.Forms.NumericUpDown();
-            this.label4 = new System.Windows.Forms.Label();
-            this.gDeskew = new System.Windows.Forms.GroupBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.DeskewMarginColor = new System.Windows.Forms.Button();
-            this.DeskewContourMaxCount = new System.Windows.Forms.NumericUpDown();
-            this.DeskewAngleMaxDeviation = new System.Windows.Forms.NumericUpDown();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.DeskewColumnOfBlocks = new System.Windows.Forms.RadioButton();
-            this.DeskewSingleBlock = new System.Windows.Forms.RadioButton();
-            this.DeskewStructuringElementX = new System.Windows.Forms.NumericUpDown();
-            this.DeskewStructuringElementY = new System.Windows.Forms.NumericUpDown();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.Deskew = new System.Windows.Forms.CheckBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.CvImageScalePyramidStep = new System.Windows.Forms.NumericUpDown();
-            this.label13 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
-            this.button1 = new System.Windows.Forms.Button();
-            this.flowLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewBlockMaxHeight)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewBlockMinGap)).BeginInit();
-            this.gDeskew.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewContourMaxCount)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewAngleMaxDeviation)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewStructuringElementX)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewStructuringElementY)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.CvImageScalePyramidStep)).BeginInit();
-            this.flowLayoutPanel2.SuspendLayout();
-            this.SuspendLayout();
+            bCancel = new Button();
+            flowLayoutPanel1 = new FlowLayoutPanel();
+            bApply = new Button();
+            defaultBitmapPreprocessorClassDefinitions = new ComboBox();
+            bAddClassDefinition = new Button();
+            button1 = new Button();
+            bitmapPreprocessorClassDefinition = new ICSharpCode.TextEditor.TextEditorControlEx();
+            DeskewBlockMaxHeight = new NumericUpDown();
+            PageRotation = new ComboBox();
+            label14 = new Label();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            ScalingAnchor = new ComboBox();
+            DeskewBlockMinGap = new NumericUpDown();
+            label4 = new Label();
+            gDeskew = new GroupBox();
+            label11 = new Label();
+            DeskewMarginColor = new Button();
+            DeskewContourMaxCount = new NumericUpDown();
+            DeskewAngleMaxDeviation = new NumericUpDown();
+            label8 = new Label();
+            label9 = new Label();
+            label5 = new Label();
+            label6 = new Label();
+            DeskewColumnOfBlocks = new RadioButton();
+            DeskewSingleBlock = new RadioButton();
+            DeskewStructuringElementX = new NumericUpDown();
+            DeskewStructuringElementY = new NumericUpDown();
+            label7 = new Label();
+            label10 = new Label();
+            Deskew = new CheckBox();
+            label12 = new Label();
+            CvImageScalePyramidStep = new NumericUpDown();
+            label13 = new Label();
+            flowLayoutPanel2 = new FlowLayoutPanel();
+            flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DeskewBlockMaxHeight).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewBlockMinGap).BeginInit();
+            gDeskew.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DeskewContourMaxCount).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewAngleMaxDeviation).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewStructuringElementX).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewStructuringElementY).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)CvImageScalePyramidStep).BeginInit();
+            flowLayoutPanel2.SuspendLayout();
+            SuspendLayout();
             // 
             // bCancel
             // 
-            this.bCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bCancel.Location = new System.Drawing.Point(664, 3);
-            this.bCancel.Name = "bCancel";
-            this.bCancel.Size = new System.Drawing.Size(75, 23);
-            this.bCancel.TabIndex = 50;
-            this.bCancel.Text = "Close";
-            this.bCancel.UseVisualStyleBackColor = true;
-            this.bCancel.Click += new System.EventHandler(this.bCancel_Click);
+            bCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bCancel.Location = new Point(774, 3);
+            bCancel.Margin = new Padding(4, 3, 4, 3);
+            bCancel.Name = "bCancel";
+            bCancel.Size = new Size(88, 27);
+            bCancel.TabIndex = 50;
+            bCancel.Text = "Close";
+            bCancel.UseVisualStyleBackColor = true;
+            bCancel.Click += bCancel_Click;
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.Controls.Add(this.bCancel);
-            this.flowLayoutPanel1.Controls.Add(this.bApply);
-            this.flowLayoutPanel1.Controls.Add(this.defaultBitmapPreprocessorClassDefinitions);
-            this.flowLayoutPanel1.Controls.Add(this.bAddClassDefinition);
-            this.flowLayoutPanel1.Controls.Add(this.button1);
-            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 323);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(742, 31);
-            this.flowLayoutPanel1.TabIndex = 60;
+            flowLayoutPanel1.Controls.Add(bCancel);
+            flowLayoutPanel1.Controls.Add(bApply);
+            flowLayoutPanel1.Controls.Add(defaultBitmapPreprocessorClassDefinitions);
+            flowLayoutPanel1.Controls.Add(bAddClassDefinition);
+            flowLayoutPanel1.Controls.Add(button1);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
+            flowLayoutPanel1.Location = new Point(0, 372);
+            flowLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(866, 36);
+            flowLayoutPanel1.TabIndex = 60;
             // 
             // bApply
             // 
-            this.bApply.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bApply.Location = new System.Drawing.Point(583, 3);
-            this.bApply.Name = "bApply";
-            this.bApply.Size = new System.Drawing.Size(75, 23);
-            this.bApply.TabIndex = 51;
-            this.bApply.Text = "Apply";
-            this.bApply.UseVisualStyleBackColor = true;
-            this.bApply.Click += new System.EventHandler(this.bApply_Click);
+            bApply.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bApply.Location = new Point(678, 3);
+            bApply.Margin = new Padding(4, 3, 4, 3);
+            bApply.Name = "bApply";
+            bApply.Size = new Size(88, 27);
+            bApply.TabIndex = 51;
+            bApply.Text = "Apply";
+            bApply.UseVisualStyleBackColor = true;
+            bApply.Click += bApply_Click;
             // 
             // defaultBitmapPreprocessorClassDefinitions
             // 
-            this.defaultBitmapPreprocessorClassDefinitions.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.defaultBitmapPreprocessorClassDefinitions.Enabled = false;
-            this.defaultBitmapPreprocessorClassDefinitions.FormattingEnabled = true;
-            this.defaultBitmapPreprocessorClassDefinitions.Location = new System.Drawing.Point(356, 3);
-            this.defaultBitmapPreprocessorClassDefinitions.Name = "defaultBitmapPreprocessorClassDefinitions";
-            this.defaultBitmapPreprocessorClassDefinitions.Size = new System.Drawing.Size(221, 21);
-            this.defaultBitmapPreprocessorClassDefinitions.TabIndex = 85;
-            this.defaultBitmapPreprocessorClassDefinitions.SelectedIndexChanged += new System.EventHandler(this.defaults_SelectedIndexChanged);
+            defaultBitmapPreprocessorClassDefinitions.DropDownStyle = ComboBoxStyle.DropDownList;
+            defaultBitmapPreprocessorClassDefinitions.Enabled = false;
+            defaultBitmapPreprocessorClassDefinitions.FormattingEnabled = true;
+            defaultBitmapPreprocessorClassDefinitions.Location = new Point(413, 3);
+            defaultBitmapPreprocessorClassDefinitions.Margin = new Padding(4, 3, 4, 3);
+            defaultBitmapPreprocessorClassDefinitions.Name = "defaultBitmapPreprocessorClassDefinitions";
+            defaultBitmapPreprocessorClassDefinitions.Size = new Size(257, 23);
+            defaultBitmapPreprocessorClassDefinitions.TabIndex = 85;
             // 
             // bAddClassDefinition
             // 
-            this.bAddClassDefinition.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.bAddClassDefinition.Enabled = false;
-            this.bAddClassDefinition.Location = new System.Drawing.Point(316, 3);
-            this.bAddClassDefinition.Name = "bAddClassDefinition";
-            this.bAddClassDefinition.Size = new System.Drawing.Size(34, 23);
-            this.bAddClassDefinition.TabIndex = 53;
-            this.bAddClassDefinition.Text = "+";
-            this.bAddClassDefinition.UseVisualStyleBackColor = true;
-            // 
-            // bitmapPreprocessorClassDefinition
-            // 
-            //this.bitmapPreprocessorClassDefinition.AutoHideScrollbars = false;
-            this.bitmapPreprocessorClassDefinition.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.bitmapPreprocessorClassDefinition.SyntaxHighlighting = "C#";
-            this.bitmapPreprocessorClassDefinition.Location = new System.Drawing.Point(0, 108);
-            this.bitmapPreprocessorClassDefinition.Margin = new System.Windows.Forms.Padding(1);
-            this.bitmapPreprocessorClassDefinition.Name = "bitmapPreprocessorClassDefinition";
-            this.bitmapPreprocessorClassDefinition.ShowVRuler = false;
-            this.bitmapPreprocessorClassDefinition.Size = new System.Drawing.Size(742, 215);
-            this.bitmapPreprocessorClassDefinition.TabIndex = 78;
-            // 
-            // DeskewBlockMaxHeight
-            // 
-            this.DeskewBlockMaxHeight.Location = new System.Drawing.Point(596, 13);
-            this.DeskewBlockMaxHeight.Maximum = new decimal(new int[] {
-            100000,
-            0,
-            0,
-            0});
-            this.DeskewBlockMaxHeight.Minimum = new decimal(new int[] {
-            100,
-            0,
-            0,
-            0});
-            this.DeskewBlockMaxHeight.Name = "DeskewBlockMaxHeight";
-            this.DeskewBlockMaxHeight.Size = new System.Drawing.Size(57, 20);
-            this.DeskewBlockMaxHeight.TabIndex = 83;
-            this.DeskewBlockMaxHeight.Value = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            // 
-            // PageRotation
-            // 
-            this.PageRotation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.PageRotation.FormattingEnabled = true;
-            this.PageRotation.Items.AddRange(new object[] {
-            "",
-            "↻ 90°",
-            "↻ 180°",
-            "↺ 90°",
-            "Auto"});
-            this.PageRotation.Location = new System.Drawing.Point(176, 8);
-            this.PageRotation.Margin = new System.Windows.Forms.Padding(3, 8, 3, 3);
-            this.PageRotation.Name = "PageRotation";
-            this.PageRotation.Size = new System.Drawing.Size(60, 21);
-            this.PageRotation.TabIndex = 80;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(500, 16);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(94, 13);
-            this.label14.TabIndex = 82;
-            this.label14.Text = "Block Max Height:";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(95, 8);
-            this.label1.Margin = new System.Windows.Forms.Padding(11, 8, 3, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 13);
-            this.label1.TabIndex = 79;
-            this.label1.Text = "Rotate Pages:";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(250, 8);
-            this.label2.Margin = new System.Windows.Forms.Padding(11, 8, 3, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(89, 13);
-            this.label2.TabIndex = 87;
-            this.label2.Text = "Scale By Anchor:";
-            // 
-            // label3
-            // 
-            this.label3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label3.Location = new System.Drawing.Point(0, 95);
-            this.label3.Margin = new System.Windows.Forms.Padding(11, 0, 3, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(742, 13);
-            this.label3.TabIndex = 88;
-            this.label3.Text = "Preprocessing Code:";
-            // 
-            // ScalingAnchor
-            // 
-            this.ScalingAnchor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.ScalingAnchor.FormattingEnabled = true;
-            this.ScalingAnchor.Items.AddRange(new object[] {
-            "",
-            "↻ 90°",
-            "↻ 180°",
-            "↺ 90°",
-            "Auto"});
-            this.ScalingAnchor.Location = new System.Drawing.Point(345, 8);
-            this.ScalingAnchor.Margin = new System.Windows.Forms.Padding(3, 8, 3, 3);
-            this.ScalingAnchor.Name = "ScalingAnchor";
-            this.ScalingAnchor.Size = new System.Drawing.Size(44, 21);
-            this.ScalingAnchor.TabIndex = 89;
-            // 
-            // DeskewBlockMinGap
-            // 
-            this.DeskewBlockMinGap.Location = new System.Drawing.Point(596, 34);
-            this.DeskewBlockMinGap.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.DeskewBlockMinGap.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.DeskewBlockMinGap.Name = "DeskewBlockMinGap";
-            this.DeskewBlockMinGap.Size = new System.Drawing.Size(57, 20);
-            this.DeskewBlockMinGap.TabIndex = 96;
-            this.DeskewBlockMinGap.Value = new decimal(new int[] {
-            30,
-            0,
-            0,
-            0});
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(500, 38);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(80, 13);
-            this.label4.TabIndex = 95;
-            this.label4.Text = "Block Min Gap:";
-            // 
-            // gDeskew
-            // 
-            this.gDeskew.Controls.Add(this.label11);
-            this.gDeskew.Controls.Add(this.DeskewMarginColor);
-            this.gDeskew.Controls.Add(this.DeskewContourMaxCount);
-            this.gDeskew.Controls.Add(this.DeskewAngleMaxDeviation);
-            this.gDeskew.Controls.Add(this.label8);
-            this.gDeskew.Controls.Add(this.label9);
-            this.gDeskew.Controls.Add(this.label5);
-            this.gDeskew.Controls.Add(this.label6);
-            this.gDeskew.Controls.Add(this.DeskewColumnOfBlocks);
-            this.gDeskew.Controls.Add(this.DeskewSingleBlock);
-            this.gDeskew.Controls.Add(this.DeskewStructuringElementX);
-            this.gDeskew.Controls.Add(this.DeskewStructuringElementY);
-            this.gDeskew.Controls.Add(this.label7);
-            this.gDeskew.Controls.Add(this.label10);
-            this.gDeskew.Controls.Add(this.DeskewBlockMaxHeight);
-            this.gDeskew.Controls.Add(this.DeskewBlockMinGap);
-            this.gDeskew.Controls.Add(this.label4);
-            this.gDeskew.Controls.Add(this.label14);
-            this.gDeskew.Dock = System.Windows.Forms.DockStyle.Top;
-            this.gDeskew.Location = new System.Drawing.Point(0, 35);
-            this.gDeskew.Name = "gDeskew";
-            this.gDeskew.Size = new System.Drawing.Size(742, 60);
-            this.gDeskew.TabIndex = 99;
-            this.gDeskew.TabStop = false;
-            this.gDeskew.Text = "- deskew -";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.BackColor = System.Drawing.SystemColors.Control;
-            this.label11.Location = new System.Drawing.Point(668, 16);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(69, 13);
-            this.label11.TabIndex = 113;
-            this.label11.Text = "Margin Color:";
-            // 
-            // DeskewMarginColor
-            // 
-            this.DeskewMarginColor.BackColor = System.Drawing.Color.LightGreen;
-            this.DeskewMarginColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.DeskewMarginColor.ForeColor = System.Drawing.SystemColors.Control;
-            this.DeskewMarginColor.Location = new System.Drawing.Point(670, 37);
-            this.DeskewMarginColor.Name = "DeskewMarginColor";
-            this.DeskewMarginColor.Size = new System.Drawing.Size(61, 18);
-            this.DeskewMarginColor.TabIndex = 114;
-            this.DeskewMarginColor.UseVisualStyleBackColor = false;
-            this.DeskewMarginColor.Click += new System.EventHandler(this.DeskewMarginColor_Click);
-            // 
-            // DeskewContourMaxCount
-            // 
-            this.DeskewContourMaxCount.Location = new System.Drawing.Point(296, 13);
-            this.DeskewContourMaxCount.Maximum = new decimal(new int[] {
-            999,
-            0,
-            0,
-            0});
-            this.DeskewContourMaxCount.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.DeskewContourMaxCount.Name = "DeskewContourMaxCount";
-            this.DeskewContourMaxCount.Size = new System.Drawing.Size(57, 20);
-            this.DeskewContourMaxCount.TabIndex = 110;
-            this.DeskewContourMaxCount.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            // 
-            // DeskewAngleMaxDeviation
-            // 
-            this.DeskewAngleMaxDeviation.DecimalPlaces = 3;
-            this.DeskewAngleMaxDeviation.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            131072});
-            this.DeskewAngleMaxDeviation.Location = new System.Drawing.Point(296, 34);
-            this.DeskewAngleMaxDeviation.Maximum = new decimal(new int[] {
-            45,
-            0,
-            0,
-            0});
-            this.DeskewAngleMaxDeviation.Name = "DeskewAngleMaxDeviation";
-            this.DeskewAngleMaxDeviation.Size = new System.Drawing.Size(57, 20);
-            this.DeskewAngleMaxDeviation.TabIndex = 112;
-            this.DeskewAngleMaxDeviation.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(183, 37);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(108, 13);
-            this.label8.TabIndex = 111;
-            this.label8.Text = "Angle Max Deviation:";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(183, 15);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(101, 13);
-            this.label9.TabIndex = 109;
-            this.label9.Text = "Contour Max Count:";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(394, 38);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(91, 13);
-            this.label5.TabIndex = 100;
-            this.label5.Text = "Column Of Blocks";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(394, 16);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(66, 13);
-            this.label6.TabIndex = 101;
-            this.label6.Text = "Single Block";
-            // 
-            // DeskewColumnOfBlocks
-            // 
-            this.DeskewColumnOfBlocks.AutoSize = true;
-            this.DeskewColumnOfBlocks.Location = new System.Drawing.Point(378, 38);
-            this.DeskewColumnOfBlocks.Name = "DeskewColumnOfBlocks";
-            this.DeskewColumnOfBlocks.Size = new System.Drawing.Size(14, 13);
-            this.DeskewColumnOfBlocks.TabIndex = 104;
-            this.DeskewColumnOfBlocks.UseVisualStyleBackColor = true;
-            // 
-            // DeskewSingleBlock
-            // 
-            this.DeskewSingleBlock.AutoSize = true;
-            this.DeskewSingleBlock.Checked = true;
-            this.DeskewSingleBlock.Location = new System.Drawing.Point(378, 15);
-            this.DeskewSingleBlock.Name = "DeskewSingleBlock";
-            this.DeskewSingleBlock.Size = new System.Drawing.Size(14, 13);
-            this.DeskewSingleBlock.TabIndex = 103;
-            this.DeskewSingleBlock.TabStop = true;
-            this.DeskewSingleBlock.UseVisualStyleBackColor = true;
-            // 
-            // DeskewStructuringElementX
-            // 
-            this.DeskewStructuringElementX.Location = new System.Drawing.Point(130, 13);
-            this.DeskewStructuringElementX.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.DeskewStructuringElementX.Name = "DeskewStructuringElementX";
-            this.DeskewStructuringElementX.Size = new System.Drawing.Size(35, 20);
-            this.DeskewStructuringElementX.TabIndex = 101;
-            this.DeskewStructuringElementX.Value = new decimal(new int[] {
-            30,
-            0,
-            0,
-            0});
-            // 
-            // DeskewStructuringElementY
-            // 
-            this.DeskewStructuringElementY.Location = new System.Drawing.Point(130, 34);
-            this.DeskewStructuringElementY.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.DeskewStructuringElementY.Name = "DeskewStructuringElementY";
-            this.DeskewStructuringElementY.Size = new System.Drawing.Size(35, 20);
-            this.DeskewStructuringElementY.TabIndex = 100;
-            this.DeskewStructuringElementY.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(13, 38);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(112, 13);
-            this.label7.TabIndex = 99;
-            this.label7.Text = "Structuring Element Y:";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(13, 16);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(112, 13);
-            this.label10.TabIndex = 97;
-            this.label10.Text = "Structuring Element X:";
-            // 
-            // Deskew
-            // 
-            this.Deskew.AutoSize = true;
-            this.Deskew.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.Deskew.Location = new System.Drawing.Point(66, 8);
-            this.Deskew.Margin = new System.Windows.Forms.Padding(3, 8, 3, 3);
-            this.Deskew.Name = "Deskew";
-            this.Deskew.Size = new System.Drawing.Size(15, 14);
-            this.Deskew.TabIndex = 102;
-            this.Deskew.UseVisualStyleBackColor = true;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(11, 8);
-            this.label12.Margin = new System.Windows.Forms.Padding(11, 8, 3, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(49, 13);
-            this.label12.TabIndex = 103;
-            this.label12.Text = "Deskew:";
-            // 
-            // CvImageScalePyramidStep
-            // 
-            this.CvImageScalePyramidStep.Location = new System.Drawing.Point(526, 8);
-            this.CvImageScalePyramidStep.Margin = new System.Windows.Forms.Padding(3, 8, 3, 3);
-            this.CvImageScalePyramidStep.Name = "CvImageScalePyramidStep";
-            this.CvImageScalePyramidStep.Size = new System.Drawing.Size(43, 20);
-            this.CvImageScalePyramidStep.TabIndex = 107;
-            this.CvImageScalePyramidStep.Value = new decimal(new int[] {
-            2,
-            0,
-            0,
-            0});
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(403, 8);
-            this.label13.Margin = new System.Windows.Forms.Padding(11, 8, 3, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(117, 13);
-            this.label13.TabIndex = 106;
-            this.label13.Text = "CvImage Pyramid Step:";
-            // 
-            // flowLayoutPanel2
-            // 
-            this.flowLayoutPanel2.Controls.Add(this.label12);
-            this.flowLayoutPanel2.Controls.Add(this.Deskew);
-            this.flowLayoutPanel2.Controls.Add(this.label1);
-            this.flowLayoutPanel2.Controls.Add(this.PageRotation);
-            this.flowLayoutPanel2.Controls.Add(this.label2);
-            this.flowLayoutPanel2.Controls.Add(this.ScalingAnchor);
-            this.flowLayoutPanel2.Controls.Add(this.label13);
-            this.flowLayoutPanel2.Controls.Add(this.CvImageScalePyramidStep);
-            this.flowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.flowLayoutPanel2.Location = new System.Drawing.Point(0, 0);
-            this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(1);
-            this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(742, 35);
-            this.flowLayoutPanel2.TabIndex = 102;
+            bAddClassDefinition.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            bAddClassDefinition.Enabled = false;
+            bAddClassDefinition.Location = new Point(365, 3);
+            bAddClassDefinition.Margin = new Padding(4, 3, 4, 3);
+            bAddClassDefinition.Name = "bAddClassDefinition";
+            bAddClassDefinition.Size = new Size(40, 27);
+            bAddClassDefinition.TabIndex = 53;
+            bAddClassDefinition.Text = "+";
+            bAddClassDefinition.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
-            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button1.Enabled = false;
-            this.button1.Location = new System.Drawing.Point(276, 3);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(34, 23);
-            this.button1.TabIndex = 86;
-            this.button1.Text = "-";
-            this.button1.UseVisualStyleBackColor = true;
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button1.Enabled = false;
+            button1.Location = new Point(317, 3);
+            button1.Margin = new Padding(4, 3, 4, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(40, 27);
+            button1.TabIndex = 86;
+            button1.Text = "-";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // bitmapPreprocessorClassDefinition
+            // 
+            bitmapPreprocessorClassDefinition.Dock = DockStyle.Fill;
+            bitmapPreprocessorClassDefinition.FoldingStrategy = "C#";
+            bitmapPreprocessorClassDefinition.Font = new Font("Courier New", 10F);
+            bitmapPreprocessorClassDefinition.Location = new Point(0, 124);
+            bitmapPreprocessorClassDefinition.Margin = new Padding(1);
+            bitmapPreprocessorClassDefinition.Name = "bitmapPreprocessorClassDefinition";
+            bitmapPreprocessorClassDefinition.ShowVRuler = false;
+            bitmapPreprocessorClassDefinition.Size = new Size(866, 248);
+            bitmapPreprocessorClassDefinition.SyntaxHighlighting = "C#";
+            bitmapPreprocessorClassDefinition.TabIndex = 78;
+            // 
+            // DeskewBlockMaxHeight
+            // 
+            DeskewBlockMaxHeight.Location = new Point(695, 15);
+            DeskewBlockMaxHeight.Margin = new Padding(4, 3, 4, 3);
+            DeskewBlockMaxHeight.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            DeskewBlockMaxHeight.Minimum = new decimal(new int[] { 100, 0, 0, 0 });
+            DeskewBlockMaxHeight.Name = "DeskewBlockMaxHeight";
+            DeskewBlockMaxHeight.Size = new Size(66, 23);
+            DeskewBlockMaxHeight.TabIndex = 83;
+            DeskewBlockMaxHeight.Value = new decimal(new int[] { 1000, 0, 0, 0 });
+            // 
+            // PageRotation
+            // 
+            PageRotation.DropDownStyle = ComboBoxStyle.DropDownList;
+            PageRotation.FormattingEnabled = true;
+            PageRotation.Items.AddRange(new object[] { "Auto", "↻ 0°", "↻ 90°", "↻ 180°", "↺ 90°" });
+            PageRotation.Location = new Point(99, 9);
+            PageRotation.Margin = new Padding(4, 9, 4, 3);
+            PageRotation.Name = "PageRotation";
+            PageRotation.Size = new Size(69, 23);
+            PageRotation.TabIndex = 80;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(583, 18);
+            label14.Margin = new Padding(4, 0, 4, 0);
+            label14.Name = "label14";
+            label14.Size = new Size(103, 15);
+            label14.TabIndex = 82;
+            label14.Text = "Block Max Height:";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(13, 9);
+            label1.Margin = new Padding(13, 9, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(78, 15);
+            label1.TabIndex = 79;
+            label1.Text = "Rotate Pages:";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(185, 9);
+            label2.Margin = new Padding(13, 9, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(95, 15);
+            label2.TabIndex = 87;
+            label2.Text = "Scale By Anchor:";
+            // 
+            // label3
+            // 
+            label3.Dock = DockStyle.Top;
+            label3.Location = new Point(0, 109);
+            label3.Margin = new Padding(13, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(866, 15);
+            label3.TabIndex = 88;
+            label3.Text = "Preprocessing Code:";
+            // 
+            // ScalingAnchor
+            // 
+            ScalingAnchor.DropDownStyle = ComboBoxStyle.DropDownList;
+            ScalingAnchor.FormattingEnabled = true;
+            ScalingAnchor.Items.AddRange(new object[] { "", "↻ 90°", "↻ 180°", "↺ 90°", "Auto" });
+            ScalingAnchor.Location = new Point(288, 9);
+            ScalingAnchor.Margin = new Padding(4, 9, 4, 3);
+            ScalingAnchor.Name = "ScalingAnchor";
+            ScalingAnchor.Size = new Size(51, 23);
+            ScalingAnchor.TabIndex = 89;
+            // 
+            // DeskewBlockMinGap
+            // 
+            DeskewBlockMinGap.Location = new Point(695, 39);
+            DeskewBlockMinGap.Margin = new Padding(4, 3, 4, 3);
+            DeskewBlockMinGap.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            DeskewBlockMinGap.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            DeskewBlockMinGap.Name = "DeskewBlockMinGap";
+            DeskewBlockMinGap.Size = new Size(66, 23);
+            DeskewBlockMinGap.TabIndex = 96;
+            DeskewBlockMinGap.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(583, 44);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(87, 15);
+            label4.TabIndex = 95;
+            label4.Text = "Block Min Gap:";
+            // 
+            // gDeskew
+            // 
+            gDeskew.Controls.Add(label11);
+            gDeskew.Controls.Add(DeskewMarginColor);
+            gDeskew.Controls.Add(DeskewContourMaxCount);
+            gDeskew.Controls.Add(DeskewAngleMaxDeviation);
+            gDeskew.Controls.Add(label8);
+            gDeskew.Controls.Add(label9);
+            gDeskew.Controls.Add(label5);
+            gDeskew.Controls.Add(label6);
+            gDeskew.Controls.Add(DeskewColumnOfBlocks);
+            gDeskew.Controls.Add(DeskewSingleBlock);
+            gDeskew.Controls.Add(DeskewStructuringElementX);
+            gDeskew.Controls.Add(DeskewStructuringElementY);
+            gDeskew.Controls.Add(label7);
+            gDeskew.Controls.Add(label10);
+            gDeskew.Controls.Add(DeskewBlockMaxHeight);
+            gDeskew.Controls.Add(DeskewBlockMinGap);
+            gDeskew.Controls.Add(label4);
+            gDeskew.Controls.Add(label14);
+            gDeskew.Dock = DockStyle.Top;
+            gDeskew.Location = new Point(0, 40);
+            gDeskew.Margin = new Padding(4, 3, 4, 3);
+            gDeskew.Name = "gDeskew";
+            gDeskew.Padding = new Padding(4, 3, 4, 3);
+            gDeskew.Size = new Size(866, 69);
+            gDeskew.TabIndex = 99;
+            gDeskew.TabStop = false;
+            gDeskew.Text = "- deskew -";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.BackColor = SystemColors.Control;
+            label11.Location = new Point(779, 18);
+            label11.Margin = new Padding(4, 0, 4, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(80, 15);
+            label11.TabIndex = 113;
+            label11.Text = "Margin Color:";
+            // 
+            // DeskewMarginColor
+            // 
+            DeskewMarginColor.BackColor = Color.LightGreen;
+            DeskewMarginColor.FlatStyle = FlatStyle.Flat;
+            DeskewMarginColor.ForeColor = SystemColors.Control;
+            DeskewMarginColor.Location = new Point(782, 43);
+            DeskewMarginColor.Margin = new Padding(4, 3, 4, 3);
+            DeskewMarginColor.Name = "DeskewMarginColor";
+            DeskewMarginColor.Size = new Size(71, 21);
+            DeskewMarginColor.TabIndex = 114;
+            DeskewMarginColor.UseVisualStyleBackColor = false;
+            DeskewMarginColor.Click += DeskewMarginColor_Click;
+            // 
+            // DeskewContourMaxCount
+            // 
+            DeskewContourMaxCount.Location = new Point(345, 15);
+            DeskewContourMaxCount.Margin = new Padding(4, 3, 4, 3);
+            DeskewContourMaxCount.Maximum = new decimal(new int[] { 999, 0, 0, 0 });
+            DeskewContourMaxCount.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            DeskewContourMaxCount.Name = "DeskewContourMaxCount";
+            DeskewContourMaxCount.Size = new Size(66, 23);
+            DeskewContourMaxCount.TabIndex = 110;
+            DeskewContourMaxCount.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            // 
+            // DeskewAngleMaxDeviation
+            // 
+            DeskewAngleMaxDeviation.DecimalPlaces = 3;
+            DeskewAngleMaxDeviation.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
+            DeskewAngleMaxDeviation.Location = new Point(345, 39);
+            DeskewAngleMaxDeviation.Margin = new Padding(4, 3, 4, 3);
+            DeskewAngleMaxDeviation.Maximum = new decimal(new int[] { 45, 0, 0, 0 });
+            DeskewAngleMaxDeviation.Name = "DeskewAngleMaxDeviation";
+            DeskewAngleMaxDeviation.Size = new Size(66, 23);
+            DeskewAngleMaxDeviation.TabIndex = 112;
+            DeskewAngleMaxDeviation.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(214, 43);
+            label8.Margin = new Padding(4, 0, 4, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(119, 15);
+            label8.TabIndex = 111;
+            label8.Text = "Angle Max Deviation:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(214, 17);
+            label9.Margin = new Padding(4, 0, 4, 0);
+            label9.Name = "label9";
+            label9.Size = new Size(115, 15);
+            label9.TabIndex = 109;
+            label9.Text = "Contour Max Count:";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(460, 44);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(103, 15);
+            label5.TabIndex = 100;
+            label5.Text = "Column Of Blocks";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(460, 18);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(71, 15);
+            label6.TabIndex = 101;
+            label6.Text = "Single Block";
+            // 
+            // DeskewColumnOfBlocks
+            // 
+            DeskewColumnOfBlocks.AutoSize = true;
+            DeskewColumnOfBlocks.Location = new Point(441, 44);
+            DeskewColumnOfBlocks.Margin = new Padding(4, 3, 4, 3);
+            DeskewColumnOfBlocks.Name = "DeskewColumnOfBlocks";
+            DeskewColumnOfBlocks.Size = new Size(14, 13);
+            DeskewColumnOfBlocks.TabIndex = 104;
+            DeskewColumnOfBlocks.UseVisualStyleBackColor = true;
+            // 
+            // DeskewSingleBlock
+            // 
+            DeskewSingleBlock.AutoSize = true;
+            DeskewSingleBlock.Checked = true;
+            DeskewSingleBlock.Location = new Point(441, 17);
+            DeskewSingleBlock.Margin = new Padding(4, 3, 4, 3);
+            DeskewSingleBlock.Name = "DeskewSingleBlock";
+            DeskewSingleBlock.Size = new Size(14, 13);
+            DeskewSingleBlock.TabIndex = 103;
+            DeskewSingleBlock.TabStop = true;
+            DeskewSingleBlock.UseVisualStyleBackColor = true;
+            // 
+            // DeskewStructuringElementX
+            // 
+            DeskewStructuringElementX.Location = new Point(152, 15);
+            DeskewStructuringElementX.Margin = new Padding(4, 3, 4, 3);
+            DeskewStructuringElementX.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            DeskewStructuringElementX.Name = "DeskewStructuringElementX";
+            DeskewStructuringElementX.Size = new Size(41, 23);
+            DeskewStructuringElementX.TabIndex = 101;
+            DeskewStructuringElementX.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            // 
+            // DeskewStructuringElementY
+            // 
+            DeskewStructuringElementY.Location = new Point(152, 39);
+            DeskewStructuringElementY.Margin = new Padding(4, 3, 4, 3);
+            DeskewStructuringElementY.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            DeskewStructuringElementY.Name = "DeskewStructuringElementY";
+            DeskewStructuringElementY.Size = new Size(41, 23);
+            DeskewStructuringElementY.TabIndex = 100;
+            DeskewStructuringElementY.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(15, 44);
+            label7.Margin = new Padding(4, 0, 4, 0);
+            label7.Name = "label7";
+            label7.Size = new Size(125, 15);
+            label7.TabIndex = 99;
+            label7.Text = "Structuring Element Y:";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(15, 18);
+            label10.Margin = new Padding(4, 0, 4, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(125, 15);
+            label10.TabIndex = 97;
+            label10.Text = "Structuring Element X:";
+            // 
+            // Deskew
+            // 
+            Deskew.AutoSize = true;
+            Deskew.CheckAlign = ContentAlignment.MiddleRight;
+            Deskew.Location = new Point(666, 9);
+            Deskew.Margin = new Padding(4, 9, 4, 3);
+            Deskew.Name = "Deskew";
+            Deskew.Size = new Size(15, 14);
+            Deskew.TabIndex = 102;
+            Deskew.UseVisualStyleBackColor = true;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(561, 9);
+            label12.Margin = new Padding(13, 9, 4, 0);
+            label12.Name = "label12";
+            label12.Size = new Size(97, 15);
+            label12.TabIndex = 103;
+            label12.Text = "OpenCV Deskew:";
+            // 
+            // CvImageScalePyramidStep
+            // 
+            CvImageScalePyramidStep.Location = new Point(494, 9);
+            CvImageScalePyramidStep.Margin = new Padding(4, 9, 4, 3);
+            CvImageScalePyramidStep.Name = "CvImageScalePyramidStep";
+            CvImageScalePyramidStep.Size = new Size(50, 23);
+            CvImageScalePyramidStep.TabIndex = 107;
+            CvImageScalePyramidStep.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(356, 9);
+            label13.Margin = new Padding(13, 9, 4, 0);
+            label13.Name = "label13";
+            label13.Size = new Size(130, 15);
+            label13.TabIndex = 106;
+            label13.Text = "CvImage Pyramid Step:";
+            // 
+            // flowLayoutPanel2
+            // 
+            flowLayoutPanel2.Controls.Add(label1);
+            flowLayoutPanel2.Controls.Add(PageRotation);
+            flowLayoutPanel2.Controls.Add(label2);
+            flowLayoutPanel2.Controls.Add(ScalingAnchor);
+            flowLayoutPanel2.Controls.Add(label13);
+            flowLayoutPanel2.Controls.Add(CvImageScalePyramidStep);
+            flowLayoutPanel2.Controls.Add(label12);
+            flowLayoutPanel2.Controls.Add(Deskew);
+            flowLayoutPanel2.Dock = DockStyle.Top;
+            flowLayoutPanel2.Location = new Point(0, 0);
+            flowLayoutPanel2.Margin = new Padding(1);
+            flowLayoutPanel2.Name = "flowLayoutPanel2";
+            flowLayoutPanel2.Size = new Size(866, 40);
+            flowLayoutPanel2.TabIndex = 102;
             // 
             // ScanTemplateForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(742, 354);
-            this.Controls.Add(this.bitmapPreprocessorClassDefinition);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.gDeskew);
-            this.Controls.Add(this.flowLayoutPanel2);
-            this.Controls.Add(this.flowLayoutPanel1);
-            this.Name = "ScanTemplateForm";
-            this.Text = "Scanned Document Settings";
-            this.flowLayoutPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewBlockMaxHeight)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewBlockMinGap)).EndInit();
-            this.gDeskew.ResumeLayout(false);
-            this.gDeskew.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewContourMaxCount)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewAngleMaxDeviation)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewStructuringElementX)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DeskewStructuringElementY)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.CvImageScalePyramidStep)).EndInit();
-            this.flowLayoutPanel2.ResumeLayout(false);
-            this.flowLayoutPanel2.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(866, 408);
+            Controls.Add(bitmapPreprocessorClassDefinition);
+            Controls.Add(label3);
+            Controls.Add(gDeskew);
+            Controls.Add(flowLayoutPanel2);
+            Controls.Add(flowLayoutPanel1);
+            Margin = new Padding(4, 3, 4, 3);
+            Name = "ScanTemplateForm";
+            Text = "Scanned Document Settings";
+            flowLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)DeskewBlockMaxHeight).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewBlockMinGap).EndInit();
+            gDeskew.ResumeLayout(false);
+            gDeskew.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)DeskewContourMaxCount).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewAngleMaxDeviation).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewStructuringElementX).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DeskewStructuringElementY).EndInit();
+            ((System.ComponentModel.ISupportInitialize)CvImageScalePyramidStep).EndInit();
+            flowLayoutPanel2.ResumeLayout(false);
+            flowLayoutPanel2.PerformLayout();
+            ResumeLayout(false);
 
         }
 

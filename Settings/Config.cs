@@ -4,6 +4,7 @@
 //        http://www.cliversoft.com
 //********************************************************************************************
 
+using Newtonsoft.Json.Linq;
 using System.Collections.Generic;
 
 namespace Cliver.PdfDocumentParser
@@ -23,7 +24,7 @@ namespace Cliver.PdfDocumentParser
 
         //[Newtonsoft.Json.JsonIgnore] !!!to avoid 0 when cloning
         public float Pdf2ImageResolutionRatio { get; set; }
-        public Ocr.Config OcrConfig { get; set; }      
+        public JObject OcrConfig { get; set; }//Ocr.Config
 
         ///// <summary>
         ///// To be called from the host if cloning this object by CreateCloneByJson() to a derived type
@@ -41,7 +42,8 @@ namespace Cliver.PdfDocumentParser
             //Image2PdfResolutionRatio = (float)PdfPageImageResolution / PdfResolution;
 
             if (OcrConfig == null)
-                OcrConfig = new Ocr.Config
+            {
+                var c = new Ocr.Config
                 {
                     RapidOcrOptions = RapidOcrNet.RapidOcrOptions.Default with
                     {
@@ -55,6 +57,10 @@ namespace Cliver.PdfDocumentParser
                         ClsPreserveAspectRatio = true
                     }
                 };
+                //var j = JObject.FromObject(c);
+                //OcrConfig = JObject.FromObject(c);
+                OcrConfig = JsonRoutines.GetSingularity(c, new Ocr.Config());
+            }
         }
 
         protected override bool __Saving()

@@ -29,9 +29,8 @@
         private void InitializeComponent()
         {
             gOcr = new GroupBox();
-            OcrConfig = new RichTextBox();
+            bOcrConfig = new Button();
             AdjustLineBorders = new CheckBox();
-            label19 = new Label();
             ColumnCellFromCellImage = new CheckBox();
             SingleFieldFromFieldImage = new CheckBox();
             ColumnOfTable = new ComboBox();
@@ -45,9 +44,8 @@
             // 
             // gOcr
             // 
-            gOcr.Controls.Add(OcrConfig);
+            gOcr.Controls.Add(bOcrConfig);
             gOcr.Controls.Add(AdjustLineBorders);
-            gOcr.Controls.Add(label19);
             gOcr.Controls.Add(ColumnCellFromCellImage);
             gOcr.Controls.Add(SingleFieldFromFieldImage);
             gOcr.Dock = DockStyle.Top;
@@ -55,21 +53,19 @@
             gOcr.Margin = new Padding(4, 3, 4, 3);
             gOcr.Name = "gOcr";
             gOcr.Padding = new Padding(4, 3, 4, 3);
-            gOcr.Size = new Size(312, 129);
+            gOcr.Size = new Size(312, 66);
             gOcr.TabIndex = 14;
             gOcr.TabStop = false;
             gOcr.Text = "OCR";
             // 
-            // OcrConfig
+            // bOcrConfig
             // 
-            OcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            OcrConfig.Location = new Point(0, 59);
-            OcrConfig.Margin = new Padding(4, 3, 4, 3);
-            OcrConfig.Name = "OcrConfig";
-            OcrConfig.Size = new Size(312, 70);
-            OcrConfig.TabIndex = 144;
-            OcrConfig.Text = "";
-            OcrConfig.WordWrap = false;
+            bOcrConfig.Location = new Point(187, 38);
+            bOcrConfig.Name = "bOcrConfig";
+            bOcrConfig.Size = new Size(88, 23);
+            bOcrConfig.TabIndex = 145;
+            bOcrConfig.Text = "OCR Config";
+            bOcrConfig.UseVisualStyleBackColor = true;
             // 
             // AdjustLineBorders
             // 
@@ -81,16 +77,6 @@
             AdjustLineBorders.TabIndex = 143;
             AdjustLineBorders.Text = "Adjust Line Borders";
             AdjustLineBorders.UseVisualStyleBackColor = true;
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Location = new Point(228, 41);
-            label19.Margin = new Padding(4, 0, 4, 0);
-            label19.Name = "label19";
-            label19.Size = new Size(73, 15);
-            label19.TabIndex = 108;
-            label19.Text = "OCR Config:";
             // 
             // ColumnCellFromCellImage
             // 
@@ -164,10 +150,10 @@
             // Value
             // 
             Value.Dock = DockStyle.Fill;
-            Value.Location = new Point(0, 162);
+            Value.Location = new Point(0, 99);
             Value.Margin = new Padding(4, 3, 4, 3);
             Value.Name = "Value";
-            Value.Size = new Size(312, 162);
+            Value.Size = new Size(312, 225);
             Value.TabIndex = 15;
             Value.Text = "";
             Value.WordWrap = false;
@@ -193,9 +179,7 @@
         #endregion
 
         private GroupBox gOcr;
-        private RichTextBox OcrConfig;
         private CheckBox AdjustLineBorders;
-        private Label label19;
         private CheckBox ColumnCellFromCellImage;
         private CheckBox SingleFieldFromFieldImage;
         private ComboBox ColumnOfTable;
@@ -203,5 +187,6 @@
         private Label label1;
         private Panel panel1;
         private RichTextBox Value;
+        private Button bOcrConfig;
     }
 }

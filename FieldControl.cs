@@ -11,27 +11,52 @@ namespace Cliver.PdfDocumentParser
 {
     public partial class FieldControl : UserControl
     {
+        /// <summary> 
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                this.EnumControls((c) =>
+                {
+                    if (c is PictureBox p)
+                    {
+                        p.Image?.Dispose();
+                        p.Image = null;
+                    }
+                }, true);
+
+                if (components != null)
+                {
+                    components.Dispose();
+                }
+            }
+            base.Dispose(disposing);
+        }
+
         public FieldControl()
         {
             InitializeComponent();
-            
+
             Validating += delegate (object sender, System.ComponentModel.CancelEventArgs e)
             {
-               e.Cancel =! SetTagFromControl();
+                e.Cancel = !SetTagFromControl();
             };
         }
 
-        public void Initialize(DataGridViewRow row, object value, Template template/*, IEnumerable<Template.Field> fields*//*, TemplateForm templateForm*/, Action<DataGridViewRow> onLeft)
+        public void Initialize(DataGridViewRow row, object value, Template template, TemplateForm templateForm, Action<DataGridViewRow> onLeft)
         {
             Row = row;
             this.template = template;
             //this.fields = fields;
-            //this.templateForm = templateForm;
+            this.templateForm = templateForm;
             this.onLeft = onLeft;
             initialize(row, value);
         }
         public DataGridViewRow Row;
-        //protected TemplateForm templateForm;
+        protected TemplateForm templateForm;
         protected Action<DataGridViewRow> onLeft = null;
         //protected IEnumerable<Template.Field> fields = null;
         protected Template template;

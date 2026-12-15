@@ -57,11 +57,11 @@
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
+            OcrConfig = new JsonControl();
             label11 = new Label();
             tabPage3 = new TabPage();
             InitialSearchRectangleMargin = new NumericUpDown();
             label10 = new Label();
-            OcrConfig = new RichTextBox();
             ((System.ComponentModel.ISupportInitialize)PdfPageImageResolution).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)TextLineSeparatorWidth).BeginInit();
@@ -411,7 +411,7 @@
             tabPage1.Margin = new Padding(4, 3, 4, 3);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(4, 3, 4, 3);
-            tabPage1.Size = new Size(399, 302);
+            tabPage1.Size = new Size(462, 372);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Appearance";
             tabPage1.UseVisualStyleBackColor = true;
@@ -433,15 +433,23 @@
             tabPage2.Text = "Image Processing";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // OcrConfig
+            // 
+            OcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            OcrConfig.Location = new Point(3, 112);
+            OcrConfig.Name = "OcrConfig";
+            OcrConfig.Size = new Size(459, 257);
+            OcrConfig.TabIndex = 58;
+            // 
             // label11
             // 
             label11.AutoSize = true;
             label11.Location = new Point(9, 88);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
-            label11.Size = new Size(199, 15);
+            label11.Size = new Size(114, 15);
             label11.TabIndex = 57;
-            label11.Text = "OCR Config (edited in the host app):";
+            label11.Text = "Default OCR Config:";
             // 
             // tabPage3
             // 
@@ -451,7 +459,7 @@
             tabPage3.Margin = new Padding(4, 3, 4, 3);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(4, 3, 4, 3);
-            tabPage3.Size = new Size(399, 302);
+            tabPage3.Size = new Size(462, 372);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Anchors";
             tabPage3.UseVisualStyleBackColor = true;
@@ -475,15 +483,6 @@
             label10.Size = new Size(173, 15);
             label10.TabIndex = 59;
             label10.Text = "Initial Search Rectangle Margin:";
-            // 
-            // OcrConfig
-            // 
-            OcrConfig.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            OcrConfig.Location = new Point(9, 106);
-            OcrConfig.Name = "OcrConfig";
-            OcrConfig.Size = new Size(446, 260);
-            OcrConfig.TabIndex = 59;
-            OcrConfig.Text = "";
             // 
             // SettingsForm
             // 
@@ -551,6 +550,6 @@
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.NumericUpDown InitialSearchRectangleMargin;
         private System.Windows.Forms.Label label10;
-        private RichTextBox OcrConfig;
+        private JsonControl OcrConfig;
     }
 }

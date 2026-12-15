@@ -17,6 +17,7 @@ namespace Cliver.PdfDocumentParser
         public System.Drawing.Color AnchorBoxColor = System.Drawing.Color.Violet;
         public System.Drawing.Color AscendantAnchorBoxColor = System.Drawing.Color.BlueViolet;
         public System.Drawing.Color TableBoxColor = System.Drawing.Color.Blue;
+        public Color DeskewMarginColor = Color.FromArgb(255, 210, 210);
 
         public float SelectionBoxBorderWidth = 1;//MS:You can access the unit of measure of the Graphics object using its PageUnit property. The unit of measure is typically pixels. A Width of 0 will result in the Pen drawing as if the Width were 1.
         public float AnchorBoxBorderWidth = 1;

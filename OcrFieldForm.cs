@@ -9,6 +9,8 @@ using System.Text.RegularExpressions;
 using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -21,49 +23,47 @@ namespace Cliver.PdfDocumentParser
             Icon = Win.AssemblyRoutines.GetAppIcon();
 
             this.templateForm = templateForm;
+
             Owner = templateForm;
+
+            ocrConfig.CommentBarHeight = 0;
 
             FormClosing += delegate (object sender, FormClosingEventArgs e)
             {
                 e.Cancel = true;
-                this.Visible = false;
+                Visible = false;
             };
 
-            Validating += delegate (object sender, CancelEventArgs e)
+            bOK.Click += delegate
             {
-                if (OcrConfig != null ? OcrConfig.ToStringByJson() != tOcrConfig.Text : !string.IsNullOrWhiteSpace(tOcrConfig.Text))
-                {
-                    try
-                    {
-                        OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(tOcrConfig.Text);
-                        templateForm.ReloadPageActiveTemplateBitmap();
-                    }
-                    catch (Exception ex)
-                    {
-                        e.Cancel = true;
-                        Message.Error2(ex);
-                        return;
-                    }
-                }
+                Close();
             };
         }
-
         TemplateForm templateForm;
+        Template.Field.Ocr field;
 
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public Ocr.Config OcrConfig
+        public void Set(Template.Field.Ocr field)
         {
-            set
-            {
-                tOcrConfig.Text = field?.ToStringByJson();
-            }
-            get;
+            this.field = field;
+            ocrConfig.SetValue(field.OcrConfig, templateForm.ocrTemplateForm.GetCompleteValue());
+        }
+        public void Test(params JObject[] js)//!!!delete me
+        {
+            ocrConfig.SetValue(js);
         }
 
-        private void bCancel_Click(object sender, EventArgs e)
+        public void Show(string templateName)
         {
-            tOcrConfig.Text = OcrConfig?.ToStringByJson();
-            Close();
+            Text = $"OCR Config [{templateName}]/Field: [{field.Name}]";
+            Show();
+            Activate();
+            //ocrFieldForm.ShowDialog();
+        }
+
+        public JObject GetLeafScopeValue()
+        {
+            var v = ocrConfig.GetValue(JsonControl.ValueMode.MarkedLeaf);
+            return v?.HasValues == true ? v : null;
         }
     }
 }

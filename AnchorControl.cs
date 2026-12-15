@@ -10,6 +10,22 @@ namespace Cliver.PdfDocumentParser
 {
     public partial class AnchorControl : UserControl
     {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                this.EnumControls((c) =>
+                {
+                    if (c is PictureBox p)
+                    {
+                        p.Image?.Dispose();
+                        p.Image = null;
+                    }
+                }, true);
+            }
+            base.Dispose(disposing);
+        }
+
         public AnchorControl()
         {
             InitializeComponent();

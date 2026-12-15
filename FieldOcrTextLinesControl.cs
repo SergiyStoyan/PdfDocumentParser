@@ -25,7 +25,10 @@ namespace Cliver.PdfDocumentParser
             ColumnOfTable.SelectedIndexChanged += delegate { synchronizeControls(); };
             synchronizeControls();
 
-            //TesseractPageSegMode.DataSource = Enum.GetValues(typeof(TesseractOCR.Enums.PageSegMode));
+            bOcrConfig.Click += delegate
+            {
+                templateForm.ocrFieldForm.Show(templateForm.name.Text);
+            };
         }
 
         void synchronizeControls()
@@ -40,20 +43,10 @@ namespace Cliver.PdfDocumentParser
             if (field == null)
                 field = new Template.Field.OcrTextLines();
             field.ColumnOfTable = (string)ColumnOfTable.SelectedItem;
-            if (SpecialOcrSettings.Checked)
-            {
-                field.AdjustLineBorders = AdjustLineBorders.Checked;
-                field.SingleFieldFromFieldImage = SingleFieldFromFieldImage.Checked;
-                field.ColumnCellFromCellImage = ColumnCellFromCellImage.Checked;
-                field.OcrConfig = Serialization.Json.Deserialize<Ocr.Config>(OcrConfig.Text);
-            }
-            else
-            {
-                field.AdjustLineBorders = null;
-                field.SingleFieldFromFieldImage = null;
-                field.ColumnCellFromCellImage = null;
-                field.OcrConfig = null;
-            }
+            field.AdjustLineBorders = AdjustLineBorders.Checked == template.AdjustLineBorders ? null : AdjustLineBorders.Checked;
+            field.SingleFieldFromFieldImage = SingleFieldFromFieldImage.Checked == template.SingleFieldFromFieldImage ? null : SingleFieldFromFieldImage.Checked;
+            field.ColumnCellFromCellImage = ColumnCellFromCellImage.Checked == template.ColumnCellFromCellImage ? null : ColumnCellFromCellImage.Checked;
+            field.OcrConfig = templateForm.ocrFieldForm.GetLeafScopeValue();
             return field;
         }
 
@@ -63,6 +56,8 @@ namespace Cliver.PdfDocumentParser
             if (field == null)
                 field = new Template.Field.OcrTextLines();
 
+            templateForm.ocrFieldForm.Set(field);
+
             List<string> fieldNames = template.Fields.Where(a => a.ColumnOfTable == null).Select(a => a.Name).Distinct().ToList();
             fieldNames.Remove(field.Name);
             fieldNames.Insert(0, "");
@@ -70,11 +65,10 @@ namespace Cliver.PdfDocumentParser
 
             ColumnOfTable.SelectedItem = field.ColumnOfTable;
 
-            SpecialOcrSettings.Checked = field.AdjustLineBorders != null || field.SingleFieldFromFieldImage != null || field.ColumnCellFromCellImage != null || field.OcrConfig != null;
+            SpecialOcrSettings.Checked = field.AdjustLineBorders != null || field.SingleFieldFromFieldImage != null || field.ColumnCellFromCellImage != null || field.OcrConfig?.HasValues == true;
             AdjustLineBorders.Checked = field.AdjustLineBorders ?? template.AdjustLineBorders;
             SingleFieldFromFieldImage.Checked = field.SingleFieldFromFieldImage ?? template.SingleFieldFromFieldImage;
             ColumnCellFromCellImage.Checked = field.ColumnCellFromCellImage ?? template.ColumnCellFromCellImage;
-            OcrConfig.Text = field.OcrConfig?.ToStringByJson();
 
             if (value != null)
             {
