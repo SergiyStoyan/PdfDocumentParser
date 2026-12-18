@@ -14,6 +14,7 @@ using iTextSharp.text.pdf.parser;
 using System.Diagnostics;
 using PDFtoImage;
 using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -22,7 +23,13 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public static partial class Pdf
     {
-        static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution, bool byFile = false)
+        static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution)
+        {
+            using SKBitmap skBitmap = RenderSKBitmap(pdfFile, pageI, resolution);
+            return skBitmap.ToBitmap();
+        }
+
+        static public SKBitmap RenderSKBitmap(string pdfFile, int pageI, int resolution)
         {
             var options = new RenderOptions(Dpi: resolution)
             {
@@ -30,12 +37,7 @@ namespace Cliver.PdfDocumentParser
                 WithAnnotations = true
             };
             using var pdfStream = File.OpenRead(pdfFile);
-            using SKBitmap skBitmap = Conversion.ToImage(pdfStream, page: pageI - 1/*0-based*/, options: options);
-            using var imageStream = new MemoryStream();
-            skBitmap.Encode(imageStream, SKEncodedImageFormat.Png, 100);
-            imageStream.Position = 0;
-            using var tempBitmap = new Bitmap(imageStream);
-            return new Bitmap(tempBitmap);
+            return Conversion.ToImage(pdfStream, page: pageI - 1/*0-based*/, options: options);
         }
 
         //public static System.Drawing.Size GetPageSize(PdfReader pdfReader, int pageI)
@@ -43,7 +45,7 @@ namespace Cliver.PdfDocumentParser
         //    iTextSharp.text.Rectangle r = pdfReader.GetPageSize(pageI);
         //    return new System.Drawing.Size((int)r.Width, (int)r.Height);
         //}
-     
+
         static public List<CharBox> GetCharBoxsFromPage(PdfReader pdfReader, int pageI, bool removeDuplicates)
         {
             var r = pdfReader.GetPageSize(pageI);

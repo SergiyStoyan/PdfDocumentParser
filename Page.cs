@@ -53,7 +53,7 @@ namespace Cliver.PdfDocumentParser
         {
             get
             {
-                if (_bitmap == null)
+                if (_bitmap == null)//!!!consider switch SKBitmap
                     _bitmap = Pdf.RenderBitmap(PageCollection.PdfFile, Number, Settings.Config.PdfPageImageResolution);
                 return _bitmap;
             }

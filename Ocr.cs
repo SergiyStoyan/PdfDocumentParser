@@ -14,6 +14,7 @@ using SkiaSharp;
 using System.Runtime.InteropServices;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using SkiaSharp.Views.Desktop;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -81,40 +82,45 @@ namespace Cliver.PdfDocumentParser
 
         public static SKBitmap GetSKBitmap(Bitmap b)
         {
-            var imageInfo = new SKImageInfo(
-                b.Width,
-                b.Height,
-                SKColorType.Bgra8888,
-                SKAlphaType.Premul,
-                SKColorSpace.CreateSrgb());
-            var skBitmap = new SKBitmap(imageInfo);
-            // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
-            BitmapData bmpData = b.LockBits(
-                new Rectangle(0, 0, b.Width, b.Height),
-                ImageLockMode.ReadOnly,
-                PixelFormat.Format32bppPArgb);
-            try
-            {
-                IntPtr srcBase = bmpData.Scan0;
-                IntPtr dstBase = skBitmap.GetPixels();
-                int dstRowBytes = skBitmap.RowBytes;
-                int copyBytesPerRow = b.Width * 4;
-                byte[] rowBuffer = new byte[copyBytesPerRow];
-
-                for (int y = 0; y < b.Height; y++)
-                {
-                    IntPtr srcRow = srcBase + (y * bmpData.Stride);
-                    IntPtr dstRow = dstBase + (y * dstRowBytes);
-                    Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
-                    Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
-                }
-            }
-            finally
-            {
-                b.UnlockBits(bmpData);
-            }
-            return skBitmap;
+            return b.ToSKBitmap();
         }
+
+        //public static SKBitmap GetSKBitmap(Bitmap b)//works well but the built-in method seems to be more effective
+        //{
+        //    var imageInfo = new SKImageInfo(
+        //        b.Width,
+        //        b.Height,
+        //        SKColorType.Bgra8888,
+        //        SKAlphaType.Premul,
+        //        SKColorSpace.CreateSrgb());
+        //    var skBitmap = new SKBitmap(imageInfo);
+        //    // Passing Format32bppPArgb converts any source format on-the-fly without Clone()
+        //    BitmapData bmpData = b.LockBits(
+        //        new Rectangle(0, 0, b.Width, b.Height),
+        //        ImageLockMode.ReadOnly,
+        //        PixelFormat.Format32bppPArgb);
+        //    try
+        //    {
+        //        IntPtr srcBase = bmpData.Scan0;
+        //        IntPtr dstBase = skBitmap.GetPixels();
+        //        int dstRowBytes = skBitmap.RowBytes;
+        //        int copyBytesPerRow = b.Width * 4;
+        //        byte[] rowBuffer = new byte[copyBytesPerRow];
+
+        //        for (int y = 0; y < b.Height; y++)
+        //        {
+        //            IntPtr srcRow = srcBase + (y * bmpData.Stride);
+        //            IntPtr dstRow = dstBase + (y * dstRowBytes);
+        //            Marshal.Copy(srcRow, rowBuffer, 0, copyBytesPerRow);
+        //            Marshal.Copy(rowBuffer, 0, dstRow, copyBytesPerRow);
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        b.UnlockBits(bmpData);
+        //    }
+        //    return skBitmap;
+        //}
 
         public const double MinimalRotationAngle = 0.15;
 

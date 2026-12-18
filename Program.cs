@@ -14,7 +14,10 @@ using System.Text;
 /*
 TBD: 
 
-- ?migrate to NET5 (!!!while it works, the forms were displayed deteriorated despite DPI settings. Also VS winform designer under NET5 is buggy!)
+- Bitmap => SKBitmap
+
+
+
 
 - multiple anchor matches. In a field: set multiple anchor. In API: GetMultipleField();
 
@@ -29,7 +32,6 @@ for scan processing:
 
 - ?migrate to iText7 (!!! 7.1.15 has the following bugs: -some pdf's are read in wrong encoding; -wrong and sometimes very wrong GetAscentLine(); -new PdfReader(file) locks file forever if read error;)
 
-- ?migrate to WPF;
 - ?change anchor id->name (involves condition expressions)
  */
 namespace Cliver.PdfDocumentParser
