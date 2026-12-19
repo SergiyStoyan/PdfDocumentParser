@@ -25,12 +25,6 @@ namespace Cliver.PdfDocumentParser
     /// </summary>
     public static partial class Pdf
     {
-        static public System.Drawing.Bitmap RenderBitmap(string pdfFile, int pageI, int resolution)
-        {
-            using SKBitmap skBitmap = RenderSKBitmap(pdfFile, pageI, resolution);
-            return skBitmap.ToBitmap();
-        }
-
         static public SKBitmap RenderSKBitmap(string pdfFile, int pageI, int resolution)
         {
             var options = new RenderOptions(Dpi: resolution)

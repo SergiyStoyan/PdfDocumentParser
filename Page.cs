@@ -35,8 +35,8 @@ namespace Cliver.PdfDocumentParser
         {
             lock (this)
             {
-                _bitmap?.Dispose();
-                _bitmap = null;
+                _skBitmap?.Dispose();
+                _skBitmap = null;
                 _activeTemplateBitmap?.Dispose();
                 _activeTemplateBitmap = null;
                 _activeTemplateSKBitmap?.Dispose();
@@ -50,16 +50,16 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
-        internal Bitmap Bitmap
+        internal SKBitmap SKBitmap
         {
             get
             {
-                if (_bitmap == null)//!!!consider switch SKBitmap
-                    _bitmap = Pdf.RenderBitmap(PageCollection.PdfFile, Number, Settings.Config.PdfPageImageResolution);
-                return _bitmap;
+                if (_skBitmap == null)//!!!consider switch SKBitmap
+                    _skBitmap = Pdf.RenderSKBitmap(PageCollection.PdfFile, Number, Settings.Config.PdfPageImageResolution);
+                return _skBitmap;
             }
         }
-        Bitmap _bitmap;
+        SKBitmap _skBitmap;
 
         internal void OnActiveTemplateUpdating(Template newTemplate)
         {
@@ -119,9 +119,33 @@ namespace Cliver.PdfDocumentParser
                 {
                     if (PageCollection.ActiveTemplate == null)
                         return null;
+                    _activeTemplateBitmap = ActiveTemplateSKBitmap.ToBitmap();
+                }
+                return _activeTemplateBitmap;
+            }
+        }
+        Bitmap _activeTemplateBitmap = null;
 
-                    _activeTemplateBitmap = new Bitmap(Bitmap);//(!)it sets to 96dpi
-                    _activeTemplateBitmap.SetResolution(Bitmap.HorizontalResolution, Bitmap.VerticalResolution);
+        internal SKBitmap ActiveTemplateSKBitmap
+        {
+            get
+            {
+                if (_activeTemplateSKBitmap == null)
+                {
+                    _activeTemplateImageData = null;
+                    _activeTemplateBitmap?.Dispose();
+                    _activeTemplateBitmap = null;
+                    _activeTemplateSKBitmap?.Dispose();
+                    _activeTemplateSKBitmap = null;
+                    _activeTemplateOcrCharBoxs = null;
+                    _activeTemplateCvImage?.Dispose();
+                    _activeTemplateCvImage = null;
+
+                    if (PageCollection.ActiveTemplate == null)
+                        return null;
+
+                    _activeTemplateSKBitmap = SKBitmap.Copy();
+                    //_activeTemplateSKBitmap.SetResolution(Bitmap.HorizontalResolution, Bitmap.VerticalResolution);
 
                     switch (PageCollection.ActiveTemplate.PageRotation)
                     {
@@ -129,25 +153,22 @@ namespace Cliver.PdfDocumentParser
                             RotationAngle = 0;
                             break;
                         case Template.PageRotations.Clockwise90:
-                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                            ImageRoutines.RotateOrthogonal(ref _activeTemplateSKBitmap, ImageRoutines.Rotations.Clockwise90);
                             RotationAngle = 90;
                             break;
                         case Template.PageRotations.Clockwise180:
-                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
+                            ImageRoutines.RotateOrthogonal(ref _activeTemplateSKBitmap, ImageRoutines.Rotations.Clockwise180);
                             RotationAngle = 180;
                             break;
                         case Template.PageRotations.Clockwise270:
-                            _activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                            ImageRoutines.RotateOrthogonal(ref _activeTemplateSKBitmap, ImageRoutines.Rotations.Clockwise270);
                             RotationAngle = -90;
                             break;
                         case Template.PageRotations.AutoDetection:
                             if (PageCollection.ActiveTemplate.UsesOCR())//ignore if not OCR
                                 try
                                 {
-                                    _activeTemplateSKBitmap?.Dispose();
-                                    _activeTemplateSKBitmap = _activeTemplateBitmap.ToSKBitmap();
                                     Ocr.This.StraightenImage(ref _activeTemplateSKBitmap, out double angleDegrees, JsonRoutines.GetUpdated(new Ocr.Config(), PageCollection.ActiveTemplate.OcrConfig));
-                                    ImageRoutines.Rotate(ref _activeTemplateBitmap, angleDegrees, Settings.Appearance.DeskewMarginColor);
                                     RotationAngle = angleDegrees;
                                 }
                                 catch (Exception e)//on page with no text
@@ -166,10 +187,14 @@ namespace Cliver.PdfDocumentParser
                     {
                         if (PageCollection.ActiveTemplate.Deskew != null)
                         {
-                            Deskewer.Deskew(ref _activeTemplateBitmap, PageCollection.ActiveTemplate.Deskew);
+                            Bitmap b = _activeTemplateSKBitmap.ToBitmap();
+                            Deskewer.Deskew(ref b, PageCollection.ActiveTemplate.Deskew);//!!!consider to rewrite for SKBitmap
+                            _activeTemplateSKBitmap = b.ToSKBitmap();
+                            b.Dispose();
                         }
 
-                        PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(ref _activeTemplateBitmap);
+                        if (PageCollection.ActiveTemplate.BitmapPreprocessor != null)
+                            PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(ref _activeTemplateSKBitmap);//!!!consider to switch to SKBitmpa
 
                         if (PageCollection.ActiveTemplate.ScalingAnchorId > 0)
                         {
@@ -177,33 +202,13 @@ namespace Cliver.PdfDocumentParser
                             if (DetectedImageScale == 0)
                                 Log.Warning("Could not detect image scale.");
                             else if (DetectedImageScale != 1)
-                            {
-                                Bitmap b = _activeTemplateBitmap;
-                                _activeTemplateBitmap = Win.ImageRoutines.GetScaled(b, 1f / DetectedImageScale);
-                                b.Dispose();
-                                _activeTemplateSKBitmap?.Dispose();
-                                _activeTemplateSKBitmap = null;
-                                _activeTemplateCvImage?.Dispose();
-                                _activeTemplateCvImage = null;
-                                _activeTemplateOcrCharBoxs = null;
-                            }
+                                ImageRoutines.Scale(ref _activeTemplateSKBitmap, 1f / DetectedImageScale);
                             Log.Inform("Detected image scale: " + DetectedImageScale);
                         }
                         else
                             DetectedImageScale = -1;
                     }
                 }
-                return _activeTemplateBitmap;
-            }
-        }
-        Bitmap _activeTemplateBitmap = null;
-
-        internal SKBitmap ActiveTemplateSKBitmap
-        {
-            get
-            {
-                if (_activeTemplateSKBitmap == null)
-                    _activeTemplateSKBitmap = ActiveTemplateBitmap.ToSKBitmap();
                 return _activeTemplateSKBitmap;
             }
         }

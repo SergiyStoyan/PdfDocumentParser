@@ -9,12 +9,14 @@ using System.Linq;
 using System.IO;
 using System.Reflection;
 using System.Drawing;
+using SkiaSharp;
 
 namespace Cliver.PdfDocumentParser
 {
     public abstract class BitmapPreprocessor
     {
-        public abstract void GetProcessed(ref Bitmap bitmap);
+        //public abstract void GetProcessed(ref Bitmap bitmap);
+        public abstract void GetProcessed(ref SKBitmap bitmap);
 
         public static Type CompileBitmapPreprocessorType(string bitmapPreprocessorClassDefinition)
         {

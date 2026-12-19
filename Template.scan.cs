@@ -88,22 +88,20 @@ namespace Cliver.PdfDocumentParser
         {
             get
             {
-                if (bitmapPreprocessor == null)
+                if (!bitmapPreprocessorSet)
                 {
-                    if (string.IsNullOrWhiteSpace(Compiler.RemoveComments(BitmapPreprocessorClassDefinition)))
-                        bitmapPreprocessor = new EmptyBitmapPreprocessor();
-                    else
-                        bitmapPreprocessor = BitmapPreprocessor.CreateBitmapPreprocessor(this);
+                    if (!string.IsNullOrWhiteSpace(Compiler.RemoveComments(BitmapPreprocessorClassDefinition)))
+                        field = BitmapPreprocessor.CreateBitmapPreprocessor(this);
                 }
-                return bitmapPreprocessor;
+                return field;
             }
         }
-        BitmapPreprocessor bitmapPreprocessor;
-        internal class EmptyBitmapPreprocessor : BitmapPreprocessor
-        {
-            public override void GetProcessed(ref Bitmap bitmap)
-            {
-            }
-        }
+        bool bitmapPreprocessorSet;
+        //internal class EmptyBitmapPreprocessor : BitmapPreprocessor
+        //{
+        //    public override void GetProcessed(ref Bitmap bitmap)
+        //    {
+        //    }
+        //}
     }
 }

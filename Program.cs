@@ -14,11 +14,6 @@ using System.Text;
 /*
 TBD: 
 
-- Bitmap => SKBitmap
-
-
-
-
 - multiple anchor matches. In a field: set multiple anchor. In API: GetMultipleField();
 
 for scan processing:

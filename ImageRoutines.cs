@@ -18,6 +18,35 @@ namespace Cliver.PdfDocumentParser
 {
     public static class ImageRoutines
     {
+        /// <summary>
+        /// (!)The source SKBitmap is disposed.
+        /// </summary>
+        /// <param name="b"></param>
+        /// <param name="factor"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public static void Scale(ref SKBitmap b, float factor)
+        {
+            if (b == null)
+                throw new ArgumentNullException(nameof(b));
+            if (factor <= 0)
+                throw new ArgumentOutOfRangeException(nameof(factor), "Scale factor must be greater than zero.");
+            if (Math.Abs(factor - 1f) < 0.0001f)
+                return;
+
+            int newWidth = Math.Max(1, (int)Math.Round(b.Width * factor));
+            int newHeight = Math.Max(1, (int)Math.Round(b.Height * factor));
+
+            var info = new SKImageInfo(newWidth, newHeight, b.ColorType, b.AlphaType);
+            var sampling = new SKSamplingOptions(SKCubicResampler.Mitchell);
+
+            var b2 = b.Resize(info, sampling) ?? throw new InvalidOperationException("Failed to resize SKBitmap.");
+            b.Dispose();
+            b = b2;
+        }
+
         //public static SKBitmap GetSKBitmap(Bitmap b)//works well but the built-in method seems to be more effective
         //{
         //    var imageInfo = new SKImageInfo(
@@ -62,6 +91,11 @@ namespace Cliver.PdfDocumentParser
             Clockwise180 = 180,
             Clockwise270 = 270,
         }
+        /// <summary>
+        /// (!)The source SKBitmap is disposed.
+        /// </summary>
+        /// <param name="b"></param>
+        /// <param name="rotation"></param>
         public static void RotateOrthogonal(ref SKBitmap b, Rotations rotation)
         {
             if (rotation == Rotations.NONE)
@@ -116,6 +150,12 @@ namespace Cliver.PdfDocumentParser
             b = b2;
         }
 
+        /// <summary>
+        /// (!)The source SKBitmap is disposed.
+        /// </summary>
+        /// <param name="b"></param>
+        /// <param name="angleDegrees"></param>
+        /// <param name="fillColor"></param>
         public static void Rotate(ref SKBitmap b, double angleDegrees, SKColor? fillColor = null)
         {
             if (Math.Abs(angleDegrees) < Settings.Constants.MinimalImageRotationAngle)
