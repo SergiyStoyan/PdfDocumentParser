@@ -55,11 +55,11 @@ namespace Cliver.PdfDocumentParser
         public PageRotations PageRotation = PageRotations.AutoDetection;
         public enum PageRotations
         {
-            AutoDetection,
-            NONE,
-            Clockwise90,
-            Clockwise180,
-            Clockwise270,
+            AutoDetection = 1,
+            NONE = 0,
+            Clockwise90 = 90,
+            Clockwise180 = 180,
+            Clockwise270 = 270,
         }
 
         public Deskewer.Config Deskew = null;

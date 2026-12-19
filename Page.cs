@@ -5,6 +5,7 @@
 //********************************************************************************************
 using Emgu.CV;
 using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -143,11 +144,10 @@ namespace Cliver.PdfDocumentParser
                             if (PageCollection.ActiveTemplate.UsesOCR())//ignore if not OCR
                                 try
                                 {
-                                    //_activeTemplateBitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);//!!!TEST
                                     _activeTemplateSKBitmap?.Dispose();
-                                    _activeTemplateSKBitmap = Ocr.GetSKBitmap(_activeTemplateBitmap);
+                                    _activeTemplateSKBitmap = _activeTemplateBitmap.ToSKBitmap();
                                     Ocr.This.StraightenImage(ref _activeTemplateSKBitmap, out double angleDegrees, JsonRoutines.GetUpdated(new Ocr.Config(), PageCollection.ActiveTemplate.OcrConfig));
-                                    Ocr.RotateImage(ref _activeTemplateBitmap, angleDegrees, Settings.Appearance.DeskewMarginColor);
+                                    ImageRoutines.Rotate(ref _activeTemplateBitmap, angleDegrees, Settings.Appearance.DeskewMarginColor);
                                     RotationAngle = angleDegrees;
                                 }
                                 catch (Exception e)//on page with no text
@@ -203,7 +203,7 @@ namespace Cliver.PdfDocumentParser
             get
             {
                 if (_activeTemplateSKBitmap == null)
-                    _activeTemplateSKBitmap = Ocr.GetSKBitmap(ActiveTemplateBitmap);
+                    _activeTemplateSKBitmap = ActiveTemplateBitmap.ToSKBitmap();
                 return _activeTemplateSKBitmap;
             }
         }

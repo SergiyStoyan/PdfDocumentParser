@@ -444,7 +444,7 @@ namespace Cliver.PdfDocumentParser
             return r;
         }
 
-        internal static Bitmap GetImageScaled2Pdf(Image image)
+        internal static Bitmap GetImageScaled2Pdf(System.Drawing.Image image)
         {
             int w = (int)Math.Round(image.Width * Settings.Config.Pdf2ImageResolutionRatio, 0);
             int h = (int)Math.Round(image.Height * Settings.Config.Pdf2ImageResolutionRatio, 0);

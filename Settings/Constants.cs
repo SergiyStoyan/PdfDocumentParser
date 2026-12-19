@@ -18,5 +18,6 @@ namespace Cliver.PdfDocumentParser
         public string HelpFile = @"docs\index.html";
         public float CoordinateDeviationMargin = 1f;
         public int InitialSearchRectangleMargin = 100;
+        public double MinimalImageRotationAngle = 0.15;
     }
 }
