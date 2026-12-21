@@ -10,7 +10,7 @@
 		<!-- Optional: Keeps legacy default font (Microsoft Sans Serif 8.25pt) instead of Segoe UI 9pt -->
 		<!--ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont-->
 
-		<Version>9.12.0
+		<Version>9.13.0
 .$([MSBuild]::Divide($([MSBuild]::Subtract($([System.DateTimeOffset]::UtcNow.ToUnixTimeSeconds()), 1787830000)), 600))</Version>
 		<Authors>Sergiy Stoyan</Authors>
 		<Company>CliverSoft</Company>
@@ -48,11 +48,11 @@
 		<PackageReference Include="Emgu.CV" Version="4.12.0.5764" />
 		<PackageReference Include="Emgu.CV.Bitmap" Version="4.12.0.5764" />
 		<PackageReference Include="Emgu.CV.runtime.windows" Version="4.12.0.5764" />
-		<PackageReference Include="ICSharpCode.TextEditorEx" Version="1.4.0" />
 		<PackageReference Include="itext" Version="9.8.2" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
 		<PackageReference Include="PDFtoImage" Version="5.4.0" />
 		<PackageReference Include="RapidOcrNet" Version="4.2.0" />
+		<PackageReference Include="Scintilla5.NET" Version="7.1.1" />
 		<PackageReference Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
 	</ItemGroup>
 
@@ -103,6 +103,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="CodeEditor.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
 	  <Compile Update="OcrFieldForm.cs">
 	    <SubType>Form</SubType>
 	  </Compile>

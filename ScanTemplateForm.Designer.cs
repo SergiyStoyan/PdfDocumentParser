@@ -34,7 +34,7 @@
             defaultBitmapPreprocessorClassDefinitions = new ComboBox();
             bAddClassDefinition = new Button();
             button1 = new Button();
-            bitmapPreprocessorClassDefinition = new ICSharpCode.TextEditor.TextEditorControlEx();
+            bitmapPreprocessorClassDefinition = new CodeEditor();
             DeskewBlockMaxHeight = new NumericUpDown();
             PageRotation = new ComboBox();
             label14 = new Label();
@@ -153,14 +153,11 @@
             // bitmapPreprocessorClassDefinition
             // 
             bitmapPreprocessorClassDefinition.Dock = DockStyle.Fill;
-            bitmapPreprocessorClassDefinition.FoldingStrategy = "C#";
             bitmapPreprocessorClassDefinition.Font = new Font("Courier New", 10F);
             bitmapPreprocessorClassDefinition.Location = new Point(0, 124);
             bitmapPreprocessorClassDefinition.Margin = new Padding(1);
             bitmapPreprocessorClassDefinition.Name = "bitmapPreprocessorClassDefinition";
-            bitmapPreprocessorClassDefinition.ShowVRuler = false;
             bitmapPreprocessorClassDefinition.Size = new Size(866, 248);
-            bitmapPreprocessorClassDefinition.SyntaxHighlighting = "C#";
             bitmapPreprocessorClassDefinition.TabIndex = 78;
             // 
             // DeskewBlockMaxHeight
@@ -528,7 +525,7 @@
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button bApply;
-        private ICSharpCode.TextEditor.TextEditorControlEx bitmapPreprocessorClassDefinition;
+        private CodeEditor bitmapPreprocessorClassDefinition;
         private System.Windows.Forms.NumericUpDown DeskewBlockMaxHeight;
         private System.Windows.Forms.ComboBox PageRotation;
         private System.Windows.Forms.Button bAddClassDefinition;

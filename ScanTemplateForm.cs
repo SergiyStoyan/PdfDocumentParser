@@ -43,9 +43,6 @@ namespace Cliver.PdfDocumentParser
                     Deskew.Enabled = true;
             };
             ScalingAnchor.SelectedIndexChanged += delegate { changed = true; };
-            bitmapPreprocessorClassDefinition.SetHighlighting("C#");
-            bitmapPreprocessorClassDefinition.SyntaxHighlighting = "C#";
-            bitmapPreprocessorClassDefinition.FoldingStrategy = "C#";
             bitmapPreprocessorClassDefinition.TextChanged += delegate { changed = true; };
             bitmapPreprocessorClassDefinition.Enter += delegate
             {
@@ -82,7 +79,7 @@ namespace Cliver.PdfDocumentParser
         //}
 
         internal void SetUI(Template t, bool updateSharedValuesOnly)
-        { 
+        {
             Text = "Image preprocessing for '" + t.Name + "'";
             if (!updateSharedValuesOnly)
             {
@@ -173,7 +170,7 @@ namespace Cliver.PdfDocumentParser
         {
             if (!changed)
                 return;
-            bitmapPreprocessorClassDefinition.Document.MarkerStrategy.RemoveAll(marker => true);
+            bitmapPreprocessorClassDefinition.ClearErrors();
             if (!string.IsNullOrWhiteSpace(Compiler.RemoveComments(bitmapPreprocessorClassDefinition.Text)))
                 try
                 {
@@ -182,11 +179,7 @@ namespace Cliver.PdfDocumentParser
                 catch (Compiler.Exception ex)
                 {
                     foreach (Compiler.Error ce in ex.Data.Values)
-                    {
-                        ICSharpCode.TextEditor.Document.TextMarker tm = new ICSharpCode.TextEditor.Document.TextMarker(ce.P1, ce.P2 - ce.P1, ICSharpCode.TextEditor.Document.TextMarkerType.WaveLine, System.Drawing.Color.Red);
-                        tm.ToolTip = ce.Message;
-                        bitmapPreprocessorClassDefinition.Document.MarkerStrategy.AddMarker(tm);
-                    }
+                        bitmapPreprocessorClassDefinition.AddError(ce.P1, ce.P2 - ce.P1, ce.Message);
                     throw;
                 }
         }
