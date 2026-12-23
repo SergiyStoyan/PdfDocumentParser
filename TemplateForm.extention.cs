@@ -380,7 +380,8 @@ namespace Cliver.PdfDocumentParser
             t.Anchors = t.Anchors.OrderBy(a => a.Id).ToList();
 
             if (saving)
-                t.GetScalingAnchor();//check is it is correct;
+                if (t.ScalingAnchorId != null && t.GetScalingAnchor() == null)
+                    throw new Exception($"{nameof(t.ScalingAnchorId)} does not exist!");
 
             t.Conditions = new List<Template.Condition>();
             foreach (DataGridViewRow r in conditions.Rows)

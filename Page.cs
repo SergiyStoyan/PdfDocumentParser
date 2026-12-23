@@ -196,7 +196,7 @@ namespace Cliver.PdfDocumentParser
                         if (PageCollection.ActiveTemplate.BitmapPreprocessor != null)
                             PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(ref _activeTemplateSKBitmap);//!!!consider to switch to SKBitmpa
 
-                        if (PageCollection.ActiveTemplate.ScalingAnchorId !=null)
+                        if (PageCollection.ActiveTemplate.ScalingAnchorId != null)
                         {
                             DetectedImageScale = detectScaleByScalingAnchor();
                             if (DetectedImageScale == 0)
@@ -281,6 +281,8 @@ namespace Cliver.PdfDocumentParser
         float detectScaleByScalingAnchor()
         {
             Template.Anchor.CvImage sda = PageCollection.ActiveTemplate.GetScalingAnchor();
+            if (sda == null)
+                return 0;
             CvImage searchRectangleCI;
             if (sda.SearchRectangleMargin >= 0)
             {

@@ -35,6 +35,117 @@ namespace Cliver.PdfDocumentParser
             }
         }
 
+        public static class AdaptiveLineTextBuilder
+        {
+            public static string BuildLineText<CharBoxT>(List<CharBoxT> orderedLineChars, string spaceRepresentative = " ") where CharBoxT : CharBox, new()
+            {
+                if (orderedLineChars == null || orderedLineChars.Count == 0)
+                    return string.Empty;
+
+                // Filter out zero-width control artifacts while retaining explicit space boxes
+                var chars = orderedLineChars
+                    .Where(c => c.R.Width > 0 || c.Char == " ")
+                    .OrderBy(c => c.R.Left)
+                    .ToList();
+
+                if (chars.Count == 0)
+                    return string.Empty;
+
+                // 1. Collect normalized horizontal gaps between consecutive non-space glyphs
+                var nonSpaceChars = chars.Where(c => c.Char != " ").ToList();
+                if (nonSpaceChars.Count == 0)
+                    return string.Empty;
+
+                var normalizedGaps = new List<float>();
+                for (int i = 1; i < nonSpaceChars.Count; i++)
+                {
+                    float gap = nonSpaceChars[i].R.Left - nonSpaceChars[i - 1].R.Right;
+                    float localHeight = Math.Max(nonSpaceChars[i].R.Height, nonSpaceChars[i - 1].R.Height);
+                    if (localHeight > 0)
+                        normalizedGaps.Add(Math.Max(0f, gap / localHeight));
+                }
+
+                // 2. Determine the adaptive normalized threshold for this line
+                float splitRatio = ComputeAdaptiveSplitRatio(normalizedGaps);
+
+                // 3. Reconstruct string using non-space glyphs + adaptive threshold
+                //    (Ignoring raw PDF space entities avoids double-spaces and broken source spaces)
+                var result = new List<string> { nonSpaceChars[0].Char };
+
+                for (int i = 1; i < nonSpaceChars.Count; i++)
+                {
+                    var prev = nonSpaceChars[i - 1];
+                    var curr = nonSpaceChars[i];
+
+                    float gap = curr.R.Left - prev.R.Right;
+                    float localHeight = Math.Max(curr.R.Height, prev.R.Height);
+                    float ratio = localHeight > 0 ? gap / localHeight : 0f;
+
+                    // Optional: tighten threshold slightly when transitioning letter <-> digit or lowercase -> Uppercase
+                    float effectiveThreshold = splitRatio;
+                    if ((char.IsDigit(prev.Char[0]) != char.IsDigit(curr.Char[0])) ||
+                        (char.IsLower(prev.Char[0]) && char.IsUpper(curr.Char[0])))
+                    {
+                        effectiveThreshold *= 0.85f;
+                    }
+
+                    if (ratio >= effectiveThreshold)
+                        result.Add(spaceRepresentative);
+
+                    result.Add(curr.Char.ToString());
+                }
+
+                return string.Concat(result);
+            }
+
+            /// <summary>
+            /// Uses 1D 2-means clustering on height-normalized gaps to separate intra-word kerning
+            /// from inter-word spaces, bounded by safe typography priors [0.18, 0.35].
+            /// </summary>
+            private static float ComputeAdaptiveSplitRatio(List<float> ratios)
+            {
+                const float defaultRatio = 0.22f; // ~22% of glyph height is a reliable cross-font baseline
+                const float minRatio = 0.16f;     // Prevents splitting wide-kerned uppercase letters (e.g. "T O T A L")
+                const float maxRatio = 0.36f;     // Prevents merging tightly packed table columns/words
+
+                if (ratios.Count < 4)
+                    return defaultRatio;
+
+                // Ignore huge column gaps (> 1.0x height) so they don't skew the inter-word cluster centroid
+                var wordScaleRatios = ratios.Where(r => r < 1.0f).ToList();
+                if (wordScaleRatios.Count < 4)
+                    return defaultRatio;
+
+                float cIntra = wordScaleRatios.Min(); // Initial intra-word centroid (tight kerning)
+                float cInter = wordScaleRatios.Max(); // Initial inter-word centroid (word space)
+
+                // If all gaps on the line are uniformly tight (single long word/ID), don't force a split
+                if (cInter - cIntra < 0.12f)
+                    return Math.Max(defaultRatio, cInter + 0.05f);
+
+                // 6 iterations of 1D 2-means convergence
+                for (int iter = 0; iter < 6; iter++)
+                {
+                    float mid = (cIntra + cInter) / 2f;
+                    var intraGroup = wordScaleRatios.Where(r => r <= mid).ToList();
+                    var interGroup = wordScaleRatios.Where(r => r > mid).ToList();
+
+                    if (intraGroup.Count == 0 || interGroup.Count == 0)
+                        break;
+
+                    cIntra = intraGroup.Average();
+                    cInter = interGroup.Average();
+                }
+
+                // Verify the two clusters are genuinely distinct (inter-word gap at least ~2x intra-word gap)
+                if (cInter < Math.Max(minRatio, cIntra * 1.8f))
+                    return defaultRatio;
+
+                float boundary = (cIntra + cInter) / 2f;
+                return Math.Clamp(boundary, minRatio, maxRatio);
+            }
+        }
+
         public static List<Line<CharBoxT>> GetLines<CharBoxT>(IEnumerable<CharBoxT> cbs, TextAutoInsertSpace textAutoInsertSpace, CharFilter charFilter) where CharBoxT : CharBox, new()
         {
             if (textAutoInsertSpace?.IgnoreSourceSpaces == true)
@@ -111,6 +222,7 @@ namespace Cliver.PdfDocumentParser
                             i += spaceNumber;
                         }
                     }
+            //   AdaptiveLineTextBuilder.BuildLineText(l.CharBoxs);
 
             return lines;
         }

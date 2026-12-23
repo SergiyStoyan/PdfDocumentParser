@@ -14,6 +14,8 @@ using System.Text;
 /*
 TBD: 
 
+- integrate AdaptiveLineTextBuilder;
+
 - multiple anchor matches. In a field: set multiple anchor. In API: GetMultipleField();
 
 for scan processing:
