@@ -383,7 +383,7 @@ namespace Cliver.PdfDocumentParser
                 ActualField = actualfield;
                 ActualRectangle = actualRectangle;
                 TableFieldActualInfo = tableFieldActualInfo;
-                Found = ActualRectangle != null;
+                Found = ActualRectangle != null && (actualfield is not Template.Field.Pdf || page.PdfCharBoxs.Count > 0);
                 types2cachedValue = new HandyDictionary<Template.Field.Types, object>(
                     disposeValue: (object v) =>
                     {

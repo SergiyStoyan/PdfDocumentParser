@@ -427,11 +427,6 @@ namespace Cliver.PdfDocumentParser
                 case Template.Anchor.Types.PdfText:
                     {
                         Template.Anchor.PdfText pt = (Template.Anchor.PdfText)a;
-                        if (pt.CharBoxs == null)
-                        {
-                            patternCell.Value = null;
-                            break;
-                        }
                         StringBuilder sb = new StringBuilder();
                         foreach (var l in Page.GetLines(pt.CharBoxs.Select(x => new Pdf.CharBox { Char = x.Char, R = x.Rectangle.GetSystemRectangleF() }), new TextAutoInsertSpace { IgnoreSourceSpaces = textAutoInsertSpace_IgnoreSourceSpaces.Checked, Threshold = (float)textAutoInsertSpace_Threshold.Value/*, Representative*/}, null))
                         {
@@ -445,11 +440,6 @@ namespace Cliver.PdfDocumentParser
                 case Template.Anchor.Types.OcrText:
                     {
                         Template.Anchor.OcrText ot = (Template.Anchor.OcrText)a;
-                        if (ot.CharBoxs == null)
-                        {
-                            patternCell.Value = null;
-                            break;
-                        }
                         StringBuilder sb = new StringBuilder();
                         foreach (var l in Page.GetLines(ot.CharBoxs.Select(x => new Ocr.CharBox { Char = x.Char, R = x.Rectangle.GetSystemRectangleF() }), new TextAutoInsertSpace { IgnoreSourceSpaces = textAutoInsertSpace_IgnoreSourceSpaces.Checked, Threshold = (float)textAutoInsertSpace_Threshold.Value/*, Representative*/}, null))
                         {

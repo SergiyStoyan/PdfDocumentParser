@@ -15,48 +15,12 @@ namespace Cliver
 {
     public class CodeEditor : ScintillaNET.Scintilla
     {
-        static void applyCSharpTheme(Scintilla editor)
-        {
-            editor.StyleResetDefault();
-            editor.Styles[Style.Default].Font = "Consolas";
-            editor.Styles[Style.Default].Size = 10;
-            editor.StyleClearAll();
-
-            editor.LexerName = "cpp";
-
-            // Enable C# interpolated strings ($"...") and raw strings ("""...""")
-            editor.SetProperty("lexer.cpp.allow.dollars", "1");
-            editor.SetProperty("lexer.cpp.backquoted.strings", "1");
-
-            // Visual Studio Light Theme Colors
-            editor.Styles[Style.Cpp.Default].ForeColor = Color.Black;
-            editor.Styles[Style.Cpp.Comment].ForeColor = Color.FromArgb(0, 128, 0);
-            editor.Styles[Style.Cpp.CommentLine].ForeColor = Color.FromArgb(0, 128, 0);
-            editor.Styles[Style.Cpp.CommentDoc].ForeColor = Color.FromArgb(128, 128, 128);
-            editor.Styles[Style.Cpp.Number].ForeColor = Color.FromArgb(9, 134, 88);
-            editor.Styles[Style.Cpp.Word].ForeColor = Color.Blue;                        // Control & declaration keywords
-            editor.Styles[Style.Cpp.Word2].ForeColor = Color.FromArgb(43, 145, 175);     // Built-in & common types
-            editor.Styles[Style.Cpp.String].ForeColor = Color.FromArgb(163, 21, 21);
-            editor.Styles[Style.Cpp.StringEol].ForeColor = Color.FromArgb(163, 21, 21);
-            editor.Styles[Style.Cpp.Verbatim].ForeColor = Color.FromArgb(163, 21, 21);
-            editor.Styles[Style.Cpp.Character].ForeColor = Color.FromArgb(163, 21, 21);
-            editor.Styles[Style.Cpp.Preprocessor].ForeColor = Color.FromArgb(128, 128, 128);
-
-            // Keyword Set 0: C# Keywords
-            editor.SetKeywords(0, "abstract as base break case catch checked class const continue default delegate do else enum event explicit extern false finally fixed for foreach goto if implicit in interface internal is lock namespace new null operator out override params private protected public readonly ref return sealed sizeof stackalloc static struct switch this throw true try typeof unchecked unsafe using virtual while async await var record init required file scoped");
-
-            // Keyword Set 1: C# Types
-            editor.SetKeywords(1, "bool byte char decimal double float int long nint nuint object sbyte short string uint ulong ushort void dynamic Task ValueTask List Dictionary HashSet IEnumerable DateTime DateTimeOffset TimeSpan Guid Exception");
-
-            editor.Margins[0].Width = 40;
-            editor.VScrollBar = true;
-        }
-
         protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
                 syntaxHighlighter?.Dispose();
+                syntaxHighlighter = null;
             }
             base.Dispose(disposing);
         }
@@ -67,10 +31,7 @@ namespace Cliver
             {
                 if (hasBeenShown || !this.Visible)
                     return;
-
                 hasBeenShown = true;
-
-                //applyCSharpTheme(this);
 
                 syntaxHighlighter = new RoslynScintillaSyntaxHighlighter(this);
 

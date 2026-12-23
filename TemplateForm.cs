@@ -274,7 +274,7 @@ namespace Cliver.PdfDocumentParser
                                         case Template.Anchor.Types.PdfText:
                                             {
                                                 Template.Anchor.PdfText pt = (Template.Anchor.PdfText)a;
-                                                pt.CharBoxs = new List<Template.Anchor.PdfText.CharBox>();
+                                                pt.CharBoxs.Clear();
                                                 foreach (Pdf.CharBox cb in Pdf.GetCharBoxsSurroundedByRectangle(pages[currentPageI].PdfCharBoxs, r.GetSystemRectangleF(), true))
                                                     pt.CharBoxs.Add(new Template.Anchor.PdfText.CharBox
                                                     {
@@ -287,7 +287,7 @@ namespace Cliver.PdfDocumentParser
                                         case Template.Anchor.Types.OcrText:
                                             {
                                                 Template.Anchor.OcrText ot = (Template.Anchor.OcrText)a;
-                                                ot.CharBoxs = new List<Template.Anchor.OcrText.CharBox>();
+                                                ot.CharBoxs.Clear();
                                                 var selectedOcrCharBoxs = new List<Ocr.CharBox>();
                                                 if (ot.OcrEntirePage)
                                                     selectedOcrCharBoxs.AddRange(Ocr.GetCharBoxsSurroundedByRectangle(pages[currentPageI].ActiveTemplateOcrCharBoxs, r.GetSystemRectangleF()));

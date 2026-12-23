@@ -73,7 +73,7 @@ namespace Cliver.PdfDocumentParser
 
                 override public bool IsSet()
                 {
-                    return /*CharBoxs.Count > 0 &&*/ Size != null;
+                    return /*CharBoxs.Count > 0 && (!)empty anchors can be used to check empty space*/ Size != null;
                 }
 
                 override public System.Drawing.RectangleF Rectangle()

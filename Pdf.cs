@@ -17,6 +17,8 @@ using iText.Kernel.Pdf.Canvas.Parser;
 using iText.Kernel.Pdf.Canvas.Parser.Data;
 using iText.Kernel.Pdf.Canvas.Parser.Listener;
 using iText.Kernel.Font;
+using System.Text.RegularExpressions;
+using Microsoft.ML.OnnxRuntime;
 
 namespace Cliver.PdfDocumentParser
 {
@@ -43,7 +45,18 @@ namespace Cliver.PdfDocumentParser
             var pageSize = new RectangleF(r.GetX(), r.GetY(), r.GetWidth(), r.GetHeight());
             var listener = new CharBoxExtractionListener(CharBoxExtractionListener.Modes.Legacy, pageSize);
             var processor = new PdfCanvasProcessor(listener);
-            processor.ProcessPageContent(page);
+            try
+            {
+                processor.ProcessPageContent(page);
+            }
+            catch (Exception e)//on some scanned PDFs it throws the error: 'BuiltIn' is not a supported encoding name 
+            {
+                //if (!e.Message.Contains("'BuiltIn'"))
+                //    throw;
+                string m = "Either the page has no native Pdf chars or the PDF is unconventional/broken.";
+                Log.Error(m, e);
+                Message.Error2(m + "\r\nSee details in the log.", e);
+            }
             var cbs = listener.CharBoxs;
             if (removeDuplicates)
                 cbs = RemoveDuplicates(cbs);

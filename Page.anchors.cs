@@ -149,6 +149,8 @@ namespace Cliver.PdfDocumentParser
             {
                 case Template.Anchor.Types.PdfText:
                     {
+                        if (PdfCharBoxs.Count < 1)
+                            return false;
                         Template.Anchor.PdfText pt = (Template.Anchor.PdfText)a;
                         List<Template.Anchor.PdfText.CharBox> cbs = pt.CharBoxs;
                         if (pt.IgnoreInvisibleChars)
