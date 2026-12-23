@@ -122,13 +122,14 @@ namespace Cliver.SampleParser
             }
         }
 
-        protected override void __Loaded()
+        protected override void __Created()
         {
         }
 
-        protected override void __Saving()
+        protected override bool __Saving()
         {
             Template2s.RemoveAll(x => string.IsNullOrWhiteSpace(x.Template.Name));
+            return true;
         }
 
         //public void SaveIfTouched()

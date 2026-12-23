@@ -16,7 +16,7 @@ namespace Cliver.SampleParser
         public string InputFolder;
         public string OutputFolder;
 
-        protected override void __Loaded()
+        protected override void __Created()
         {
             if (string.IsNullOrWhiteSpace(InputFolder))
                 InputFolder = ProgramRoutines.GetAppDirectory();
@@ -24,8 +24,9 @@ namespace Cliver.SampleParser
                 OutputFolder = ProgramRoutines.GetAppDirectory();
         }
 
-        protected override void __Saving()
+        protected override bool __Saving()
         {
+            return true;
         }
     }
 }

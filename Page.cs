@@ -70,7 +70,7 @@ namespace Cliver.PdfDocumentParser
                 || newTemplate.PageRotation != PageCollection.ActiveTemplate.PageRotation
                 || !Serialization.Json.IsEqual(newTemplate.Deskew, PageCollection.ActiveTemplate.Deskew)
                 || newTemplate.ScalingAnchorId != PageCollection.ActiveTemplate.ScalingAnchorId
-                || newTemplate.ScalingAnchorId > 0 && !Serialization.Json.IsEqual(newTemplate.GetScalingAnchor(), PageCollection.ActiveTemplate.GetScalingAnchor())
+                || newTemplate.ScalingAnchorId != null && !Serialization.Json.IsEqual(newTemplate.GetScalingAnchor(), PageCollection.ActiveTemplate.GetScalingAnchor())
                 || newTemplate.BitmapPreprocessorClassDefinition != PageCollection.ActiveTemplate.BitmapPreprocessorClassDefinition
                 )
             {
@@ -196,7 +196,7 @@ namespace Cliver.PdfDocumentParser
                         if (PageCollection.ActiveTemplate.BitmapPreprocessor != null)
                             PageCollection.ActiveTemplate.BitmapPreprocessor.GetProcessed(ref _activeTemplateSKBitmap);//!!!consider to switch to SKBitmpa
 
-                        if (PageCollection.ActiveTemplate.ScalingAnchorId > 0)
+                        if (PageCollection.ActiveTemplate.ScalingAnchorId !=null)
                         {
                             DetectedImageScale = detectScaleByScalingAnchor();
                             if (DetectedImageScale == 0)

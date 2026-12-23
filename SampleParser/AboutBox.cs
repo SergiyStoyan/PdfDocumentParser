@@ -29,7 +29,7 @@ namespace Cliver.SampleParser
 
             Load += async delegate
             {
-                this.textBoxDescription.Text = await Task.Run(() => AssemblyDescription + "\r\n" + Log.GetAssembliesInfo(AssemblyRoutines.TypeLoadMode.IgnoreAssemblyFileNotFound, nameof(Cliver)));
+                this.textBoxDescription.Text = await Task.Run(() => AssemblyDescription + "\r\n" + Log.GetAssembliesInfo(AssemblyRoutines.LoadMode.IgnoreAssemblyFileNotFound, nameof(Cliver)));
             };
         }
 

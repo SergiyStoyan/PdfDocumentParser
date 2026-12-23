@@ -66,7 +66,7 @@ namespace Cliver.PdfDocumentParser
 
         public int CvImageScalePyramidStep = 2;
 
-        public int ScalingAnchorId = -1;
+        public int? ScalingAnchorId = null;
 
         public Anchor.CvImage GetScalingAnchor()
         {

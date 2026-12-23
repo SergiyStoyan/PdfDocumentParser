@@ -11,7 +11,7 @@
 <body>
     <script src="prism.js"></script>
     <div class='header'>
-        <div class='mainHeader'>Pdf Document Parser 7.*</div>
+        <div class='mainHeader'>Pdf Document Parser 9.*</div>
     </div>
 
     <div class='content'>
@@ -191,9 +191,7 @@ setLicense();
                 <td>See <a href='#anchorPdfText'>PdfText</a>.</td></tr>
                 <tr>
                     <td class='title_column'>OCR entire page</td>
-                    <td>
-                        <span class='attention'>(!)</span>This switch can completely change parsing. It is because OCR of a larger fragment and a smaller fragment of an image can give different recognition of the same text.
-                        <br>Which is better? OCR of an entire page gives sometimes more correct results, sometimes otherwise. But it always takes considerably longer than OCR of a smaller fragment which is defined by <a href='#anchorPdfText'>Search Rectangle Margin</a>.
+                    <td>This switch can affect parsing results. On well-scanned documents it is advisable to keep it ON because it improves parsing confidence.
                         <br>This switch makes sense only if <a href='#anchorPdfText'>Search Rectangle Margin</a> is on, otherwise the entire page is OCR'ed anyway.
                     </td>
                 </tr>
@@ -414,17 +412,19 @@ setLicense();
 
             <h3>Scanned document preprocessing</h3>
         <p>
-            The following options are used for preprocessing scanned PDF pages. It influences Ocr, Image type anchors and Ocr, Image type fields while Pdf types remain unaffected.
+            The following options can only be needed for preprocessing scanned PDF pages. The preprocessing influences Ocr, Image type anchors and Ocr, Image type fields while Pdf types remain unaffected.
+			<br>It is usually only required for not-well-scanned documents. 
             <table>
                 <tr><th class='title_column'>Option</th><th>Description</th></tr>
                 <tr>
                     <td class='title_column'><a name='Deskew'>Deskew</a></td>
-                    <td>It is always advisable to keep it active in templates targeting scanned documents. If deskew results are not good, tune the parameters. 
-					<br>When scanned images are very high (as POS printouts can be) and have altering skew, toggle on Column Of Blocks - it deskews an image by blocks arranged vertically.</td>
+                    <td>It is mostly a legacy option because the OCR engine preforms deskewing automatically now. 
+					Still it can be useful when a scanned image is very high (as POS printouts can be) and has altering skew: it can deskew the image by blocks arranged vertically - to make it do so, toggle on Column Of Blocks.</td>
                 </tr>
                 <tr>
                     <td class='title_column'><a name='PageRotation'>PageRotation</a></td>
-                    <td>It is intended mostly for scanned documents. A page must be correctly oriented to allow OCR working properly.</td>
+                    <td>It is intended mostly for scanned documents. A page must be correctly oriented to allow OCR working properly.
+					It is advisable to set it to AutoRotation which includes deskewing.</td>
                 </tr>
                 <tr>
                     <td class='title_column'><a name='ScaleByAnchor'>ScalingAnchorId</a></td>

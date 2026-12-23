@@ -15,7 +15,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             textAutoInsertSpace_Threshold = new NumericUpDown();
             label11 = new Label();
             CheckConditionsAutomaticallyWhenPageChanged = new CheckBox();
@@ -69,15 +69,6 @@
             Help = new LinkLabel();
             splitContainer3 = new SplitContainer();
             label10 = new Label();
-            fields = new DataGridView();
-            Name_ = new DataGridViewTextBoxColumn();
-            LeftAnchorId = new DataGridViewComboBoxColumn();
-            TopAnchorId = new DataGridViewComboBoxColumn();
-            RightAnchorId = new DataGridViewComboBoxColumn();
-            BottomAnchorId = new DataGridViewComboBoxColumn();
-            Type = new DataGridViewComboBoxColumn();
-            Value = new DataGridViewTextBoxColumn();
-            Rectangle = new DataGridViewTextBoxColumn();
             flowLayoutPanel6 = new FlowLayoutPanel();
             newField = new LinkLabel();
             duplicateField = new LinkLabel();
@@ -115,6 +106,15 @@
             rotationAngle = new TextBox();
             label16 = new Label();
             bOcrConfig = new Button();
+            Rectangle = new DataGridViewTextBoxColumn();
+            Value = new DataGridViewTextBoxColumn();
+            Type = new DataGridViewComboBoxColumn();
+            BottomAnchorId = new DataGridViewComboBoxColumn();
+            RightAnchorId = new DataGridViewComboBoxColumn();
+            TopAnchorId = new DataGridViewComboBoxColumn();
+            LeftAnchorId = new DataGridViewComboBoxColumn();
+            Name_ = new DataGridViewTextBoxColumn();
+            fields = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)textAutoInsertSpace_Threshold).BeginInit();
             flowLayoutPanel5.SuspendLayout();
             flowLayoutPanel7.SuspendLayout();
@@ -131,7 +131,6 @@
             splitContainer3.Panel1.SuspendLayout();
             splitContainer3.Panel2.SuspendLayout();
             splitContainer3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)fields).BeginInit();
             flowLayoutPanel6.SuspendLayout();
             fOcr.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)CharSizeFilterMinWidth).BeginInit();
@@ -150,6 +149,7 @@
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)fields).BeginInit();
             SuspendLayout();
             // 
             // textAutoInsertSpace_Threshold
@@ -688,8 +688,8 @@
             // 
             // SearchRectangleMargin
             // 
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            SearchRectangleMargin.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            SearchRectangleMargin.DefaultCellStyle = dataGridViewCellStyle1;
             SearchRectangleMargin.HeaderText = "Margin";
             SearchRectangleMargin.Name = "SearchRectangleMargin";
             SearchRectangleMargin.Width = 50;
@@ -763,96 +763,6 @@
             label10.Size = new Size(392, 15);
             label10.TabIndex = 49;
             label10.Text = "Anchors:";
-            // 
-            // fields
-            // 
-            fields.AllowUserToAddRows = false;
-            fields.AllowUserToDeleteRows = false;
-            fields.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            fields.Columns.AddRange(new DataGridViewColumn[] { Name_, LeftAnchorId, TopAnchorId, RightAnchorId, BottomAnchorId, Type, Value, Rectangle });
-            fields.Dock = DockStyle.Fill;
-            fields.Location = new Point(0, 135);
-            fields.Margin = new Padding(4, 3, 4, 3);
-            fields.MultiSelect = false;
-            fields.Name = "fields";
-            fields.RowHeadersWidth = 30;
-            fields.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            fields.Size = new Size(392, 235);
-            fields.TabIndex = 57;
-            // 
-            // Name_
-            // 
-            Name_.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            Name_.HeaderText = "Name";
-            Name_.MinimumWidth = 12;
-            Name_.Name = "Name_";
-            Name_.Width = 64;
-            // 
-            // LeftAnchorId
-            // 
-            LeftAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            LeftAnchorId.HeaderText = "LA";
-            LeftAnchorId.MinimumWidth = 12;
-            LeftAnchorId.Name = "LeftAnchorId";
-            LeftAnchorId.Resizable = DataGridViewTriState.True;
-            LeftAnchorId.SortMode = DataGridViewColumnSortMode.Automatic;
-            LeftAnchorId.ToolTipText = "Left Anchor";
-            LeftAnchorId.Width = 46;
-            // 
-            // TopAnchorId
-            // 
-            TopAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            TopAnchorId.HeaderText = "TA";
-            TopAnchorId.MinimumWidth = 12;
-            TopAnchorId.Name = "TopAnchorId";
-            TopAnchorId.ToolTipText = "Top Anchor";
-            TopAnchorId.Width = 27;
-            // 
-            // RightAnchorId
-            // 
-            RightAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            RightAnchorId.HeaderText = "RA";
-            RightAnchorId.MinimumWidth = 12;
-            RightAnchorId.Name = "RightAnchorId";
-            RightAnchorId.ToolTipText = "Right Anchor";
-            RightAnchorId.Width = 28;
-            // 
-            // BottomAnchorId
-            // 
-            BottomAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            BottomAnchorId.HeaderText = "BA";
-            BottomAnchorId.MinimumWidth = 12;
-            BottomAnchorId.Name = "BottomAnchorId";
-            BottomAnchorId.ToolTipText = "Bottom Anchor";
-            BottomAnchorId.Width = 28;
-            // 
-            // Type
-            // 
-            Type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            Type.HeaderText = "Type";
-            Type.MinimumWidth = 12;
-            Type.Name = "Type";
-            Type.Resizable = DataGridViewTriState.True;
-            Type.Width = 38;
-            // 
-            // Value
-            // 
-            Value.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            Value.FillWeight = 1000F;
-            Value.HeaderText = "Value";
-            Value.MinimumWidth = 120;
-            Value.Name = "Value";
-            Value.ReadOnly = true;
-            Value.Width = 120;
-            // 
-            // Rectangle
-            // 
-            Rectangle.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            Rectangle.HeaderText = "Rectangle";
-            Rectangle.MinimumWidth = 120;
-            Rectangle.Name = "Rectangle";
-            Rectangle.ReadOnly = true;
-            Rectangle.Width = 120;
             // 
             // flowLayoutPanel6
             // 
@@ -1337,6 +1247,96 @@
             bOcrConfig.UseVisualStyleBackColor = true;
             bOcrConfig.Click += bOcrMode_Click;
             // 
+            // Rectangle
+            // 
+            Rectangle.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            Rectangle.HeaderText = "Rectangle";
+            Rectangle.MinimumWidth = 120;
+            Rectangle.Name = "Rectangle";
+            Rectangle.ReadOnly = true;
+            Rectangle.Width = 120;
+            // 
+            // Value
+            // 
+            Value.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            Value.FillWeight = 1000F;
+            Value.HeaderText = "Value";
+            Value.MinimumWidth = 120;
+            Value.Name = "Value";
+            Value.ReadOnly = true;
+            Value.Width = 120;
+            // 
+            // Type
+            // 
+            Type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Type.HeaderText = "Type";
+            Type.MinimumWidth = 12;
+            Type.Name = "Type";
+            Type.Resizable = DataGridViewTriState.True;
+            Type.Width = 38;
+            // 
+            // BottomAnchorId
+            // 
+            BottomAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            BottomAnchorId.HeaderText = "BA";
+            BottomAnchorId.MinimumWidth = 12;
+            BottomAnchorId.Name = "BottomAnchorId";
+            BottomAnchorId.ToolTipText = "Bottom Anchor";
+            BottomAnchorId.Width = 28;
+            // 
+            // RightAnchorId
+            // 
+            RightAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            RightAnchorId.HeaderText = "RA";
+            RightAnchorId.MinimumWidth = 12;
+            RightAnchorId.Name = "RightAnchorId";
+            RightAnchorId.ToolTipText = "Right Anchor";
+            RightAnchorId.Width = 28;
+            // 
+            // TopAnchorId
+            // 
+            TopAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            TopAnchorId.HeaderText = "TA";
+            TopAnchorId.MinimumWidth = 12;
+            TopAnchorId.Name = "TopAnchorId";
+            TopAnchorId.ToolTipText = "Top Anchor";
+            TopAnchorId.Width = 27;
+            // 
+            // LeftAnchorId
+            // 
+            LeftAnchorId.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            LeftAnchorId.HeaderText = "LA";
+            LeftAnchorId.MinimumWidth = 12;
+            LeftAnchorId.Name = "LeftAnchorId";
+            LeftAnchorId.Resizable = DataGridViewTriState.True;
+            LeftAnchorId.SortMode = DataGridViewColumnSortMode.Automatic;
+            LeftAnchorId.ToolTipText = "Left Anchor";
+            LeftAnchorId.Width = 46;
+            // 
+            // Name_
+            // 
+            Name_.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Name_.HeaderText = "Name";
+            Name_.MinimumWidth = 12;
+            Name_.Name = "Name_";
+            Name_.Width = 64;
+            // 
+            // fields
+            // 
+            fields.AllowUserToAddRows = false;
+            fields.AllowUserToDeleteRows = false;
+            fields.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            fields.Columns.AddRange(new DataGridViewColumn[] { Name_, LeftAnchorId, TopAnchorId, RightAnchorId, BottomAnchorId, Type, Value, Rectangle });
+            fields.Dock = DockStyle.Fill;
+            fields.Location = new Point(0, 135);
+            fields.Margin = new Padding(4, 3, 4, 3);
+            fields.MultiSelect = false;
+            fields.Name = "fields";
+            fields.RowHeadersWidth = 30;
+            fields.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            fields.Size = new Size(392, 235);
+            fields.TabIndex = 57;
+            // 
             // TemplateForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1366,7 +1366,6 @@
             splitContainer3.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer3).EndInit();
             splitContainer3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)fields).EndInit();
             flowLayoutPanel6.ResumeLayout(false);
             flowLayoutPanel6.PerformLayout();
             fOcr.ResumeLayout(false);
@@ -1391,6 +1390,7 @@
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)fields).EndInit();
             ResumeLayout(false);
 
         }
@@ -1483,18 +1483,18 @@
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.NumericUpDown LinePaddingY;
         private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.DataGridView fields;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Name_;
-        private System.Windows.Forms.DataGridViewComboBoxColumn LeftAnchorId;
-        private System.Windows.Forms.DataGridViewComboBoxColumn TopAnchorId;
-        private System.Windows.Forms.DataGridViewComboBoxColumn RightAnchorId;
-        private System.Windows.Forms.DataGridViewComboBoxColumn BottomAnchorId;
-        private System.Windows.Forms.DataGridViewComboBoxColumn Type;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Value;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Rectangle;
         private CheckBox ShowFieldCharBoxes;
         private Button bOcrConfig;
         private TextBox rotationAngle;
         private Label label16;
+        private DataGridView fields;
+        private DataGridViewTextBoxColumn Name_;
+        private DataGridViewComboBoxColumn LeftAnchorId;
+        private DataGridViewComboBoxColumn TopAnchorId;
+        private DataGridViewComboBoxColumn RightAnchorId;
+        private DataGridViewComboBoxColumn BottomAnchorId;
+        private DataGridViewComboBoxColumn Type;
+        private DataGridViewTextBoxColumn Value;
+        private DataGridViewTextBoxColumn Rectangle;
     }
 }
