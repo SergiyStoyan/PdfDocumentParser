@@ -65,7 +65,7 @@ namespace Cliver.SampleParser
         {
             try
             {
-                GeneralSettings g2 = Settings.General.CreateClone();
+                GeneralSettings g2 = Settings.General.__CreateClone();
 
                 g2.InputFolder = InputFolder.Text;
                 if (string.IsNullOrWhiteSpace(g2.InputFolder))

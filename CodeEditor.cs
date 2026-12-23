@@ -27,34 +27,34 @@ namespace Cliver
 
         public CodeEditor() : base()
         {
-            VisibleChanged += delegate (object? sender, EventArgs e)
+            //VisibleChanged += delegate (object? sender, EventArgs e)
+            //{
+            //    if (hasBeenShown || !this.Visible)
+            //        return;
+            //    hasBeenShown = true;
+
+            syntaxHighlighter = new RoslynScintillaSyntaxHighlighter(this);
+
+            Margins[0].Type = MarginType.Number;
+            Margins[0].Width = 35;
+
+            errorIndicatorId = CreateIndicator(foreColor: Color.Red, style: IndicatorStyle.Squiggle);
+
+            MouseDwellTime = 400;
+            DwellStart += (s, e) =>
             {
-                if (hasBeenShown || !this.Visible)
+                if (e.Position < 0)
                     return;
-                hasBeenShown = true;
 
-                syntaxHighlighter = new RoslynScintillaSyntaxHighlighter(this);
-
-                Margins[0].Type = MarginType.Number;
-                Margins[0].Width = 35;
-
-                errorIndicatorId = CreateIndicator(foreColor: Color.Red);
-
-                MouseDwellTime = 400;
-                DwellStart += (s, e) =>
-                {
-                    if (e.Position < 0)
-                        return;
-
-                    // Find any mark covering the hovered character position
-                    foreach (var marks in indicatorIds2Mark.Values)
-                        foreach (var m in marks.Where(a => a.Message != null && e.Position >= a.Offset && e.Position < a.Offset + a.Length))
-                            CallTipShow(e.Position, m.Message);
-                };
-                DwellEnd += (s, e) => CallTipCancel();
+                // Find any mark covering the hovered character position
+                foreach (var marks in indicatorIds2Mark.Values)
+                    foreach (var m in marks.Where(a => a.Message != null && e.Position >= a.Offset && e.Position < a.Offset + a.Length))
+                        CallTipShow(e.Position, m.Message);
             };
+            DwellEnd += (s, e) => CallTipCancel();
+            //};
         }
-        private bool hasBeenShown;
+        //private bool hasBeenShown;
         private RoslynScintillaSyntaxHighlighter syntaxHighlighter;
 
         public Indicator GetIndicator(int indicatorId)
@@ -90,6 +90,7 @@ namespace Cliver
 
         public void AddError(int offset, int length, string message)
         {
+            tuneErrorRange(ref offset, ref length);
             AddMark(errorIndicatorId, offset, length, message);
         }
 
@@ -114,6 +115,27 @@ namespace Cliver
             marks.Add(new Mark(offset, length, message));
             IndicatorCurrent = indicatorId;
             IndicatorFillRange(offset, length);
+        }
+
+        void tuneErrorRange(ref int offset, ref int length)
+        {
+            int textLen = TextLength;
+            if (textLen == 0) 
+                return;
+            // Clamp offset within valid bounds
+            offset = Math.Clamp(offset, 0, textLen - 1);
+            length = Math.Max(1, length);//for errors like: ; expected
+            // If the target range starts on a newline (\r or \n), step back onto the preceding visible character
+            while (offset > 0 && (GetCharAt(offset) == '\r' || GetCharAt(offset) == '\n'))
+                offset--;
+            // Prevent the indicator from spilling across line breaks onto \r or \n
+            int maxLengthOnLine = 0;
+            while (offset + maxLengthOnLine < textLen &&
+                   maxLengthOnLine < length &&
+                   GetCharAt(offset + maxLengthOnLine) != '\r' &&
+                   GetCharAt(offset + maxLengthOnLine) != '\n')
+                maxLengthOnLine++;
+            length = Math.Max(1, maxLengthOnLine);
         }
     }
 
@@ -144,6 +166,14 @@ namespace Cliver
 
             // Trigger Roslyn classification whenever Scintilla requests styling
             _editor.StyleNeeded += OnStyleNeeded;
+            // Also trigger on TextChanged so programmatic assignments (editor.Text = "...") always colorize
+            _editor.TextChanged += (s, e) => HighlightAll();
+        }
+
+        // Call this manually after setting editor.Text if needed
+        public void HighlightAll()
+        {
+            OnStyleNeeded(_editor, new StyleNeededEventArgs(_editor, _editor.TextLength));
         }
 
         private void InitializeStyles()
@@ -153,7 +183,7 @@ namespace Cliver
             _editor.Styles[Style.Default].Size = 10;
             _editor.StyleClearAll();
 
-            // Disable built-in Lexilla lexer so we control styling manually
+            // Setting LexerName to null activates Scintilla's manual container mode (SCLEX_CONTAINER)
             _editor.LexerName = null;
 
             // Visual Studio Light Theme Palette
@@ -169,15 +199,23 @@ namespace Cliver
 
         private void InitializeWorkspace()
         {
-            // Load core .NET references so System types (String, List, Task, etc.) resolve semantically
-            var references = new[]
-            {
-                MetadataReference.CreateFromFile(typeof(object).Assembly.Location),
-                MetadataReference.CreateFromFile(typeof(Console).Assembly.Location),
-                MetadataReference.CreateFromFile(typeof(Enumerable).Assembly.Location),
-                MetadataReference.CreateFromFile(typeof(List<>).Assembly.Location),
-                MetadataReference.CreateFromFile(typeof(Task).Assembly.Location)
-            };
+            //// Load core .NET references so System types (String, List, Task, etc.) resolve semantically
+            //var references = new[]
+            //{
+            //    MetadataReference.CreateFromFile(typeof(object).Assembly.Location),
+            //    MetadataReference.CreateFromFile(typeof(Console).Assembly.Location),
+            //    MetadataReference.CreateFromFile(typeof(Enumerable).Assembly.Location),
+            //    MetadataReference.CreateFromFile(typeof(List<>).Assembly.Location),
+            //    MetadataReference.CreateFromFile(typeof(Task).Assembly.Location)
+            //};
+
+            // Load ALL .NET runtime & loaded assemblies so every framework/NuGet type & method resolves
+            var references = new List<MetadataReference>();
+            var trustedAssemblies = AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") as string;
+            if (!string.IsNullOrEmpty(trustedAssemblies))
+                foreach (var path in trustedAssemblies.Split(Path.PathSeparator))
+                    if (File.Exists(path))
+                        references.Add(MetadataReference.CreateFromFile(path));
 
             var projectInfo = ProjectInfo.Create(
                 ProjectId.CreateNewId(),

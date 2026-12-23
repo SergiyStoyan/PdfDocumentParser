@@ -69,14 +69,15 @@ namespace Cliver.SampleParser
             __Save();
         }
 
-        protected override void __Loaded()
+        protected override void __Created()
         {
             if (TemplateNames2Info == null)
                 TemplateNames2Info = new Dictionary<string, Info>();
         }
 
-        protected override void __Saving()
+        protected override bool __Saving()
         {
+            return true;
         }
     }
 }

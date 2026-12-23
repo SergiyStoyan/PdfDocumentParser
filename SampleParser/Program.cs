@@ -62,14 +62,7 @@ namespace Cliver.SampleParser
         {
             try
             {
-                PdfDocumentParser.Program.Initialize(
-                    new PdfDocumentParser.Ocr.Config
-                    {
-                        EngineMode = TesseractOCR.Enums.EngineMode.Default,
-                        Language = TesseractOCR.Enums.Language.English,
-                        VariableNames2value = new Dictionary<string, object> { }
-                    },
-                    null);
+                PdfDocumentParser.Program.Initialize();
 
                 Application.Run(MainForm.This);
             }

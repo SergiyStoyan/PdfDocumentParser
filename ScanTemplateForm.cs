@@ -145,7 +145,7 @@ namespace Cliver.PdfDocumentParser
             if (changed)
                 validate();
             t.PageRotation = (Template.PageRotations)PageRotation.SelectedIndex;
-            t.ScalingAnchorId = ScalingAnchor.SelectedItem is int ? (int)ScalingAnchor.SelectedItem : -1;
+            t.ScalingAnchorId = ScalingAnchor.SelectedItem is int ? (int)ScalingAnchor.SelectedItem : null;
             t.BitmapPreprocessorClassDefinition = bitmapPreprocessorClassDefinition.Text;
             t.CvImageScalePyramidStep = (int)CvImageScalePyramidStep.Value;
 
