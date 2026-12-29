@@ -39,6 +39,11 @@ namespace Cliver.PdfDocumentParser
         {
             if (textAutoInsertSpace?.IgnoreSourceSpaces == true)
                 cbs = cbs.Where(a => a.Char != " ");
+
+            TextSpaceManager.TextMetrics textMetrics = textAutoInsertSpace?.TextMetrics;
+            if (textAutoInsertSpace?.Representative != null && textMetrics == null)
+                textMetrics = TextSpaceManager.DetermineTextMetrics(cbs);
+
             if (charFilter != null)//to filter out wrong OCR chars like borders etc which brakes lines
             {
                 //SizeF s=new SizeF(ignoreCharsBiggerThan.Width*Settings.Config.Pdf2ImageResolutionRatio)
@@ -96,7 +101,7 @@ namespace Cliver.PdfDocumentParser
 
             if (textAutoInsertSpace?.Representative != null)
                 foreach (Line<CharBoxT> l in lines)
-                    TextSpaceManager.ManageSpaces(l, textAutoInsertSpace.Representative, textAutoInsertSpace.BlockSeparatorRepresentative, textAutoInsertSpace.TextMetrics);
+                    TextSpaceManager.ManageSpaces(l, textAutoInsertSpace.Representative, textAutoInsertSpace.BlockSeparatorRepresentative, textMetrics);
 
             return lines;
         }

@@ -40,11 +40,6 @@ namespace Cliver.PdfDocumentParser
         {
             public float WordSpaceRatio { get; init; }
             public float BlockJumpRatio { get; init; }
-
-            /// <summary>
-            /// !!!added for legacy compatibility. May disagree with the rest parameters.
-            /// </summary>
-            public bool IgnoreSourceSpaces = true;
         }
 
         /// <summary>
