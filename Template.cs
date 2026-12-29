@@ -153,8 +153,11 @@ namespace Cliver.PdfDocumentParser
 
     public class TextAutoInsertSpace
     {
+        public TextSpaceManager.TextMetrics TextMetrics = null;
         public float Threshold = 6;
         public string Representative = " ";
+        public string BlockSeparatorRepresentative = "\t";
+        //public string Representative = " ";
         //public string Substitute = " ";
         public bool IgnoreSourceSpaces = false;
     }
